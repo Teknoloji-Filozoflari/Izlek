@@ -5,6 +5,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-06
+
 ### Added
 
 - JSON yedek şeması 5: kullanıcı etiketleri ve etiketli içerikler artık
@@ -12,6 +14,18 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   birleştirilir; şema 4 ve öncesi yedekler aynen içe aktarılır.
 - Uygulama artık dönen bir log dosyası tutuyor (XDG state altında
   `izlek/logs/izlek.log`); yakalanmamış hatalar da buraya yazılıyor.
+- Filmler sayfasında **Kaldığın yerden** şeridi: İzleniyor durumundaki
+  filmler, tek tıkla "İzlendi yap".
+- Filmler / Diziler'de sayılı durum filtresi (Tümü · İzlenecek · İzleniyor ·
+  İzlendi).
+- Ayarlar'da Keşfet'teki "Sana özel" şeridini gizleme seçeneği.
+
+### Changed
+
+- Rafine Gece Mavisi tasarımı: koyu tema `#0C1018` zemin / `#151B28` yüzey
+  ve marka turkuazı `#62C7B4` vurgu; kenar çubuğu 76 px ikon şeridi
+  (etiketler ipucu olarak); afiş kartlarında ince çerçeve ve alt kenarda
+  bölüm ilerlemesi.
 
 ### Fixed
 
@@ -23,6 +37,11 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 - Arayüz dilinde özeti olmayan film/dizilerde İngilizce özet gösteriliyor.
 - Arama alt sınırı 3'ten 2 karaktere indi; "Up", "It", "Us" gibi yapımlar
   aranabiliyor.
+- TMDb metadata ve görsel saklama süresi 180 günle sınırlandı.
+- Kütüphane sıralama menüsü ve Devam Et şeridi geri getirildi; Filmler /
+  Diziler araç çubuğu tek satırda kalıyor.
+- Koleksiyon listeleri yıla göre sıralanıyor; detay ve liste ekranlarındaki
+  gereksiz yeniden çizimler ve oyuncu görsellerinin geç görünmesi giderildi.
 - Diziler kart sürükleme testinin Continue Watching busy şeridi kapanırken
   offscreen Qt altında tıklamayı iptal etmesi (main CI flake); TV detay /
   dizi kütüphanesi UI beklemeleri uzatıldı; CI quality pytest çökmesinde
@@ -30,11 +49,6 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 - Arch `PKGBUILD` artık yayımlanmış `v1.1.0` tag arşivinin gerçek SHA-256
   değerini kullanıyor (`SKIP` kaldırıldı); `.SRCINFO` / README senkronu ve
   kaynak doğrulama testi eklendi.
-
-### Changed
-
-- Koyu tema Soft dusk paletine geçti: `#0C1018` zemin, `#151B28` yüzey,
-  `#F0F3FA` metin, `#9BB4D0` vurgu (açık tema aynı).
 
 ## [1.1.0] - 2026-10-27
 

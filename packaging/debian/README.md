@@ -18,7 +18,7 @@ python -m pip install --constraint packaging/constraints-appimage.txt -e '.[pack
 python scripts/build_deb.py \
   --homepage "$REPOSITORY_URL" \
   --maintainer "$DEBIAN_MAINTAINER"
-sudo apt install ./dist/izlek_1.1.0_amd64.deb
+sudo apt install ./dist/izlek_1.1.1_amd64.deb
 ```
 
 Build betiği `dpkg-deb` gerektirir ve `dist/` altında paketi üretir. Kurulumun
@@ -32,7 +32,7 @@ paket üretmez; tag workflow'u değerleri GitHub repository bağlamından geçir
 
 ## Hazır paket
 
-[v1.1.0 GitHub sürümünden](https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0)
-`izlek_1.1.0_amd64.deb` indirip `sudo apt install ./izlek_1.1.0_amd64.deb`
+[v1.1.1 GitHub sürümünden](https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.1)
+`izlek_1.1.1_amd64.deb` indirip `sudo apt install ./izlek_1.1.1_amd64.deb`
 ile kurabilirsiniz. Tag akışındaki Debian package işi kurulum/açılış
 kontrollerini çalıştırır. Diğer Debian türevleri ayrıca doğrulanmalıdır.

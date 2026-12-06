@@ -11,7 +11,7 @@ yayımlanır. Hesap, reklam veya analytics yok. İçerik bilgisi için kendi
 **TMDB API Read Access Token**’ın yeterli.
 
 [![CI](https://github.com/Teknoloji-Filozoflari/Izlek/actions/workflows/ci.yml/badge.svg)](https://github.com/Teknoloji-Filozoflari/Izlek/actions/workflows/ci.yml)
-[![Sürüm](https://img.shields.io/badge/Sürüm-1.1.0-62C7B4)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0)
+[![Sürüm](https://img.shields.io/badge/Sürüm-1.1.1-62C7B4)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.1)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-62C7B4)](#kurulum-ve-indirme)
 [![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--or--later-blue)](LICENSE)
@@ -25,12 +25,18 @@ yayımlanır. Hesap, reklam veya analytics yok. İçerik bilgisi için kendi
 ![Film kütüphanesi, izleme durumları ve kişisel puanlar](docs/screenshots/card-direct-1366.png)
 
 <p align="center">
-  <a href="https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0"><strong>v1.1.0’ı indir</strong></a>
+  <a href="https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.1"><strong>v1.1.1’i indir</strong></a>
   ·
   <a href="#kaynak-koddan-çalıştır">Kaynak koddan çalıştır</a>
 </p>
 
 ## Yenilikler · 1.1
+
+**1.1.1** yama sürümüdür: özel bölümler artık dizinin tamamlanmasını
+engellemiyor, etiketler JSON yedeğine giriyor (şema 5), fragman ve özet için
+İngilizce geri dönüş var, uygulama log tutuyor, arama 2 karakterle çalışıyor;
+arayüz Gece Mavisi tasarımına ve Filmler'deki **Kaldığın yerden** şeridine
+geçti. Ayrıntılar: [v1.1.1 notları](docs/release-notes/v1.1.1.md).
 
 **1.1.0**, birleşik roadmap sonrası ilk özellik sürümüdür. Kaynak kod ve
 yayımlanan paketler aynı sürümü işaret eder.
@@ -48,29 +54,29 @@ yayımlanan paketler aynı sürümü işaret eder.
 | **İçe aktarma** | Trakt ve Letterboxd içe aktarma; JSON yedek şema v4. |
 | **Windows EXE** | Tag yayınıyla birlikte x64 kurulum paketi release’e eklenir. |
 
-Ayrıntılı kayıt: [CHANGELOG](CHANGELOG.md) · [sürüm notları](docs/release-notes/v1.1.0.md).
+Ayrıntılı kayıt: [CHANGELOG](CHANGELOG.md) · [sürüm notları](docs/release-notes/v1.1.1.md).
 
 ## Kurulum ve indirme
 
-Hazır paketler **[v1.1.0 GitHub Release](https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0)**
+Hazır paketler **[v1.1.1 GitHub Release](https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.1)**
 sayfasındadır. Tag akışı AppImage, DEB, Windows EXE ve kaynak arşivini yükler;
 RPM / Snap doğrulanmış build sonrası ayrıca eklenebilir.
 
 | Biçim | Hedef | Kurulum |
 | --- | --- | --- |
-| **Windows EXE** | Windows 10/11 x64 | `Izlek-1.1.0-windows-x64-setup.exe` dosyasını çalıştır. |
-| **AppImage** | x86_64 Linux, glibc 2.35+ | `chmod +x Izlek-1.1.0-x86_64.AppImage`, ardından çalıştır. |
-| **DEB** | Ubuntu 22.04 / 24.04 amd64 | `sudo apt install ./izlek_1.1.0_amd64.deb` |
-| **RPM** | Fedora 43 x86_64 | `sudo dnf install ./izlek-1.1.0-1.fc43.x86_64.rpm` (asset varsa) |
-| **Snap** | snapd bulunan amd64 | `sudo snap install --dangerous ./izlek_1.1.0_amd64.snap` (asset varsa) |
-| **Nix / NixOS** | x86_64 Linux | `nix run github:Teknoloji-Filozoflari/Izlek/v1.1.0` |
+| **Windows EXE** | Windows 10/11 x64 | `Izlek-1.1.1-windows-x64-setup.exe` dosyasını çalıştır. |
+| **AppImage** | x86_64 Linux, glibc 2.35+ | `chmod +x Izlek-1.1.1-x86_64.AppImage`, ardından çalıştır. |
+| **DEB** | Ubuntu 22.04 / 24.04 amd64 | `sudo apt install ./izlek_1.1.1_amd64.deb` |
+| **RPM** | Fedora 43 x86_64 | `sudo dnf install ./izlek-1.1.1-1.fc43.x86_64.rpm` (asset varsa) |
+| **Snap** | snapd bulunan amd64 | `sudo snap install --dangerous ./izlek_1.1.1_amd64.snap` (asset varsa) |
+| **Nix / NixOS** | x86_64 Linux | `nix run github:Teknoloji-Filozoflari/Izlek/v1.1.1` |
 | **Wheel / kaynak** | Python 3.11+ | Release dosyaları; sistem Qt bağımlılıkları gerekir. |
 | **Arch / AUR** | Arch Linux | [PKGBUILD rehberi](packaging/arch/README.md); AUR yayını yok. |
 
 AppImage için FUSE yoksa:
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./Izlek-1.1.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./Izlek-1.1.1-x86_64.AppImage
 ```
 
 Snap’te anahtarlık için `sudo snap connect izlek:password-manager-service`.
