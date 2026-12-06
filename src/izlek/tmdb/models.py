@@ -163,6 +163,7 @@ class Video(ApiModel):
     type: str
     name: str
     official: bool = False
+    iso_639_1: str | None = None
 
 
 class MovieVideos(ApiModel):

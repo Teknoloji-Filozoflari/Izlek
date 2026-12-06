@@ -350,3 +350,24 @@ def test_rate_limit_retry_delay_is_bounded(retry_after):
         assert client.movie(1).id == 1
 
     assert delays == ([0.0] if retry_after == "-12" else [0.5])
+
+
+def test_video_requests_fall_back_to_english_and_untagged_videos():
+    from izlek.tmdb.client import video_languages
+
+    assert video_languages("tr-TR") == "tr,en,null"
+    assert video_languages("en-US") == "en,null"
+    seen = []
+
+    def respond(request):
+        seen.append(dict(request.url.params))
+        return httpx.Response(200, json={"id": 1, "results": []})
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http_client:
+        client = TmdbClient(http_client, token="test-only", language="tr-TR")
+        client.movie_videos(1)
+        client.tv_videos(1)
+    assert [params["include_video_language"] for params in seen] == [
+        "tr,en,null",
+        "tr,en,null",
+    ]

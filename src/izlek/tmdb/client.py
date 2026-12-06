@@ -33,6 +33,17 @@ _MAX_RETRIES = 1
 _MAX_RETRY_DELAY = 2.0
 
 
+def video_languages(language: str) -> str:
+    """Return TMDb's video fallback list: UI language, English, untagged.
+
+    TMDb filters ``/videos`` by ``language`` alone, so most titles have no
+    trailer in smaller locales unless English and untagged videos are allowed.
+    """
+    primary = (language or "").split("-", 1)[0].lower()
+    codes = [code for code in (primary, "en") if code]
+    return ",".join([*dict.fromkeys(codes), "null"])
+
+
 class TMDbError(Exception):
     """A safe error that never includes request headers or response content."""
 
@@ -300,11 +311,15 @@ class TmdbClient:
         )
 
     def movie_videos(self, id: int, *, language: str | None = None) -> MovieVideos:
-        """Fetch trailers and other videos for a movie."""
+        """Fetch trailers in the UI language, English, or without a language."""
+        selected = language or self.language
         return self._request(
             endpoints.MOVIE_VIDEOS.format(id=id),
             MovieVideos,
-            {"language": language or self.language}
+            {
+                "language": selected,
+                "include_video_language": video_languages(selected),
+            },
         )
 
     def movie_similar(
@@ -368,8 +383,15 @@ class TmdbClient:
                              {"language": language or self.language})
 
     def tv_videos(self, id: int, *, language: str | None = None) -> MovieVideos:
-        return self._request(endpoints.TV_VIDEOS.format(id=id), MovieVideos,
-                             {"language": language or self.language})
+        selected = language or self.language
+        return self._request(
+            endpoints.TV_VIDEOS.format(id=id),
+            MovieVideos,
+            {
+                "language": selected,
+                "include_video_language": video_languages(selected),
+            },
+        )
 
     def tv_similar(self, id: int, *, language: str | None = None) -> TvSearchResults:
         return self._request(endpoints.TV_SIMILAR.format(id=id), TvSearchResults,
