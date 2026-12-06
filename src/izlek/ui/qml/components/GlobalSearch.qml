@@ -61,7 +61,7 @@ Popup {
             onTextChanged: {
                 debounce.stop()
                 overlay.controller.clear()
-                if (text.trim().length >= 3)
+                if (text.trim().length >= 2)
                     debounce.start()
             }
             Keys.onEscapePressed: function(event) {
@@ -84,7 +84,7 @@ Popup {
                 onActivated: {
                     debounce.stop()
                     overlay.controller.setMediaType(["all", "movie", "tv"][currentIndex])
-                    if (searchInput.text.trim().length >= 3)
+                    if (searchInput.text.trim().length >= 2)
                         debounce.start()
                 }
             }
@@ -100,7 +100,7 @@ Popup {
                 spacing: Tokens.Theme.spaceMd
 
                 Label {
-                    visible: searchInput.text.trim().length < 3
+                    visible: searchInput.text.trim().length < 2
                     Layout.fillWidth: true
                     text: (i18n.revision, i18n.t("search.min_chars"))
                     color: Tokens.Theme.textSecondary
@@ -111,7 +111,7 @@ Popup {
                     Layout.alignment: Qt.AlignHCenter
                 }
                 EmptyState {
-                    visible: searchInput.text.trim().length >= 3
+                    visible: searchInput.text.trim().length >= 2
                              && !overlay.controller.busy
                              && !overlay.controller.error
                              && overlay.controller.movies.length === 0

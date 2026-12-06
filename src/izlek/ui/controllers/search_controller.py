@@ -16,6 +16,9 @@ from izlek.tmdb.client import NetworkError, TmdbClient, TMDbError
 from izlek.tmdb.models import MovieSummary, TvSummary
 from izlek.ui.controllers.messages import local_data_unavailable, network_unavailable
 
+# Two characters keep short titles searchable (Up, It, Us, Pi).
+MIN_QUERY_LENGTH = 2
+
 
 def _local_url(path: Path) -> str:
     return QUrl.fromLocalFile(str(path)).toString()
@@ -200,7 +203,7 @@ class SearchController(QObject):
         self.resultsChanged.emit()
         self.stateChanged.emit()
         query = query.strip()
-        if len(query) < 3:
+        if len(query) < MIN_QUERY_LENGTH:
             return
         if self._client is None:
             self._error = t("errors.token_missing")
@@ -234,7 +237,7 @@ class SearchController(QObject):
             return
         self.search("")
         self._person_role = role
-        if len(query.strip()) < 3:
+        if len(query.strip()) < MIN_QUERY_LENGTH:
             return
         if self._client is None:
             self._error = t("errors.token_missing")

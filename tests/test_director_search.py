@@ -246,7 +246,7 @@ def test_director_errors_recover_and_short_queries_do_not_request(initialized_fa
         visibility=ContentVisibilityService(initialized_factory),
     )
     try:
-        search.searchDirectors("Al")
+        search.searchDirectors("A")
         assert client.calls == []
         client.offline = True
         search.searchDirectors("Alex")
