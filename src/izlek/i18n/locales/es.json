@@ -295,7 +295,7 @@
     "placeholder": "Buscar películas o series",
     "global": "Búsqueda global",
     "type": "Tipo de búsqueda",
-    "min_chars": "Escribe al menos 3 caracteres para buscar.",
+    "min_chars": "Escribe al menos 2 caracteres para buscar.",
     "no_results": "Sin resultados",
     "failed": "No se pudo completar la búsqueda",
     "by_title": "Por título",

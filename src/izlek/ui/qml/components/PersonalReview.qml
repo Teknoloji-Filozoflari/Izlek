@@ -136,7 +136,7 @@ ColumnLayout {
             }
             Label {
                 Layout.fillWidth: true
-                text: "Etiketler akıllı listelerde görünür; JSON yedeğe henüz dahil edilmez."
+                text: "Etiketler akıllı listelerde görünür; JSON yedeğe de dahil edilir."
                 color: Tokens.Theme.textMuted
                 wrapMode: Text.WordWrap
             }

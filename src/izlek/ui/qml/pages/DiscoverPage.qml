@@ -69,11 +69,11 @@ Rectangle {
         if (personMode) {
             if (searchModelController.selectedPerson.id)
                 searchModelController.selectPerson(searchModelController.selectedPerson.id, mediaSelector.currentValue, searchMode)
-            else if (searchInput.text.trim().length >= 3) searchDebounce.start()
+            else if (searchInput.text.trim().length >= 2) searchDebounce.start()
             return
         }
         searchModelController.setMediaType(mediaSelector.currentValue)
-        if (searchInput.text.trim().length >= 3) searchDebounce.start()
+        if (searchInput.text.trim().length >= 2) searchDebounce.start()
     }
 
     function showActor(personId, name, kind) {
@@ -288,7 +288,7 @@ Rectangle {
                             page.searchMode = ["title", "director", "actor"][index]
                             searchDebounce.stop()
                             page.searchModelController.clear()
-                            if (searchInput.text.trim().length >= 3) searchDebounce.start()
+                            if (searchInput.text.trim().length >= 2) searchDebounce.start()
                             searchInput.forceActiveFocus()
                         }
                     }
@@ -302,7 +302,7 @@ Rectangle {
                             if (page.restoringPerson) return
                             searchDebounce.stop()
                             page.searchModelController.clear()
-                            if (text.trim().length >= 3) searchDebounce.start()
+                            if (text.trim().length >= 2) searchDebounce.start()
                         }
                         onAccepted: {
                             searchDebounce.stop()
@@ -336,7 +336,7 @@ Rectangle {
                 Label {
                     visible: page.searching
                     text: page.searchModelController.selectedPerson.id ? "Arama sonuçları · " + page.displayedItems.length
-                          : searchInput.text.trim().length < 3 ? "Aramak için en az 3 karakter yazın."
+                          : searchInput.text.trim().length < 2 ? (i18n.revision, i18n.t("search.min_chars"))
                           : page.choosingPerson ? "Yapımlarını görmek için bir kişi seç · " + page.searchModelController.people.length
                           : "Arama sonuçları · " + page.displayedItems.length
                     Layout.fillWidth: true
@@ -400,7 +400,7 @@ Rectangle {
                         visible: !page.resultsBusy && !page.resultsError
                                  && page.displayedItems.length === 0
                                  && (!page.choosingPerson || page.searchModelController.people.length === 0)
-                                 && (!page.searching || !!page.searchModelController.selectedPerson.id || searchInput.text.trim().length >= 3)
+                                 && (!page.searching || !!page.searchModelController.selectedPerson.id || searchInput.text.trim().length >= 2)
                         title: (i18n.revision, i18n.t("discover.no_results"))
                         description: page.choosingPerson ? "Başka bir kişi adıyla tekrar arayın."
                             : page.personMode ? "Bu görünümde yapım bulunamadı. Tüm yapımları veya Film/Dizi seçimini değiştirebilirsin."

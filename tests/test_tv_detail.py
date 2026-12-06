@@ -772,3 +772,50 @@ def test_tv_page_adds_watching_and_applies_season_without_confirmation(
             application.processEvents()
             qInstallMessageHandler(handler)
     engine.dispose()
+
+
+def test_specials_do_not_block_automatic_completion(tmp_path):
+    """Season 0 is optional: regular episodes alone complete a show."""
+    data = payloads()
+    data["/3/tv/77"]["seasons"] = [
+        {"id": 699, "season_number": 0, "name": "Specials", "episode_count": 1},
+        {"id": 700, "season_number": 1, "name": "Season 1", "episode_count": 2},
+    ]
+    data["/3/tv/77/season/0"] = {
+        "id": 699,
+        "season_number": 0,
+        "name": "Specials",
+        "episodes": [
+            {"id": 999, "episode_number": 1, "name": "Special",
+             "air_date": "2023-01-01"},
+        ],
+    }
+
+    def respond(request):
+        return httpx.Response(200, json=data[request.url.path])
+
+    engine = initialize_database(tmp_path / "izlek.sqlite3")
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http_client:
+        service = TvDetailService(
+            TmdbClient(http_client, token="test-only"), create_session_factory(engine)
+        )
+        service.load(77)
+        service.set_status(77, "WATCHING")
+        service.load_season(77, 1)
+        service.set_episode_watched(77, 1, 1, True)
+        service.set_episode_watched(77, 1, 2, True)
+        # Specials metadata was never loaded; completion must not wait for it.
+        assert service.cached(77)["status"] == "WATCHED"
+
+        service.load_season(77, 0)
+        service.set_episode_watched(77, 1, 2, False)
+        service.set_episode_watched(77, 1, 2, True)
+        detail = service.cached(77)
+        # A loaded but unwatched special neither blocks nor nags.
+        assert detail["status"] == "WATCHED"
+        assert detail["unwatchedAiredCount"] == 0
+        assert detail["newUnwatchedEpisodes"] is False
+
+        service.set_episode_watched(77, 0, 1, True)
+        assert service.cached(77)["status"] == "WATCHED"
+    engine.dispose()

@@ -295,7 +295,7 @@
     "placeholder": "Film və ya serial axtar",
     "global": "Qlobal axtarış",
     "type": "Axtarış növü",
-    "min_chars": "Axtarış üçün ən azı 3 simvol yazın.",
+    "min_chars": "Axtarış üçün ən azı 2 simvol yazın.",
     "no_results": "Nəticə tapılmadı",
     "failed": "Axtarış tamamlanmadı",
     "by_title": "Başlığa görə",

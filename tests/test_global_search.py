@@ -203,7 +203,7 @@ def test_controller_separates_media_and_ignores_stale_results(
             visibility=ContentVisibilityService(initialized_factory),
         )
         try:
-            controller.search("ab")
+            controller.search("a")
             assert tmdb.calls == []
             controller.search("old")
             wait_for(qapp, lambda: len(tmdb.calls) == 2)

@@ -295,7 +295,7 @@
     "placeholder": "Film yoki serial qidirish",
     "global": "Global qidiruv",
     "type": "Qidiruv turi",
-    "min_chars": "Qidirish uchun kamida 3 belgi yozing.",
+    "min_chars": "Qidirish uchun kamida 2 belgi yozing.",
     "no_results": "Natija topilmadi",
     "failed": "Qidiruv yakunlanmadi",
     "by_title": "Sarlavha boʻyicha",

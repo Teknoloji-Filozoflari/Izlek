@@ -295,7 +295,7 @@
     "placeholder": "Film ýa-da serial gözle",
     "global": "Global gözleg",
     "type": "Gözleg görnüşi",
-    "min_chars": "Gözlemek üçin azyndan 3 belgi ýazyň.",
+    "min_chars": "Gözlemek üçin azyndan 2 belgi ýazyň.",
     "no_results": "Netije tapylmady",
     "failed": "Gözleg tamamlanmady",
     "by_title": "Ada görä",
