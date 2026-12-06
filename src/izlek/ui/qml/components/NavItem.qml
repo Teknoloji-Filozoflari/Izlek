@@ -13,7 +13,7 @@ Button {
     signal activated()
 
     text: label
-    implicitHeight: 48
+    implicitHeight: Tokens.Theme.navItemSize
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     Accessible.name: label
@@ -38,7 +38,7 @@ Button {
             Layout.preferredWidth: 22
             Layout.preferredHeight: 22
             Layout.alignment: control.compact ? Qt.AlignHCenter : Qt.AlignVCenter
-            opacity: control.selected ? 1 : 0.78
+            opacity: control.selected ? 1 : control.hovered ? 0.9 : 0.62
             fillMode: Image.PreserveAspectFit
         }
 
@@ -55,9 +55,9 @@ Button {
     }
 
     background: Rectangle {
-        radius: Tokens.Theme.radiusSm
-        color: control.selected ? Tokens.Theme.surfaceElevated
-              : control.hovered ? Tokens.Theme.surface : "transparent"
+        radius: Tokens.Theme.radiusMd
+        color: control.selected ? Tokens.Theme.accentSurface
+              : control.hovered ? Tokens.Theme.hoverSurface : "transparent"
         border.width: control.activeFocus ? 2 : 0
         border.color: Tokens.Theme.accent
         Behavior on color {
