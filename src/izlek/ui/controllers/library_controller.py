@@ -56,6 +56,7 @@ class LibraryController(QObject):
         self._sort_by = SORT_CUSTOM
         self._items: list[dict] = []
         self._favorites: list[dict] = []
+        self._in_progress: list[dict] = []
         self._stats: dict[str, int] = {}
         self._poster_paths: dict[int, str] = {}
         self._poster_urls: dict[int, tuple[str, str]] = {}
@@ -204,6 +205,11 @@ class LibraryController(QObject):
     def favorites(self) -> list[dict]:
         return self._favorites
 
+    @Property("QVariantList", notify=itemsChanged)
+    def inProgress(self) -> list[dict]:
+        """Movies marked İzleniyor, newest first, independent of grid filters."""
+        return self._in_progress
+
     @Property("QVariantMap", notify=changed)
     def stats(self) -> dict[str, int]:
         return self._stats
@@ -295,6 +301,9 @@ class LibraryController(QObject):
             options = {
                 "genres": snapshot.genres,
                 "lists": PersonalMediaService(self._service._sessions()).lists(),
+                "in_progress": [
+                    asdict(item) for item in getattr(snapshot, "in_progress", [])
+                ],
             }
         except (OSError, ValueError, SQLAlchemyError):
             self._loaded.emit(generation, [], [], {}, {}, local_data_unavailable())
@@ -335,15 +344,23 @@ class LibraryController(QObject):
 
         next_items = [with_poster(item) for item in items]
         next_favorites = [with_poster(item) for item in favorites]
-        model_changed = next_items != self._items or next_favorites != self._favorites
+        next_in_progress = [
+            with_poster(item) for item in options.get("in_progress", [])
+        ]
+        model_changed = (
+            next_items != self._items
+            or next_favorites != self._favorites
+            or next_in_progress != self._in_progress
+        )
         self._items = next_items
         self._favorites = next_favorites
+        self._in_progress = next_in_progress
         self._stats = stats
         self._genres = options.get("genres", [])
         self._lists = options.get("lists", [])
         self._poster_paths = {
             item["tmdb_id"]: item["poster_path"]
-            for item in self._items + self._favorites
+            for item in self._items + self._favorites + self._in_progress
         }
         self.changed.emit()
         if model_changed or any(not item["poster"] for item in self._items):
@@ -424,6 +441,10 @@ class LibraryController(QObject):
                 item["poster"] = url
                 break
         for item in self._favorites:
+            if item["tmdb_id"] == tmdb_id:
+                item["poster"] = url
+                break
+        for item in self._in_progress:
             if item["tmdb_id"] == tmdb_id:
                 item["poster"] = url
                 break

@@ -5,7 +5,7 @@ QtObject {
     property string mode: "dark"
     readonly property bool isLight: mode === "light"
 
-    // Dark palette: Soft dusk — calm low-contrast cinema blue-gray (not teal).
+    // Dark palette: Refined midnight blue — dusk surfaces with the brand teal accent.
     readonly property color background: isLight ? "#EEF1F5" : "#0C1018"
     readonly property color surface: isLight ? "#FFFFFF" : "#151B28"
     readonly property color surfaceElevated: isLight ? "#F4F7FB" : "#1C2435"
@@ -13,15 +13,16 @@ QtObject {
     readonly property color textPrimary: isLight ? "#15202B" : "#F0F3FA"
     readonly property color textSecondary: isLight ? "#4A5A6D" : "#A3B0C4"
     readonly property color textMuted: isLight ? "#748396" : "#7A879C"
-    readonly property color accent: isLight ? "#1A8F7A" : "#9BB4D0"
+    readonly property color accent: isLight ? "#1A8F7A" : "#62C7B4"
     readonly property color success: isLight ? "#2F9B6A" : "#78C59B"
     readonly property color warning: isLight ? "#C4881C" : "#E5B869"
     readonly property color danger: isLight ? "#C24B55" : "#F0353C"
     readonly property color accentText: isLight ? "#F4FFFB" : "#0C1018"
-    readonly property color accentSurface: isLight ? "#D7F0EA" : "#1A2838"
+    readonly property color accentSurface: isLight ? "#D7F0EA" : "#163330"
     readonly property color successSurface: isLight ? "#DCF0E5" : "#1E2E28"
     readonly property color warningSurface: isLight ? "#F7ECD4" : "#2E2818"
     readonly property color dangerSurface: isLight ? "#F5DDE0" : "#2E1E22"
+    readonly property color sidebar: isLight ? "#E6EBF1" : "#10151F"
     readonly property color hoverSurface: isLight ? "#E4EAF1" : "#1E2636"
     readonly property color skeleton: isLight ? "#D8DFE8" : "#222B3C"
     readonly property color scrim: isLight ? "#B8EEF1F5" : "#B80C1018"
@@ -36,7 +37,7 @@ QtObject {
     readonly property int spaceXl: 32
     readonly property int space2xl: 40
     readonly property int radiusSm: 8
-    readonly property int radiusMd: 14
+    readonly property int radiusMd: 12
     readonly property int radiusLg: 20
     readonly property int textSmall: 12
     readonly property int textBody: 14
@@ -49,7 +50,7 @@ QtObject {
     readonly property int animationFast: 120
     readonly property int animationNormal: 180
     readonly property int sidebarExpanded: 228
-    readonly property int sidebarCompact: 68
+    readonly property int sidebarCompact: 76
     readonly property int cardWidth: 164
     readonly property int cardCompactWidth: 142
     readonly property int posterHeight: 246
@@ -58,4 +59,6 @@ QtObject {
     readonly property int cardHeight: posterHeight + cardInfoHeight
     readonly property int gridGap: 14
     readonly property int controlHeight: 42
+    readonly property int navItemSize: 48
+    readonly property int posterProgressHeight: 4
 }

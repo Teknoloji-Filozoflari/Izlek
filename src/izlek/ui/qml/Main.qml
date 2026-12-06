@@ -17,7 +17,8 @@ ApplicationWindow {
     color: Tokens.Theme.background
 
     property int currentIndex: 0
-    readonly property bool compactSidebar: width < 1060
+    // Design C: the sidebar is always an icon rail; labels show as tooltips.
+    readonly property bool compactSidebar: true
     readonly property var pageComponents: [
         discoverPage, moviesPage, showsPage, listsPage, homePage, settingsPage
     ]
@@ -152,9 +153,16 @@ ApplicationWindow {
                                    ? Tokens.Theme.sidebarCompact
                                    : Tokens.Theme.sidebarExpanded
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
-            border.color: Tokens.Theme.border
+            color: Tokens.Theme.sidebar
             clip: true
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.right: parent.right
+                width: 1
+                color: Tokens.Theme.hoverSurface
+            }
 
             ColumnLayout {
                 anchors.fill: parent
@@ -190,7 +198,9 @@ ApplicationWindow {
 
                 NavItem {
                     objectName: "navHome"
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.home"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/home.svg")
                     selected: window.currentIndex === 0
@@ -199,7 +209,9 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navMovies"
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.movies"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/movie.svg")
                     selected: window.currentIndex === 1
@@ -208,7 +220,9 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navShows"
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.shows"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/tv.svg")
                     selected: window.currentIndex === 2
@@ -217,7 +231,9 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navLists"
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.lists"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/list.svg")
                     selected: window.currentIndex === 3
@@ -226,7 +242,9 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navStatistics"
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.statistics"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/statistics.svg")
                     selected: window.currentIndex === 4
@@ -238,7 +256,9 @@ ApplicationWindow {
 
                 NavItem {
                     objectName: "navSettings"
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.settings"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/settings.svg")
                     selected: window.currentIndex === 5

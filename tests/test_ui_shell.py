@@ -45,7 +45,7 @@ def test_sidebar_routes_and_compact_resize(monkeypatch, tmp_path):
         sidebar = window.findChild(QQuickItem, "sidebar")
         assert window.title() == "İzlek"
         assert (window.width(), window.height()) == (1280, 800)
-        assert sidebar.width() == 228
+        assert sidebar.width() == 76
 
         assert window.minimumWidth() == 800
         assert window.minimumHeight() == 600
@@ -75,7 +75,7 @@ def test_sidebar_routes_and_compact_resize(monkeypatch, tmp_path):
         window.setWidth(850)
         application.processEvents()
         assert window.property("compactSidebar") is True
-        assert sidebar.width() == 68
+        assert sidebar.width() == 76
         QTimer.singleShot(0, application.quit)
         assert application.exec() == 0
         settings = QSettings(

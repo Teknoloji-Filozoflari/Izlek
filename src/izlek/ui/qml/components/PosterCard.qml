@@ -75,6 +75,8 @@ Button {
                 height: Math.round(width * 1.5)
                 radius: Tokens.Theme.radiusMd
                 color: Tokens.Theme.surfaceElevated
+                border.width: 1
+                border.color: Tokens.Theme.hoverSurface
                 clip: true
 
                 Image {
@@ -110,12 +112,28 @@ Button {
                     }
                 }
 
+                Rectangle {
+                    objectName: "cardProgress"
+                    visible: card.progress >= 0
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    height: Tokens.Theme.posterProgressHeight
+                    color: Tokens.Theme.background
+                    Rectangle {
+                        width: parent.width * Math.max(0, Math.min(1, card.progress))
+                        height: parent.height
+                        color: Tokens.Theme.accent
+                    }
+                }
                 Badge {
                     objectName: "cardStatus"
                     visible: card.statusLabel.length > 0
                     anchors.left: parent.left
                     anchors.bottom: parent.bottom
-                    anchors.margins: Tokens.Theme.spaceSm
+                    anchors.leftMargin: Tokens.Theme.spaceSm
+                    anchors.bottomMargin: Tokens.Theme.spaceSm
+                                          + (card.progress >= 0 ? Tokens.Theme.posterProgressHeight : 0)
                     text: card.statusLabel
                     tone: card.status === "WATCHING" ? "accent"
                           : card.status === "WATCHED" ? "success" : "neutral"
@@ -207,23 +225,6 @@ Button {
                     height: 18
                     elide: Text.ElideRight
                 }
-                Rectangle {
-                    objectName: "cardProgress"
-                    visible: card.progress >= 0
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    y: Tokens.Theme.cardInfoHeight - height - Tokens.Theme.spaceXs
-                    anchors.margins: Tokens.Theme.spaceSm
-                    height: 5
-                    radius: 2
-                    color: Tokens.Theme.border
-                    Rectangle {
-                        width: parent.width * Math.max(0, Math.min(1, card.progress))
-                        height: parent.height
-                        radius: parent.radius
-                        color: Tokens.Theme.accent
-                    }
-                }
             }
         }
     }
@@ -232,9 +233,9 @@ Button {
     ToolTip.text: mediaTitle + (reorderEnabled ? "\nYerini değiştirmek için tutup sürükle" : "")
 
     background: Rectangle {
-        color: card.hovered ? Tokens.Theme.surfaceElevated : Tokens.Theme.surface
+        color: card.hovered ? Tokens.Theme.hoverSurface : "transparent"
         radius: Tokens.Theme.radiusMd
-        border.width: card.activeFocus || card.selected || card.reorderDragging ? 2 : card.hovered ? 1 : 0
+        border.width: card.activeFocus || card.selected || card.reorderDragging ? 2 : 0
         border.color: card.activeFocus || card.selected || card.reorderDragging ? Tokens.Theme.accent : Tokens.Theme.border
     }
 }

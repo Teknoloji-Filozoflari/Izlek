@@ -182,6 +182,144 @@ Rectangle {
             wrapMode: Text.WordWrap
         }
 
+        SegmentedControl {
+            id: statusFilter
+            objectName: page.kind === "movie" ? "movieStatusFilter" : "tvStatusFilter"
+            readonly property var values: ["", "PLANNED", "WATCHING", "WATCHED"]
+            readonly property var counts: [
+                page.controller.stats.total || 0,
+                page.controller.stats.planned || 0,
+                page.controller.stats.watching || 0,
+                page.controller.stats.watched || 0
+            ]
+            options: [
+                (i18n.revision, i18n.t("library.status_all")) + "  " + counts[0],
+                (i18n.revision, i18n.t("status.planned")) + "  " + counts[1],
+                (i18n.revision, i18n.t("status.watching")) + "  " + counts[2],
+                (i18n.revision, i18n.t("status.watched")) + "  " + counts[3]
+            ]
+            currentIndex: values.indexOf(page.controller.filterValues.status || "")
+            Accessible.name: (i18n.revision, i18n.t("library.filter_status"))
+            onSelected: function(index) {
+                var next = Object.assign({}, page.controller.filterValues)
+                next.status = values[index]
+                page.selectedIds = []
+                page.controller.applyFilters(next)
+            }
+            Connections {
+                target: page.controller
+                function onChanged() {
+                    statusFilter.currentIndex = statusFilter.values.indexOf(
+                        page.controller.filterValues.status || "")
+                }
+            }
+        }
+
+        ColumnLayout {
+            id: resumeSection
+            objectName: "movieResumeSection"
+            visible: page.kind === "movie" && !!page.controller.inProgress
+                     && page.controller.inProgress.length > 0
+            width: parent.width
+            spacing: Tokens.Theme.spaceSm
+            SectionHeader {
+                Layout.fillWidth: true
+                title: (i18n.revision, i18n.t("library.resume"))
+                subtitle: (i18n.revision, i18n.t("library.resume_subtitle"))
+            }
+            ListView {
+                id: resumeStrip
+                objectName: "movieResumeStrip"
+                Layout.fillWidth: true
+                Layout.preferredHeight: 138
+                orientation: ListView.Horizontal
+                spacing: Tokens.Theme.spaceMd
+                clip: true
+                boundsBehavior: Flickable.StopAtBounds
+                model: resumeSection.visible ? page.controller.inProgress : []
+                delegate: ItemDelegate {
+                    id: resumeCard
+                    objectName: "movieResumeCard"
+                    required property var modelData
+                    property string resolvedPoster: modelData.poster || ""
+                    Connections {
+                        target: page.controller
+                        function onPosterAvailable(tmdbId, url) {
+                            if (tmdbId === resumeCard.modelData.tmdb_id)
+                                resumeCard.resolvedPoster = url
+                        }
+                    }
+                    width: Math.min(340, resumeStrip.width)
+                    height: resumeStrip.height
+                    padding: Tokens.Theme.spaceSm
+                    Accessible.name: (modelData.title || "") + ", "
+                                     + (i18n.revision, i18n.t("status.watching"))
+                    Component.onCompleted: Qt.callLater(function() {
+                        page.controller.requestPoster(modelData.tmdb_id)
+                    })
+                    onClicked: page.mediaSelected(modelData.tmdb_id)
+                    background: Rectangle {
+                        color: resumeCard.hovered ? Tokens.Theme.hoverSurface
+                                                  : Tokens.Theme.surface
+                        radius: Tokens.Theme.radiusLg
+                        border.color: resumeCard.activeFocus ? Tokens.Theme.accent
+                                                             : Tokens.Theme.hoverSurface
+                        border.width: resumeCard.activeFocus ? 2 : 1
+                    }
+                    contentItem: RowLayout {
+                        spacing: Tokens.Theme.spaceMd
+                        Rectangle {
+                            Layout.preferredWidth: 66
+                            Layout.fillHeight: true
+                            radius: Tokens.Theme.radiusSm
+                            color: Tokens.Theme.surfaceElevated
+                            clip: true
+                            Image {
+                                anchors.fill: parent
+                                source: resumeCard.resolvedPoster
+                                fillMode: Image.PreserveAspectCrop
+                                asynchronous: true
+                                sourceSize.width: Math.round(66 * Screen.devicePixelRatio)
+                                sourceSize.height: Math.round(height * Screen.devicePixelRatio)
+                            }
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: Tokens.Theme.spaceXs
+                            Label {
+                                text: (i18n.revision, i18n.t("status.watching")).toLocaleUpperCase()
+                                color: Tokens.Theme.accent
+                                font.pixelSize: Tokens.Theme.textSmall
+                                font.weight: Tokens.Theme.weightDemiBold
+                                font.letterSpacing: 0.6
+                            }
+                            Label {
+                                Layout.fillWidth: true
+                                text: resumeCard.modelData.title || ""
+                                color: Tokens.Theme.textPrimary
+                                font.pixelSize: Tokens.Theme.textBody
+                                font.weight: Tokens.Theme.weightDemiBold
+                                elide: Text.ElideRight
+                            }
+                            Label {
+                                text: resumeCard.modelData.year || ""
+                                color: Tokens.Theme.textMuted
+                                font.pixelSize: Tokens.Theme.textSmall
+                            }
+                            IzlekButton {
+                                objectName: "movieResumeWatchedButton"
+                                text: (i18n.revision, i18n.t("status.make_watched"))
+                                enabled: !page.controller.batchBusy && !page.controller.busy
+                                Layout.fillWidth: false
+                                onClicked: page.controller.batchApply(
+                                    [resumeCard.modelData.tmdb_id], "WATCHED", 0)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         ColumnLayout {
             id: continueSection
             objectName: "showsContinueSection"
@@ -261,9 +399,7 @@ Rectangle {
             height: Math.min(
                 rowCount * movieGrid.cellHeight + 2 * Tokens.Theme.spaceSm,
                 Math.max(160, page.height - 310))
-            color: Tokens.Theme.surface
-            radius: Tokens.Theme.radiusLg
-            border.color: Tokens.Theme.border
+            color: "transparent"
 
             LibraryPosterGrid {
                 id: movieGrid

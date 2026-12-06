@@ -41,6 +41,7 @@ class MovieLibrarySnapshot:
     favorites: list[MovieLibraryItem]
     stats: dict[str, int]
     genres: list[str] = field(default_factory=list)
+    in_progress: list[MovieLibraryItem] = field(default_factory=list)
 
 
 def _item(media: MediaItem, user: UserMedia) -> MovieLibraryItem:
@@ -108,6 +109,10 @@ class MovieLibraryService:
             ),
             stats=status_counts(entries),
             genres=sorted({genre for item in tracked for genre in item.genres}),
+            in_progress=sort_items(
+                [item for item in tracked if item.status == TrackingStatus.WATCHING],
+                SORT_RECENT,
+            ),
         )
 
     def close(self) -> None:
