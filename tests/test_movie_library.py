@@ -82,6 +82,7 @@ def test_movie_library_filters_sorts_and_counts(tmp_path):
     assert watched.stats == {"total": 5, "planned": 3, "watching": 1, "watched": 1}
     assert service.snapshot(TrackingStatus.WATCHING).items[0].tmdb_id == 5
     assert {item.tmdb_id for item in service.snapshot(None).items} == {1, 2, 3, 4, 5}
+    assert [item.tmdb_id for item in watched.in_progress] == [5]
     engine.dispose()
 
 
@@ -239,6 +240,68 @@ def test_movies_page_status_grid_and_compact_sections(tmp_path, monkeypatch):
         continuing.close()
         application.processEvents()
         qInstallMessageHandler(previous)
+        engine.dispose()
+
+
+def test_movies_page_status_filter_counts_and_resume_strip(tmp_path, monkeypatch):
+    monkeypatch.setenv("QT_QPA_PLATFORM", "offscreen")
+    monkeypatch.setenv("QT_QUICK_BACKEND", "software")
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path))
+    application = QGuiApplication.instance() or QGuiApplication([])
+    engine = initialize_database(tmp_path / "izlek.sqlite3")
+    factory = create_session_factory(engine)
+    _seed(factory)
+    library = MovieLibraryController(
+        service=MovieLibraryService(factory), images=_Images()
+    )
+    continuing = ContinueWatchingController(
+        service=ContinueWatchingService(factory), images=_Images()
+    )
+    application, qml_engine, window = create_application(
+        token_controller=TokenController(store=_Store()),
+        movie_library_controller=library,
+        continue_controller=continuing,
+    )
+    try:
+        window.navigate(1)
+        _wait_for(application, lambda: not library.busy and len(library.items) == 5)
+        status = window.findChild(QQuickItem, "movieStatusFilter")
+        assert status is not None and status.isVisible()
+        assert status.property("currentIndex") == 0
+        assert status.property("options").toVariant() == [
+            "Tümü  5",
+            "İzlenecek  3",
+            "İzleniyor  1",
+            "İzlendi  1",
+        ]
+        resume = window.findChild(QQuickItem, "movieResumeSection")
+        strip = window.findChild(QQuickItem, "movieResumeStrip")
+        assert resume.isVisible()
+        assert strip.property("count") == 1
+        assert [item["tmdb_id"] for item in library.inProgress] == [5]
+
+        status.selected.emit(3)
+        _wait_for(application, lambda: not library.busy and len(library.items) == 1)
+        assert library.filterValues["status"] == "WATCHED"
+        assert status.property("currentIndex") == 3
+        # The resume strip ignores grid filters.
+        assert strip.property("count") == 1
+
+        library.batchApply([5], "WATCHED", 0)
+        _wait_for(
+            application,
+            lambda: not library.batchBusy and not library.busy
+            and library.inProgress == [],
+        )
+        assert not resume.isVisible()
+        assert library.stats["watched"] == 2
+        assert status.property("options").toVariant()[3] == "İzlendi  2"
+    finally:
+        window.close()
+        library.close()
+        continuing.close()
+        application.processEvents()
         engine.dispose()
 
 
