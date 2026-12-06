@@ -4,13 +4,14 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from threading import Lock
-from typing import Any
+from typing import Any, TypeVar
 
 from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from izlek.db.engine import create_session_factory, initialize_database
 from izlek.db.models import MediaType, TrackingStatus, utc_now
+from izlek.i18n import tmdb_language
 from izlek.metadata.catalog import normalize_watch_region
 from izlek.metadata.registry import MetadataClientRegistry
 from izlek.repositories.local import (
@@ -24,7 +25,15 @@ from izlek.services.metadata_freshness import metadata_is_fresh
 from izlek.services.metadata_retention import merge_remote_metadata
 from izlek.services.provider_presentation import present_providers
 from izlek.tmdb.client import NetworkError, TmdbClient, TMDbError
-from izlek.tmdb.models import MovieCredits, MovieDetail, MovieSearchResults, MovieVideos
+from izlek.tmdb.models import (
+    MovieCredits,
+    MovieDetail,
+    MovieSearchResults,
+    MovieVideos,
+    TvDetail,
+)
+
+_Detail = TypeVar("_Detail", MovieDetail, TvDetail)
 
 _OPTIONAL = (
     ("credits", "movie_credits"),
@@ -42,7 +51,8 @@ def _date(value: str | None) -> date | None:
         return None
 
 
-def _trailer_url(videos: MovieVideos | None) -> str:
+def _trailer_url(videos: MovieVideos | None, language: str = "") -> str:
+    """Pick a YouTube trailer: UI language first, then official, then any."""
     if videos is None:
         return ""
     choices = [
@@ -52,8 +62,32 @@ def _trailer_url(videos: MovieVideos | None) -> str:
     ]
     if not choices:
         return ""
-    selected = next((video for video in choices if video.official), choices[0])
+    primary = (language or tmdb_language()).split("-", 1)[0].lower()
+    localized = [video for video in choices if video.iso_639_1 == primary]
+    pool = localized or choices
+    selected = next((video for video in pool if video.official), pool[0])
     return "https://www.youtube.com/watch?v=" + selected.key
+
+
+def with_overview_fallback(
+    detail: _Detail, fetch: Callable[..., _Detail], language: str
+) -> _Detail:
+    """Fill an empty localized overview from TMDb's English record.
+
+    TMDb returns an empty ``overview`` when no translation exists for the
+    requested language; one extra request keeps the detail page useful.
+    """
+    if (detail.overview or "").strip():
+        return detail
+    if (language or "").lower().startswith("en"):
+        return detail
+    try:
+        english = fetch(detail.id, language="en-US")
+    except TMDbError:
+        return detail
+    if not (english.overview or "").strip():
+        return detail
+    return detail.model_copy(update={"overview": english.overview})
 
 
 class MovieDetailService:
@@ -102,7 +136,9 @@ class MovieDetailService:
                     name: executor.submit(getattr(self.client, method), movie_id)
                     for name, method in _OPTIONAL
                 }
-                detail = main.result()
+                detail = with_overview_fallback(
+                    main.result(), self.client.movie, self.client.language
+                )
                 extra_data: dict[str, Any] = {}
                 for name, future in extras.items():
                     try:

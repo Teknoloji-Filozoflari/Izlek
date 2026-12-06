@@ -528,3 +528,41 @@ def test_stale_movie_cache_survives_refresh_failure(tmp_path, monkeypatch, failu
         finally:
             controller.close()
     engine.dispose()
+
+
+def test_trailer_prefers_ui_language_then_official():
+    from izlek.services.movie_detail import _trailer_url
+    from izlek.tmdb.models import MovieVideos
+
+    videos = MovieVideos.model_validate({"id": 1, "results": [
+        {"key": "enOfficial", "site": "YouTube", "type": "Trailer", "name": "a",
+         "official": True, "iso_639_1": "en"},
+        {"key": "trTrailer", "site": "YouTube", "type": "Trailer", "name": "b",
+         "iso_639_1": "tr"},
+    ]})
+    assert _trailer_url(videos, "tr-TR").endswith("trTrailer")
+    assert _trailer_url(videos, "de-DE").endswith("enOfficial")
+
+
+def test_empty_localized_overview_uses_english():
+    from izlek.services.movie_detail import with_overview_fallback
+    from izlek.tmdb.client import NetworkError
+    from izlek.tmdb.models import MovieDetail
+
+    local = MovieDetail.model_validate(
+        {"id": 5, "title": "Başlık", "original_title": "Title", "overview": ""}
+    )
+    calls = []
+
+    def english(movie_id, *, language):
+        calls.append((movie_id, language))
+        return local.model_copy(update={"overview": "English story"})
+
+    assert with_overview_fallback(local, english, "tr-TR").overview == "English story"
+    assert calls == [(5, "en-US")]
+    assert with_overview_fallback(local, english, "en-US").overview == ""
+
+    def offline(movie_id, *, language):
+        raise NetworkError("offline")
+
+    assert with_overview_fallback(local, offline, "tr-TR").overview == ""

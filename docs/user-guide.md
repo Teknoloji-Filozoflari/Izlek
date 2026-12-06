@@ -4,7 +4,7 @@
 
 ## Global arama
 
-Ana penceredeki her sayfadan **Ctrl+K** ile arama açılır, **Esc** ile kapanır. En az üç karakter girildiğinde 300 ms bekledikten sonra TMDb film ve dizi aramaları arka planda paralel çalışır. Sonuçlar ayrı başlıklarda orijinal ad, yıl, tür ve cache'lenmiş posterle gösterilir. Sonuca tıklamak medya detay sayfasını açar. Çevrimdışıyken açıklayıcı hata gösterilir.
+Ana penceredeki her sayfadan **Ctrl+K** ile arama açılır, **Esc** ile kapanır. En az iki karakter girildiğinde 300 ms bekledikten sonra TMDb film ve dizi aramaları arka planda paralel çalışır. Sonuçlar ayrı başlıklarda orijinal ad, yıl, tür ve cache'lenmiş posterle gösterilir. Sonuca tıklamak medya detay sayfasını açar. Çevrimdışıyken açıklayıcı hata gösterilir.
 
 ## Keşfet
 
@@ -20,7 +20,7 @@ içerikler gösterilmez. İzlenecek veya izlenmekte olan öneriler gösterilebil
 Önerilen içeriği açtıktan sonra **Geri** veya **Esc** bir önceki içeriğe döner;
 öneri zincirinin başına gelince arama/kütüphane sayfasına dönülür.
 
-Keşfet aramasında **Yönetmen** veya **Oyuncu** seçeneğine geçip en az üç karakterlik bir ad
+Keşfet aramasında **Yönetmen** veya **Oyuncu** seçeneğine geçip en az iki karakterlik bir ad
 yazabilirsin (ör. Christopher Nolan). Eşleşen kişilerden birini seçince
 yönettiği veya oynadığı yapımlar afişli kartlarla, en yeniden eskiye gösterilir.
 Soldaki **Film / Dizi** seçimi aynı kişinin ilgili yapımlarını getirir.

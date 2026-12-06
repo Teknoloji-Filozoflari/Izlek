@@ -21,3 +21,27 @@ def test_configure_logging_is_repeatable(tmp_path: Path):
             logger.removeHandler(handler)
             handler.close()
     logger.setLevel(logging.NOTSET)
+
+
+def test_app_start_opens_log_and_records_uncaught_errors(tmp_path, monkeypatch):
+    import logging
+    import sys
+
+    from izlek import app
+
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path))
+    monkeypatch.setattr(sys, "excepthook", lambda *args: None)
+    app._start_logging()
+    try:
+        error = RuntimeError("deneme")
+        sys.excepthook(RuntimeError, error, None)
+        for handler in logging.getLogger("izlek").handlers:
+            handler.flush()
+        text = (tmp_path / "izlek/logs/izlek.log").read_text(encoding="utf-8")
+        assert "başlatılıyor" in text
+        assert "Yakalanmamış hata" in text and "deneme" in text
+    finally:
+        logger = logging.getLogger("izlek")
+        for handler in logger.handlers[:]:
+            logger.removeHandler(handler)
+            handler.close()

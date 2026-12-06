@@ -24,7 +24,7 @@ from izlek.services.custom_lists import CustomListsService
 from izlek.services.metadata_enrichment import enrich_detail
 from izlek.services.metadata_freshness import metadata_is_fresh
 from izlek.services.metadata_retention import merge_remote_metadata
-from izlek.services.movie_detail import _trailer_url
+from izlek.services.movie_detail import _trailer_url, with_overview_fallback
 from izlek.services.provider_presentation import present_providers
 from izlek.services.tv_status import TvProgress, automatic_status
 from izlek.tmdb.client import NetworkError, TmdbClient, TMDbError
@@ -103,12 +103,17 @@ class TvDetailService:
         season_watched: dict[int, int] = {}
         for summary in detail.seasons:
             local = by_season.get(summary.season_number, [])
+            season_watched[summary.season_number] = sum(
+                bool(progress and progress.watched) for _, progress in local
+            )
+            # Specials (season 0) are optional extras: they never block or
+            # count toward completion, matching the regular-episode totals.
+            if summary.season_number <= 0:
+                continue
             missing += max(0, summary.episode_count - len(local))
-            season_watched[summary.season_number] = 0
             for episode, progress in local:
                 watched = bool(progress and progress.watched)
                 watched_count += watched
-                season_watched[summary.season_number] += watched
                 if episode.air_date is not None and episode.air_date <= today:
                     aired_count += 1
                     unwatched_aired_count += not watched
@@ -118,7 +123,11 @@ class TvDetailService:
                 aired_count,
                 unwatched_aired_count,
                 missing,
-                sum(season.episode_count for season in detail.seasons),
+                sum(
+                    season.episode_count
+                    for season in detail.seasons
+                    if season.season_number > 0
+                ),
             ),
             season_watched,
         )
@@ -137,7 +146,13 @@ class TvDetailService:
         else:
             # Portable imports may contain progress without full TMDb details.
             # Completion cannot be inferred from a partially known episode list.
-            rows = EpisodeRepository(session).list_for_media_with_progress(media_id)
+            rows = [
+                row
+                for row in EpisodeRepository(session).list_for_media_with_progress(
+                    media_id
+                )
+                if row[0].season_number > 0
+            ]
             today = date.today()
             progress = TvProgress(
                 watched_count=sum(
@@ -178,7 +193,9 @@ class TvDetailService:
                     name: executor.submit(getattr(self.client, method), tv_id)
                     for name, method in _OPTIONAL
                 }
-                detail = main.result()
+                detail = with_overview_fallback(
+                    main.result(), self.client.tv, self.client.language
+                )
                 extra_data: dict[str, Any] = {}
                 for name, future in extras.items():
                     try:

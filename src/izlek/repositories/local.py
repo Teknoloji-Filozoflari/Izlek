@@ -345,6 +345,16 @@ class TransferRepository:
             )
         )
 
+    def tags(self) -> list[Tag]:
+        return list(self.session.scalars(select(Tag).order_by(Tag.name, Tag.id)))
+
+    def tag_items(self) -> list[MediaTag]:
+        return list(
+            self.session.scalars(
+                select(MediaTag).order_by(MediaTag.tag_id, MediaTag.media_id)
+            )
+        )
+
     def list_items(self) -> list[CustomListItem]:
         return list(
             self.session.scalars(

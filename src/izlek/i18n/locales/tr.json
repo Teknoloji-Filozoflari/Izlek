@@ -292,7 +292,7 @@
     "placeholder": "Film veya dizi ara",
     "global": "Global Arama",
     "type": "Arama türü",
-    "min_chars": "Aramak için en az 3 karakter yazın.",
+    "min_chars": "Aramak için en az 2 karakter yazın.",
     "no_results": "Sonuç bulunamadı",
     "failed": "Arama tamamlanamadı",
     "by_title": "Başlığa göre",

@@ -1,5 +1,6 @@
 """Qt Quick application entry point."""
 
+import logging
 import sys
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from PySide6.QtGui import QGuiApplication, QIcon, QWindow
 from PySide6.QtQml import QQmlApplicationEngine
 
 from izlek import __version__
+from izlek.core.logging import configure_logging
 from izlek.core.paths import app_paths
 from izlek.db.engine import initialize_database
 from izlek.metadata.registry import MetadataClientRegistry
@@ -291,6 +293,25 @@ def create_application(
     return application, engine, window
 
 
+def _start_logging() -> None:
+    """Open the rotating log file and record uncaught errors for bug reports."""
+    try:
+        logger = configure_logging()
+    except OSError:
+        return  # A read-only state directory must not block the app.
+    logger.info("İzlek %s başlatılıyor (%s)", __version__, sys.platform)
+    previous_hook = sys.excepthook
+
+    def log_uncaught(exc_type, exc, traceback) -> None:
+        if not issubclass(exc_type, KeyboardInterrupt):
+            logging.getLogger("izlek").critical(
+                "Yakalanmamış hata", exc_info=(exc_type, exc, traceback)
+            )
+        previous_hook(exc_type, exc, traceback)
+
+    sys.excepthook = log_uncaught
+
+
 def main() -> int:
     """Start the desktop application."""
     package_smoke = "--package-smoke-test" in sys.argv[1:]
@@ -302,6 +323,7 @@ def main() -> int:
                 raise RuntimeError(
                     f"Paket kullanıcı verisini uygulama yanına yazamaz: {resolved}"
                 )
+    _start_logging()
     database = initialize_database()
     try:
         application, engine, window = create_application(

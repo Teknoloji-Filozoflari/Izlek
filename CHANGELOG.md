@@ -5,8 +5,24 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- JSON yedek şeması 5: kullanıcı etiketleri ve etiketli içerikler artık
+  dışa/içe aktarılıyor. Etiketler adla, büyük/küçük harfe duyarsız
+  birleştirilir; şema 4 ve öncesi yedekler aynen içe aktarılır.
+- Uygulama artık dönen bir log dosyası tutuyor (XDG state altında
+  `izlek/logs/izlek.log`); yakalanmamış hatalar da buraya yazılıyor.
+
 ### Fixed
 
+- Özel bölümler (Sezon 0) dizinin otomatik "İzlendi" kararını engelliyordu;
+  artık yalnız normal sezonlar tamamlanmaya sayılıyor ve özel bölümler
+  "yayınlanmış izlenmemiş bölüm" uyarısı vermiyor.
+- Fragmanlar yalnız arayüz dilinde isteniyordu; artık arayüz dili, İngilizce ve
+  dilsiz videolar isteniyor, arayüz dilindeki fragman öncelikli seçiliyor.
+- Arayüz dilinde özeti olmayan film/dizilerde İngilizce özet gösteriliyor.
+- Arama alt sınırı 3'ten 2 karaktere indi; "Up", "It", "Us" gibi yapımlar
+  aranabiliyor.
 - Diziler kart sürükleme testinin Continue Watching busy şeridi kapanırken
   offscreen Qt altında tıklamayı iptal etmesi (main CI flake); TV detay /
   dizi kütüphanesi UI beklemeleri uzatıldı; CI quality pytest çökmesinde

@@ -292,7 +292,7 @@
     "placeholder": "Search movies or shows",
     "global": "Global Search",
     "type": "Search type",
-    "min_chars": "Type at least 3 characters to search.",
+    "min_chars": "Type at least 2 characters to search.",
     "no_results": "No results found",
     "failed": "Search could not be completed",
     "by_title": "By title",

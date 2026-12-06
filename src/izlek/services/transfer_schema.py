@@ -15,7 +15,7 @@ from izlek.tmdb.models import (
     TvSearchResults,
 )
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 _SQLITE_MAX_INT = 2**63 - 1
 
 
@@ -151,6 +151,24 @@ class CustomListExport(TransferModel):
         return value
 
 
+class TagItemExport(MediaRef):
+    added_at: datetime
+
+
+class TagExport(TransferModel):
+    name: str = Field(min_length=1, max_length=80)
+    created_at: datetime
+    items: list[TagItemExport] = Field(default_factory=list)
+
+    @field_validator("name")
+    @classmethod
+    def clean_name(cls, value: str) -> str:
+        value = " ".join(value.split())
+        if not value:
+            raise ValueError("Etiket adı boş olamaz")
+        return value
+
+
 class IzlekExport(TransferModel):
     schema_version: Literal[SCHEMA_VERSION]
     exported_at: datetime
@@ -160,6 +178,7 @@ class IzlekExport(TransferModel):
     episodes: list[EpisodeProgressExport]
     favorites: list[MediaRef]
     lists: list[CustomListExport]
+    tags: list[TagExport] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_references(self) -> Self:
@@ -177,6 +196,7 @@ class IzlekExport(TransferModel):
         references.extend(
             item for custom_list in self.lists for item in custom_list.items
         )
+        references.extend(item for tag in self.tags for item in tag.items)
         if any(
             (item.media_type, item.tmdb_id) not in media_keys for item in references
         ):
