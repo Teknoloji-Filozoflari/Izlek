@@ -15,12 +15,13 @@ from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from izlek.db.engine import create_session_factory, initialize_database
-from izlek.db.models import MediaType, TrackingStatus
+from izlek.db.models import MediaTag, MediaType, TrackingStatus
 from izlek.repositories.local import (
     CustomListRepository,
     EpisodeRepository,
     MediaRepository,
     SeasonRepository,
+    TagRepository,
     TransferRepository,
     UserMediaRepository,
 )
@@ -51,6 +52,7 @@ _SCHEMA_MIGRATIONS: dict[int, Callable[[dict[str, Any]], dict[str, Any]]] = {
     1: lambda payload: dict(payload),  # v1 has no personal card order.
     2: lambda payload: dict(payload),  # v2 has no personal reviews/dismissals.
     3: lambda payload: dict(payload),  # v3 has no watched_at / rewatch_count.
+    4: lambda payload: dict(payload),  # v4 has no user tags.
 }
 _BLOCKED_METADATA_KEYS = {
     "access_token",
@@ -292,6 +294,8 @@ class TransferService:
             progress_rows = records.episode_progress()
             list_rows = records.lists()
             list_item_rows = records.list_items()
+            tag_rows = records.tags()
+            tag_item_rows = records.tag_items()
 
             media_by_id = {item.id: item for item in media_rows}
             seasons_by_id = {item.id: item for item in season_rows}
@@ -413,6 +417,24 @@ class TransferService:
                 }
                 for custom_list in list_rows
             ]
+            items_by_tag: dict[int, list] = defaultdict(list)
+            for member in tag_item_rows:
+                item = media_by_id[member.media_id]
+                items_by_tag[member.tag_id].append(
+                    {
+                        "tmdb_id": item.tmdb_id,
+                        "media_type": item.media_type.value,
+                        "added_at": _aware(member.added_at),
+                    }
+                )
+            tags = [
+                {
+                    "name": tag.name,
+                    "created_at": _aware(tag.created_at),
+                    "items": items_by_tag[tag.id],
+                }
+                for tag in tag_rows
+            ]
 
         return IzlekExport.model_validate(
             {
@@ -424,6 +446,7 @@ class TransferService:
                 "episodes": progress,
                 "favorites": favorites,
                 "lists": lists,
+                "tags": tags,
             }
         )
 
@@ -531,6 +554,8 @@ class TransferService:
             "list_items": sum(len(item.items) for item in document.lists),
             "duplicate_media": len(document.media) - len(media_keys),
             "duplicate_lists": len(document.lists) - len(list_names),
+            "tags": len({item.name.casefold() for item in document.tags}),
+            "tag_items": sum(len(item.items) for item in document.tags),
         }
 
     def preview_file(self, path: Path) -> dict[str, int | str]:
@@ -555,6 +580,9 @@ class TransferService:
             "lists_merged": 0,
             "list_items_added": 0,
             "list_items_existing": 0,
+            "tags_created": 0,
+            "tags_merged": 0,
+            "tag_items_added": 0,
             "skipped": parsed.skipped,
             "metadata_skipped": metadata_skipped,
         }
@@ -772,6 +800,26 @@ class TransferService:
                 member.added_at = _naive(member_data.added_at) or member.added_at
                 existing_members[media.id] = member
                 report["list_items_added"] += 1
+
+        tag_repo = TagRepository(session)
+        tags_by_name = {tag.name.casefold(): tag for tag in tag_repo.list_all()}
+        for record in document.tags:
+            key = record.name.casefold()
+            tag = tags_by_name.get(key)
+            if tag is None:
+                tag = tag_repo.create(record.name)
+                tag.created_at = _naive(record.created_at) or tag.created_at
+                tags_by_name[key] = tag
+                report["tags_created"] += 1
+            else:
+                report["tags_merged"] += 1
+            for member_data in record.items:
+                media = media_by_key[(member_data.media_type, member_data.tmdb_id)]
+                if session.get(MediaTag, (tag.id, media.id)) is not None:
+                    continue
+                link = tag_repo.attach(tag.id, media.id)
+                link.added_at = _naive(member_data.added_at) or link.added_at
+                report["tag_items_added"] += 1
 
         session.flush()
 

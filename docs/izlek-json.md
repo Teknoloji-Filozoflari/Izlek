@@ -9,14 +9,15 @@ dosya SQLite dosya yolundan ve kurulumdan bağımsız kalır.
 
 ```json
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "exported_at": "2026-10-03T18:00:00Z",
   "app_version": "0.1.0",
   "media": [],
   "tracking": [],
   "episodes": [],
   "favorites": [],
-  "lists": []
+  "lists": [],
+  "tags": []
 }
 ```
 
@@ -27,6 +28,9 @@ dosya SQLite dosya yolundan ve kurulumdan bağımsız kalır.
 - `episodes`: İzlenen bölüm durumu ve izlenme zamanı.
 - `favorites`: Durumdan bağımsız favori medya referansları.
 - `lists`: Özel listeler, sıraları ve medya üyelikleri.
+- `tags`: Kullanıcı etiketleri (`name`, `created_at`) ve etiketli medya
+  referansları (`items`). Şema 5 ile eklendi; eski yedeklerde alan yoksa boş
+  kabul edilir.
 
 Token, authorization alanları, yerel cache yolları ve SQLite satır kimlikleri
 export edilmez. Poster, backdrop ve bölüm görseli değerleri TMDb'nin taşınabilir
@@ -70,6 +74,8 @@ veritabanına yazılmaz. Onaylanan import tek SQLite transaction içinde uygulan
   satırıyla birlikte alınır. Eski yedekte alan yoksa yerel değerler silinmez.
 - Liste adları büyük/küçük harfe duyarsız eşleştirilir. Mevcut liste korunur,
   eksik üyeler eklenir ve aynı medya üyeliği çoğaltılmaz.
+- Etiketler de büyük/küçük harfe duyarsız adla eşleştirilir; mevcut etiket
+  korunur, eksik bağlantılar eklenir, import hiçbir etiketi kaldırmaz.
 
 ## Şema sürümleri
 

@@ -155,8 +155,9 @@ def test_export_import_round_trip_preserves_equivalent_user_state(tmp_path):
             "episodes",
             "favorites",
             "lists",
+            "tags",
         }
-        assert payload["schema_version"] == 4
+        assert payload["schema_version"] == 5
         assert "export-edilmemeli" not in raw
         assert "/tmp/private-cache" not in raw
         assert report["media"] == 2
@@ -174,6 +175,9 @@ def test_export_import_round_trip_preserves_equivalent_user_state(tmp_path):
             "lists_merged": 0,
             "list_items_added": 3,
             "list_items_existing": 0,
+            "tags_created": 0,
+            "tags_merged": 0,
+            "tag_items_added": 0,
             "skipped": 0,
             "metadata_skipped": 0,
         }
@@ -398,4 +402,80 @@ def test_export_reads_one_snapshot_during_concurrent_status_change(
                 == TrackingStatus.WATCHED
             )
     finally:
+        engine.dispose()
+
+
+def test_tags_round_trip_and_merge_case_insensitively(tmp_path):
+    from izlek.db.models import MediaTag, Tag
+    from izlek.repositories.local import TagRepository
+
+    source_engine = initialize_database(tmp_path / "source.sqlite3")
+    target_engine = initialize_database(tmp_path / "target.sqlite3")
+    source_factory = create_session_factory(source_engine)
+    target_factory = create_session_factory(target_engine)
+    _seed_full_state(source_factory)
+    with source_factory.begin() as session:
+        tags = TagRepository(session)
+        media_ids = list(session.scalars(select(MediaItem.id).order_by(MediaItem.id)))
+        cozy = tags.create("Rahat izlik")
+        rewatch = tags.create("Tekrar")
+        for media_id in media_ids:
+            tags.attach(cozy.id, media_id)
+        tags.attach(rewatch.id, media_ids[0])
+    with target_factory.begin() as session:
+        TagRepository(session).create("RAHAT IZLIK")  # same tag, other case
+    source = TransferService(source_factory)
+    target = TransferService(target_factory)
+    export_path = tmp_path / "tags.json"
+    try:
+        source.export_file(export_path)
+        payload = json.loads(export_path.read_text(encoding="utf-8"))
+        assert {tag["name"]: len(tag["items"]) for tag in payload["tags"]} == {
+            "Rahat izlik": 2,
+            "Tekrar": 1,
+        }
+        assert source.preview_file(export_path)["tag_items"] == 3
+
+        report = target.import_file(export_path)
+        assert report["tags_created"] == 1
+        assert report["tags_merged"] == 1
+        assert report["tag_items_added"] == 3
+
+        again = target.import_file(export_path)
+        assert again["tags_created"] == 0
+        assert again["tag_items_added"] == 0
+        with target_factory() as session:
+            assert session.scalar(select(func.count()).select_from(Tag)) == 2
+            assert session.scalar(select(func.count()).select_from(MediaTag)) == 3
+    finally:
+        source.close()
+        target.close()
+        source_engine.dispose()
+        target_engine.dispose()
+
+
+def test_v4_backup_without_tags_still_imports(tmp_path):
+    engine = initialize_database(tmp_path / "izlek.sqlite3")
+    service = TransferService(create_session_factory(engine))
+    path = tmp_path / "v4.json"
+    path.write_text(
+        json.dumps(
+            {
+                "schema_version": 4,
+                "exported_at": "2026-10-03T18:00:00Z",
+                "app_version": "1.1.0",
+                "media": [],
+                "tracking": [],
+                "episodes": [],
+                "favorites": [],
+                "lists": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    try:
+        assert service.read_file(path).tags == []
+        assert service.import_file(path)["tags_created"] == 0
+    finally:
+        service.close()
         engine.dispose()
