@@ -38,7 +38,7 @@ dev = ["pytest", "ruff"]
 package = ["pyinstaller>=6.11,<7"]
 
 [project.scripts]
-izlek = "izlek.app:main"
+izlek = "izlek.launcher:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

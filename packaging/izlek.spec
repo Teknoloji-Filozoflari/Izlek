@@ -21,7 +21,7 @@ for migration in (PACKAGE_ROOT / "db/migrations").rglob("*.py"):
 
 hiddenimports = collect_submodules("keyring.backends")
 hiddenimports += collect_submodules("sqlalchemy.dialects.sqlite")
-hiddenimports += ["PySide6.QtSvg"]
+hiddenimports += ["PySide6.QtSvg", "izlek.app"]
 
 analysis = Analysis(
     [str(PACKAGE_ROOT / "__main__.py")],

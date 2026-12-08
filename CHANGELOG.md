@@ -5,6 +5,19 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Fixed
+
+- Açılışta bir bağımlılık yüklenemediğinde (ör. sistemden gelen `pydantic` ile
+  `pydantic-core` sürüm uyuşmazlığı) uygulama artık sessizce
+  kapanmıyor: hata pencere/bildirimle gösteriliyor ve
+  `izlek/logs/startup-error.log` dosyasına yazılıyor.
+
+### Added
+
+- `scripts/install_user.py`: kaynaktan kullanıcı kurulumu ve güncellemesi için
+  sistem paketlerinden yalıtılmış sanal ortam kurar, `pip check` ve ekransız
+  açılış denemesi geçmeden etkin kurulumu değiştirmez.
+
 ## [1.1.1] - 2026-12-06
 
 ### Added
