@@ -26,7 +26,7 @@ Filmler ve Diziler yerel kütüphaneleri, Listeler özel listeleri gösterir. Di
 
 İlk açılışta Alembic migration'ları otomatik uygulanır. Kişisel veritabanı `$XDG_DATA_HOME/izlek/izlek.sqlite3` konumundadır; değişken tanımlı değilse `~/.local/share/izlek/izlek.sqlite3` kullanılır. Komut satırından migration çalıştırmak için kurulu sanal ortamda `python -m alembic -c alembic.ini upgrade head` kullanın. SQLite dosyasını yedeklemeden elle değiştirmeyin.
 
-`No module named izlek` hatasında proje kökünde `.venv/bin/python -m izlek` çalıştırın; paket sanal ortama kurulmamışsa yukarıdaki `pip install -e '.[dev]'` adımını uygulayın. `No module named PySide6` hatasında da bağımlılık kurulumu eksiktir. İnternet erişimi yoksa ve PySide6 dağıtımınızda kuruluysa sanal ortamı `python -m venv --system-site-packages .venv` ile oluşturup `./.venv/bin/python -m pip install --no-deps --no-build-isolation -e .` çalıştırabilirsiniz.
+`No module named izlek` hatasında proje kökünde `.venv/bin/python -m izlek` çalıştırın; paket sanal ortama kurulmamışsa yukarıdaki `pip install -e '.[dev]'` adımını uygulayın. `No module named PySide6` hatasında da bağımlılık kurulumu eksiktir. İnternet erişimi yoksa ve PySide6 dağıtımınızda kuruluysa geçici bir geliştirme ortamı için `python -m venv --system-site-packages .venv` ile oluşturup `./.venv/bin/python -m pip install --no-deps --no-build-isolation -e .` çalıştırabilirsiniz. Bu ortam sistem Python paketlerini paylaşır: dağıtım `pydantic` gibi bir paketi güncellediğinde venv içindeki `pydantic-core` ile sürüm uyuşmazlığı oluşup uygulama açılmayabilir. Günlük kullanım için bu yöntemi kullanmayın; aşağıdaki kullanıcı kurulumunu tercih edin.
 
 Wayland veya X11 oturumunda gerçek pencere açılışını ve sidebar gezinmesini sınamak için normal masaüstü terminalinde şu komutları çalıştırın:
 
@@ -36,6 +36,18 @@ Wayland veya X11 oturumunda gerçek pencere açılışını ve sidebar gezinmesi
 ```
 
 Test, kullanılan Qt platformunu ve QML uyarı sayısını yazar; isteğe bağlı `--gallery`, `--onboarding` ve `--screenshot /tmp/izlek.png` seçenekleri vardır. Normal gezinme denemesi örnek token durumu kullanır; `--onboarding` ilk açılış ekranını sınar. Ekransız doğrulama için `--platform offscreen` kullanılabilir.
+
+## Kaynaktan kullanıcı kurulumu ve güncelleme
+
+Kaynak klasöründen kendi hesabınıza kalıcı kurulum yapmak veya kurulumu güncellemek için (önce `git pull`):
+
+```bash
+python3 scripts/install_user.py
+```
+
+Betik `~/.local/share/izlek-app/envs/<zaman>` altında sistem paketlerini **görmeyen** yeni bir sanal ortam kurar, `pip check` ile bağımlılık uyumunu ve geçici klasörlerle ekransız açılışı (`--package-smoke-test`) doğrular. Ancak bunlar geçerse `~/.local/share/izlek-app/.venv` bağlantısını yeni ortama çevirir ve masaüstü kaydını `.venv/bin/izlek` yoluna yazar. Doğrulama başarısız olursa mevcut kurulum değişmez. Önceki ortam geri dönüş için saklanır (`ln -sfn envs/<eski> ~/.local/share/izlek-app/.venv`). Eskiden `--system-site-packages` ile oluşturulmuş `.venv` klasörü ilk çalıştırmada yalıtılmış ortamla değiştirilir. Kişisel veriler (`~/.local/share/izlek`) bu işlemden etkilenmez. İnternet bağlantısı gerekir; sistem Python'unun ara sürümü değiştiğinde (ör. 3.12 → 3.13) betiği yeniden çalıştırın.
+
+Uygulama açılışta bir modül yüklenemezse artık sessizce kapanmaz: hata bir pencere (PySide6 kullanılamıyorsa `notify-send` bildirimi) ile gösterilir ve tam iz `~/.local/state/izlek/logs/startup-error.log` dosyasına yazılır. Ortam sistem paketlerini paylaşıyorsa mesaj yeniden kurulum komutunu da önerir.
 
 Wayland ve X11 oturumlarında `App info not found for 'izlek'` portal uyarısı görünürse geliştirme başlatıcısını kullanıcı hesabınıza kurun:
 
