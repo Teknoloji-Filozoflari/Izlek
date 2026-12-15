@@ -256,6 +256,9 @@ def test_movie_sections_save_metadata_and_personal_state_survives_restart(tmp_pa
             {"id": 1, "name": "Actor", "character": "Lead", "profilePath": ""}
         ]
         assert detail["directors"] == ["Director"]
+        assert detail["directorPeople"] == [
+            {"id": 2, "name": "Director", "profilePath": ""}
+        ]
         assert detail["companies"] == ["Studio"]
         assert detail["countries"] == ["ABD"]
         assert detail["providers"]["Abonelik"] == ["Stream A"]

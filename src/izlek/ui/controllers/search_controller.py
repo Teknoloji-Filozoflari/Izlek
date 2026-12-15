@@ -311,8 +311,13 @@ class SearchController(QObject):
     @Slot(int, str, str)
     def openActor(self, person_id: int, name: str, kind: str) -> None:
         """Open an exact cast identity without a name lookup or ambiguous match."""
+        self.openPerson(person_id, name, kind, "actor")
+
+    @Slot(int, str, str, str)
+    def openPerson(self, person_id: int, name: str, kind: str, role: str) -> None:
+        """Open an exact person in the given role, as a cast card or follow does."""
         if (self._closed or person_id <= 0 or not name.strip()
-                or kind not in ("movie", "tv")):
+                or kind not in ("movie", "tv") or role not in ("actor", "director")):
             return
         self.search("")
         if self._client is None:
@@ -320,7 +325,7 @@ class SearchController(QObject):
             self.stateChanged.emit()
             return
         self._directors = [{"id": person_id, "name": name.strip()}]
-        self.selectPerson(person_id, kind, "actor")
+        self.selectPerson(person_id, kind, role)
 
     def _directed_works(
         self, generation: int, person_id: int, kind: str,

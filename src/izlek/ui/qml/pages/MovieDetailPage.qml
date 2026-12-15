@@ -15,6 +15,9 @@ Rectangle {
     signal backRequested()
     signal movieSelected(int itemId)
     signal actorSelected(int personId, string name)
+    signal directorSelected(int personId, string name)
+    // Follow buttons need the People page's controller; galleries may run without it.
+    property var followController: typeof peopleController !== "undefined" ? peopleController : null
     color: Tokens.Theme.background
 
     ScrollView {
@@ -266,9 +269,59 @@ Rectangle {
                         columns: width >= 850 ? 3 : 1
                         columnSpacing: Tokens.Theme.spaceLg
                         rowSpacing: Tokens.Theme.spaceMd
+                        ColumnLayout {
+                            objectName: "movieDirectors"
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            Layout.minimumWidth: 0
+                            Layout.alignment: Qt.AlignTop
+                            SectionHeader { title: (i18n.revision, i18n.t("detail.director")); Layout.fillWidth: true }
+                            Label {
+                                visible: (page.controller.detail.directorPeople || []).length === 0
+                                text: "Bilgi bulunmuyor."
+                                color: Tokens.Theme.textSecondary
+                            }
+                            Flow {
+                                Layout.fillWidth: true
+                                spacing: Tokens.Theme.spaceSm
+                                Repeater {
+                                    model: page.controller.detail.directorPeople || []
+                                    delegate: RowLayout {
+                                        id: directorChip
+                                        required property var modelData
+                                        readonly property bool following: !!page.followController
+                                            && (page.followController.followedIds || []).indexOf(modelData.id) >= 0
+                                        spacing: Tokens.Theme.spaceXs
+                                        IzlekButton {
+                                            objectName: "movieDirectorName"
+                                            text: directorChip.modelData.name
+                                            variant: "ghost"
+                                            enabled: directorChip.modelData.id > 0
+                                            onClicked: page.directorSelected(directorChip.modelData.id,
+                                                                             directorChip.modelData.name)
+                                        }
+                                        IzlekButton {
+                                            objectName: "movieDirectorFollow"
+                                            visible: !!page.followController && directorChip.modelData.id > 0
+                                            text: directorChip.following
+                                                  ? "✓ " + (i18n.revision, i18n.t("people.following"))
+                                                  : (i18n.revision, i18n.t("people.follow"))
+                                            variant: directorChip.following ? "secondary" : "primary"
+                                            Accessible.name: directorChip.following
+                                                ? i18n.tf("people.unfollow_a11y", directorChip.modelData.name)
+                                                : i18n.tf("people.follow_a11y", directorChip.modelData.name)
+                                            onClicked: directorChip.following
+                                                ? page.followController.unfollow(directorChip.modelData.id)
+                                                : page.followController.follow(
+                                                      directorChip.modelData.id, directorChip.modelData.name,
+                                                      "director", directorChip.modelData.profilePath || "")
+                                        }
+                                    }
+                                }
+                            }
+                        }
                         Repeater {
                             model: [
-                                {title: (i18n.revision, i18n.t("detail.director")), values: page.controller.detail.directors || []},
                                 {title: (i18n.revision, i18n.t("detail.companies")), values: page.controller.detail.companies || []},
                                 {title: (i18n.revision, i18n.t("detail.countries")), values: page.controller.detail.countries || []}
                             ]

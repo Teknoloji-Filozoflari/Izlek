@@ -7,6 +7,16 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Kişiler** sayfası (kenar çubuğunda, `Ctrl+9`): sevdiğin oyuncu ve
+  yönetmenleri takip et. Kartta kaç yapımını izlediğin ve sıradaki ya da
+  yeni çıkan yapımı görünür; **Takip ettiklerinden yeni** şeridi yaklaşan ve
+  son 90 günde çıkan yapımları toplar. Kişiye tıklayınca filmografisi
+  Tümü / İzlemediklerim / Yakında süzgeçleriyle açılır; filmler buradan
+  izlendi işaretlenir, her yapım İzlenecek listesine eklenir.
+- **Takip et** düğmesi oyuncu/yönetmen sonuçlarında ve film detayındaki
+  yönetmenin yanında. Önerilenler sekmesi izlediklerinde en az üç kez geçen
+  kişileri önerir. Takip listesi JSON yedeğine yazılır ve geri yüklenir.
+
 - **Ödüller** sayfası (kenar çubuğunda Anasayfa'nın altında, `Ctrl+6`):
   Oscar, Altın Küre, Emmy, BAFTA, Cannes, Berlin, Venedik, Altın Portakal ve
   dünyanın öbür önemli film/dizi ödülleri. Ödül seçici bölgelere göre

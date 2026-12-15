@@ -18,7 +18,8 @@
     "settings": "Settings",
     "awards": "Awards",
     "expand": "Expand menu",
-    "collapse": "Collapse menu"
+    "collapse": "Collapse menu",
+    "people": "People"
   },
   "page": {
     "home": "Home",
@@ -470,5 +471,60 @@
       "failed_write": "Award data could not be saved. The previous data is kept."
     },
     "go_settings": "Go to Settings"
+  },
+  "people": {
+    "title": "People",
+    "subtitle": "New and unwatched work from the actors and directors you follow.",
+    "tab": {
+      "following": "Following",
+      "suggested": "Suggested for you"
+    },
+    "refreshing": "Updating from TMDb…",
+    "date": "{day} {month} {year}",
+    "soon": "No date yet",
+    "role": {
+      "actor": "Actor",
+      "director": "Director"
+    },
+    "kind": {
+      "movie": "Movie",
+      "tv": "Series"
+    },
+    "progress": "{watched}/{total} watched",
+    "line": {
+      "coming": "New: {title}, {date}",
+      "next": "Not watched yet: {title}",
+      "all_watched": "You've watched them all",
+      "loading": "Loading their work…",
+      "nothing": "No titles found yet"
+    },
+    "row_coming": "Out {date}",
+    "news_title": "New from people you follow",
+    "news_coming": "Out {date}",
+    "news_out": "Released {date}",
+    "suggest_reason": "In {count} titles you watched: {titles}",
+    "suggest_hint": "Picked from what you watched. Only titles whose details you opened count.",
+    "follow": "Follow",
+    "following": "Following",
+    "unfollow": "Unfollow",
+    "follow_a11y": "Follow {name}",
+    "unfollow_a11y": "Unfollow {name}",
+    "add": "+ Watchlist",
+    "added": "In your list",
+    "mark": "Watched it",
+    "marked": "Watched",
+    "mark_a11y": "Mark {title} as watched",
+    "unmark_a11y": "Unmark {title} as watched",
+    "filter": {
+      "all": "All",
+      "unwatched": "Unwatched",
+      "upcoming": "Coming soon"
+    },
+    "empty_title": "You're not following anyone yet",
+    "empty_body": "Start with the Follow button next to a director on a movie's page, or in the people search on Discover.",
+    "empty_suggested": "A suggestion needs someone who shows up in at least 3 titles. Open the details of a few titles and this fills up.",
+    "empty_filter": "No titles match this filter.",
+    "token_invalid": "The TMDb key is invalid. You can enter a new one in Settings.",
+    "directors": "Director"
   }
 }

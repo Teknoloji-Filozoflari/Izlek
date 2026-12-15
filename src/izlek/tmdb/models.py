@@ -32,6 +32,7 @@ class MovieSummary(ApiModel):
     release_date: str | None = None
     vote_average: float = 0.0
     vote_count: int = 0
+    genre_ids: list[int] = Field(default_factory=list)
 
 
 class TvSummary(ApiModel):
@@ -44,6 +45,7 @@ class TvSummary(ApiModel):
     first_air_date: str | None = None
     vote_average: float = 0.0
     vote_count: int = 0
+    genre_ids: list[int] = Field(default_factory=list)
 
 
 class MovieSearchResults(ApiModel):
@@ -69,6 +71,11 @@ class PersonSummary(ApiModel):
     id: int
     name: str
     known_for_department: str = ""
+    profile_path: str | None = None
+
+
+class PersonDetail(PersonSummary):
+    """The few profile fields needed to show a followed person."""
 
 
 class PersonSearchResults(ApiModel):
@@ -86,16 +93,24 @@ class DirectedTvCredit(TvSummary):
     job: str = ""
 
 
+class CastMovieCredit(MovieSummary):
+    character: str = ""
+
+
+class CastTvCredit(TvSummary):
+    character: str = ""
+
+
 class PersonMovieCredits(ApiModel):
     id: int
     crew: list[DirectedMovieCredit] = Field(default_factory=list)
-    cast: list[MovieSummary] = Field(default_factory=list)
+    cast: list[CastMovieCredit] = Field(default_factory=list)
 
 
 class PersonTvCredits(ApiModel):
     id: int
     crew: list[DirectedTvCredit] = Field(default_factory=list)
-    cast: list[TvSummary] = Field(default_factory=list)
+    cast: list[CastTvCredit] = Field(default_factory=list)
 
 
 class CollectionMembership(ApiModel):
@@ -149,6 +164,7 @@ class CrewMember(ApiModel):
     id: int
     name: str
     job: str
+    profile_path: str | None = None
 
 
 class MovieCredits(ApiModel):

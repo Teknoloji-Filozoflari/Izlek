@@ -18,7 +18,8 @@
     "settings": "Parametrlər",
     "awards": "Mükafatlar",
     "expand": "Menyunu genişlət",
-    "collapse": "Menyunu daralt"
+    "collapse": "Menyunu daralt",
+    "people": "Şəxslər"
   },
   "page": {
     "home": "Ana səhifə",
@@ -470,5 +471,60 @@
       "failed_write": "Mükafat məlumatı saxlanıla bilmədi. Əvvəlki məlumat saxlanılır."
     },
     "go_settings": "Parametrlərə keç"
+  },
+  "people": {
+    "title": "Şəxslər",
+    "subtitle": "İzlədiyin aktyor və rejissorların yeni və baxmadığın işləri.",
+    "tab": {
+      "following": "İzlədiklərim",
+      "suggested": "Sənə tövsiyələr"
+    },
+    "refreshing": "TMDb-dən yenilənir…",
+    "date": "{day} {month} {year}",
+    "soon": "Tarixi bəlli deyil",
+    "role": {
+      "actor": "Aktyor",
+      "director": "Rejissor"
+    },
+    "kind": {
+      "movie": "Film",
+      "tv": "Serial"
+    },
+    "progress": "{watched}/{total} baxılıb",
+    "line": {
+      "coming": "Yeni: {title}, {date}",
+      "next": "Baxmadığın: {title}",
+      "all_watched": "Hamısına baxmısan",
+      "loading": "İşləri yüklənir…",
+      "nothing": "Hələ iş tapılmadı"
+    },
+    "row_coming": "{date} çıxır",
+    "news_title": "İzlədiklərindən yeni",
+    "news_coming": "{date} çıxır",
+    "news_out": "{date} çıxdı",
+    "suggest_reason": "Baxdığın {count} işdə var: {titles}",
+    "suggest_hint": "Baxdıqlarından seçildi. Yalnız təfərrüatını açdığın işlər sayılır.",
+    "follow": "İzlə",
+    "following": "İzlənilir",
+    "unfollow": "İzləməni dayandır",
+    "follow_a11y": "{name} şəxsini izlə",
+    "unfollow_a11y": "{name} şəxsini izləməni dayandır",
+    "add": "+ Baxılacaq",
+    "added": "Siyahındadır",
+    "mark": "Baxdım",
+    "marked": "Baxılıb",
+    "mark_a11y": "{title} baxılıb kimi qeyd et",
+    "unmark_a11y": "{title} baxılıb qeydini götür",
+    "filter": {
+      "all": "Hamısı",
+      "unwatched": "Baxmadıqlarım",
+      "upcoming": "Tezliklə"
+    },
+    "empty_title": "Hələ heç kimi izləmirsən",
+    "empty_body": "Filmin səhifəsində rejissorun yanındakı və ya Kəşf et bölməsindəki şəxs axtarışındakı İzlə düyməsi ilə başla.",
+    "empty_suggested": "Tövsiyə üçün ən azı 3 işdə rastlaşdığın biri lazımdır. Bir neçə işin təfərrüatını açanda burası dolacaq.",
+    "empty_filter": "Bu filtrdə iş yoxdur.",
+    "token_invalid": "TMDb açarı etibarsızdır. Ayarlardan yeni açar daxil edə bilərsən.",
+    "directors": "Rejissor"
   }
 }

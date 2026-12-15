@@ -23,7 +23,7 @@ ApplicationWindow {
     // New pages go at the end so existing indexes and shortcuts stay stable.
     readonly property var pageComponents: [
         discoverPage, moviesPage, showsPage, listsPage, homePage, settingsPage,
-        awardsPage
+        awardsPage, peoplePage
     ]
 
     function applyThemeMode() {
@@ -45,6 +45,8 @@ ApplicationWindow {
             continueController.cancelPending()
         } else if (index === 6)
             awardsController.cancelPending()
+        else if (index === 7)
+            peopleController.cancelPending()
     }
 
     function isMovieDetail(item) {
@@ -93,8 +95,12 @@ ApplicationWindow {
     }
 
     function openActor(personId, name, kind) {
+        window.openPerson(personId, name, kind, "actor")
+    }
+
+    function openPerson(personId, name, kind, role) {
         window.navigate(0)
-        contentStack.currentItem.showActor(personId, name, kind)
+        contentStack.currentItem.showPerson(personId, name, kind, role)
     }
 
     function goBack() {
@@ -130,6 +136,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+4"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(3) }
     Shortcut { sequence: "Ctrl+5"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(4) }
     Shortcut { sequence: "Ctrl+6"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(6) }
+    Shortcut { sequence: "Ctrl+9"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(7) }
     Shortcut { sequence: "Ctrl+,"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(5) }
     Shortcut {
         sequence: "Escape"
@@ -257,6 +264,17 @@ ApplicationWindow {
                     onActivated: window.navigate(3)
                 }
                 NavItem {
+                    objectName: "navPeople"
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
+                    label: (i18n.revision, i18n.t("nav.people"))
+                    iconSource: Qt.resolvedUrl("../../resources/icons/people.svg")
+                    selected: window.currentIndex === 7
+                    compact: window.compactSidebar
+                    onActivated: window.navigate(7)
+                }
+                NavItem {
                     objectName: "navStatistics"
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
@@ -351,6 +369,18 @@ ApplicationWindow {
         }
     }
     Component {
+        id: peoplePage
+        PeoplePage {
+            controller: peopleController
+            onMediaSelected: function(kind, itemId) {
+                window.openMediaDetail(kind, itemId)
+            }
+            onPersonSelected: function(personId, name, role) {
+                window.openPerson(personId, name, "movie", role)
+            }
+        }
+    }
+    Component {
         id: awardsPage
         AwardsPage {
             controller: awardsController
@@ -381,6 +411,7 @@ ApplicationWindow {
         MovieDetailPage {
             controller: movieController
             onActorSelected: function(personId, name) { window.openActor(personId, name, "movie") }
+            onDirectorSelected: function(personId, name) { window.openPerson(personId, name, "movie", "director") }
             onBackRequested: window.goBack()
             onMovieSelected: function(itemId) {
                 window.openMediaDetail("movie", itemId)

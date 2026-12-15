@@ -19,6 +19,7 @@ from izlek.tmdb.models import (
     MovieSearchResults,
     MovieVideos,
     MovieWatchProviders,
+    PersonDetail,
     PersonMovieCredits,
     PersonSearchResults,
     PersonTvCredits,
@@ -207,6 +208,12 @@ class TmdbClient:
             endpoints.SEARCH_PERSON, PersonSearchResults,
             {"query": query, "page": page, "language": self.language,
              "include_adult": "false"},
+        )
+
+    def person(self, person_id: int) -> PersonDetail:
+        return self._request(
+            endpoints.PERSON.format(person_id=person_id),
+            PersonDetail, {"language": self.language},
         )
 
     def person_movie_credits(self, person_id: int) -> PersonMovieCredits:

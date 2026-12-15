@@ -18,7 +18,8 @@
     "settings": "Ayarlar",
     "awards": "Ödüller",
     "expand": "Menüyü genişlet",
-    "collapse": "Menüyü daralt"
+    "collapse": "Menüyü daralt",
+    "people": "Kişiler"
   },
   "page": {
     "home": "Ana Sayfa",
@@ -470,5 +471,60 @@
       "failed_write": "Ödül verisi kaydedilemedi. Önceki veri korunuyor."
     },
     "go_settings": "Ayarlar'a git"
+  },
+  "people": {
+    "title": "Kişiler",
+    "subtitle": "Takip ettiğin oyuncu ve yönetmenlerin yeni ve izlemediğin yapımları.",
+    "tab": {
+      "following": "Takip ettiklerim",
+      "suggested": "Sana önerilenler"
+    },
+    "refreshing": "TMDb'den güncelleniyor…",
+    "date": "{day} {month} {year}",
+    "soon": "Tarihi belli değil",
+    "role": {
+      "actor": "Oyuncu",
+      "director": "Yönetmen"
+    },
+    "kind": {
+      "movie": "Film",
+      "tv": "Dizi"
+    },
+    "progress": "{watched}/{total} izlendi",
+    "line": {
+      "coming": "Yeni: {title}, {date}",
+      "next": "İzlemediğin: {title}",
+      "all_watched": "Hepsini izledin",
+      "loading": "Yapımları yükleniyor…",
+      "nothing": "Henüz yapım bulunamadı"
+    },
+    "row_coming": "{date} çıkıyor",
+    "news_title": "Takip ettiklerinden yeni",
+    "news_coming": "{date} çıkıyor",
+    "news_out": "{date} çıktı",
+    "suggest_reason": "İzlediğin {count} yapımda var: {titles}",
+    "suggest_hint": "İzlediğin yapımlardan seçildi. Yalnızca detayını açtığın yapımlar sayılır.",
+    "follow": "Takip et",
+    "following": "Takip ediliyor",
+    "unfollow": "Takibi bırak",
+    "follow_a11y": "{name} kişisini takip et",
+    "unfollow_a11y": "{name} kişisinin takibini bırak",
+    "add": "+ İzlenecek",
+    "added": "Listende",
+    "mark": "İzledim",
+    "marked": "İzlendi",
+    "mark_a11y": "{title} izlendi olarak işaretle",
+    "unmark_a11y": "{title} izlendi işaretini kaldır",
+    "filter": {
+      "all": "Tümü",
+      "unwatched": "İzlemediklerim",
+      "upcoming": "Yakında"
+    },
+    "empty_title": "Henüz kimseyi takip etmiyorsun",
+    "empty_body": "Bir filmin detayında yönetmenin yanındaki ya da Keşfet'teki kişi aramasındaki Takip et düğmesiyle başla.",
+    "empty_suggested": "Öneri için en az 3 yapımda karşına çıkan biri gerekiyor. Birkaç yapımın detayını açınca burası dolar.",
+    "empty_filter": "Bu filtrede yapım yok.",
+    "token_invalid": "TMDb anahtarı geçersiz. Ayarlar'dan yeni bir anahtar girebilirsin.",
+    "directors": "Yönetmen"
   }
 }

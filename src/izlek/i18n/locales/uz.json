@@ -18,7 +18,8 @@
     "settings": "Sozlamalar",
     "awards": "Mukofotlar",
     "expand": "Menyuni kengaytirish",
-    "collapse": "Menyuni yig‘ish"
+    "collapse": "Menyuni yig‘ish",
+    "people": "Shaxslar"
   },
   "page": {
     "home": "Bosh sahifa",
@@ -470,5 +471,60 @@
       "failed_write": "Mukofot maʼlumotlarini saqlab boʻlmadi. Avvalgi maʼlumot saqlanadi."
     },
     "go_settings": "Sozlamalarga oʻtish"
+  },
+  "people": {
+    "title": "Shaxslar",
+    "subtitle": "Kuzatayotgan aktyor va rejissyorlaringizning yangi va ko‘rmagan ishlari.",
+    "tab": {
+      "following": "Kuzatayotganlarim",
+      "suggested": "Senga tavsiyalar"
+    },
+    "refreshing": "TMDb’dan yangilanmoqda…",
+    "date": "{day} {month} {year}",
+    "soon": "Sanasi hali noma’lum",
+    "role": {
+      "actor": "Aktyor",
+      "director": "Rejissyor"
+    },
+    "kind": {
+      "movie": "Film",
+      "tv": "Serial"
+    },
+    "progress": "{watched}/{total} ko‘rildi",
+    "line": {
+      "coming": "Yangi: {title}, {date}",
+      "next": "Ko‘rmagansiz: {title}",
+      "all_watched": "Hammasini ko‘rdingiz",
+      "loading": "Ishlari yuklanmoqda…",
+      "nothing": "Hali ish topilmadi"
+    },
+    "row_coming": "{date} chiqadi",
+    "news_title": "Kuzatayotganlaringizdan yangi",
+    "news_coming": "{date} chiqadi",
+    "news_out": "{date} chiqdi",
+    "suggest_reason": "Ko‘rgan {count} ishingizda bor: {titles}",
+    "suggest_hint": "Ko‘rganlaringizdan tanlandi. Faqat tafsilotini ochgan ishlaringiz hisoblanadi.",
+    "follow": "Kuzatish",
+    "following": "Kuzatilmoqda",
+    "unfollow": "Kuzatishni to‘xtatish",
+    "follow_a11y": "{name}ni kuzatish",
+    "unfollow_a11y": "{name}ni kuzatishni to‘xtatish",
+    "add": "+ Ko‘riladigan",
+    "added": "Ro‘yxatingizda",
+    "mark": "Ko‘rdim",
+    "marked": "Ko‘rildi",
+    "mark_a11y": "{title}ni ko‘rildi deb belgilash",
+    "unmark_a11y": "{title}dan ko‘rildi belgisini olib tashlash",
+    "filter": {
+      "all": "Hammasi",
+      "unwatched": "Ko‘rmaganlarim",
+      "upcoming": "Tez orada"
+    },
+    "empty_title": "Hali hech kimni kuzatmayapsiz",
+    "empty_body": "Film sahifasida rejissyor yonidagi yoki Kashf etish bo‘limidagi shaxs qidiruvidagi Kuzatish tugmasi bilan boshlang.",
+    "empty_suggested": "Tavsiya uchun kamida 3 ishda uchragan kishi kerak. Bir nechta ishning tafsilotini ochsangiz, bu yer to‘ladi.",
+    "empty_filter": "Bu filtrda ish yo‘q.",
+    "token_invalid": "TMDb kaliti noto‘g‘ri. Sozlamalardan yangi kalit kiritishingiz mumkin.",
+    "directors": "Rejissyor"
   }
 }

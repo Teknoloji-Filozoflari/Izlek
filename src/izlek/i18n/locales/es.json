@@ -18,7 +18,8 @@
     "settings": "Ajustes",
     "awards": "Premios",
     "expand": "Expandir menú",
-    "collapse": "Contraer menú"
+    "collapse": "Contraer menú",
+    "people": "Personas"
   },
   "page": {
     "home": "Inicio",
@@ -470,5 +471,60 @@
       "failed_write": "No se pudieron guardar los datos de premios. Se conservan los datos anteriores."
     },
     "go_settings": "Ir a Ajustes"
+  },
+  "people": {
+    "title": "Personas",
+    "subtitle": "Lo nuevo y lo que no has visto de los actores y directores que sigues.",
+    "tab": {
+      "following": "Siguiendo",
+      "suggested": "Sugeridos para ti"
+    },
+    "refreshing": "Actualizando desde TMDb…",
+    "date": "{day} {month} {year}",
+    "soon": "Sin fecha aún",
+    "role": {
+      "actor": "Actor",
+      "director": "Director"
+    },
+    "kind": {
+      "movie": "Película",
+      "tv": "Serie"
+    },
+    "progress": "{watched}/{total} vistos",
+    "line": {
+      "coming": "Nuevo: {title}, {date}",
+      "next": "Sin ver: {title}",
+      "all_watched": "Lo has visto todo",
+      "loading": "Cargando sus obras…",
+      "nothing": "Aún no hay títulos"
+    },
+    "row_coming": "Sale el {date}",
+    "news_title": "Novedades de quienes sigues",
+    "news_coming": "Sale el {date}",
+    "news_out": "Salió el {date}",
+    "suggest_reason": "En {count} títulos que viste: {titles}",
+    "suggest_hint": "Elegidos de lo que has visto. Solo cuentan los títulos cuyos detalles abriste.",
+    "follow": "Seguir",
+    "following": "Siguiendo",
+    "unfollow": "Dejar de seguir",
+    "follow_a11y": "Seguir a {name}",
+    "unfollow_a11y": "Dejar de seguir a {name}",
+    "add": "+ Por ver",
+    "added": "En tu lista",
+    "mark": "Lo vi",
+    "marked": "Vista",
+    "mark_a11y": "Marcar {title} como vista",
+    "unmark_a11y": "Quitar la marca de vista de {title}",
+    "filter": {
+      "all": "Todo",
+      "unwatched": "Sin ver",
+      "upcoming": "Próximamente"
+    },
+    "empty_title": "Aún no sigues a nadie",
+    "empty_body": "Empieza con el botón Seguir junto al director en la página de una película, o en la búsqueda de personas de Descubrir.",
+    "empty_suggested": "Para sugerir a alguien, debe aparecer en al menos 3 títulos. Abre los detalles de algunos títulos y esto se llenará.",
+    "empty_filter": "Ningún título coincide con este filtro.",
+    "token_invalid": "La clave de TMDb no es válida. Puedes introducir otra en Ajustes.",
+    "directors": "Dirección"
   }
 }

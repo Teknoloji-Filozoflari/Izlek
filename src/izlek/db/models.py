@@ -253,3 +253,29 @@ class MediaTag(Base):
         server_default=text("CURRENT_TIMESTAMP"),
         nullable=False,
     )
+
+
+class FollowedPerson(Base):
+    """An actor or director the user follows, with their saved filmography.
+
+    ``credits`` holds the works the follow service picked, with their language; it is
+    metadata only, so watched state always comes from ``user_media``.
+    """
+
+    __tablename__ = "followed_person"
+    __table_args__ = (CheckConstraint(
+        "role IN ('actor', 'director')", name="ck_followed_person_role"
+    ),)
+
+    tmdb_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    name: Mapped[str] = mapped_column(String(300), nullable=False)
+    role: Mapped[str] = mapped_column(String(20), nullable=False)
+    profile_path: Mapped[str | None] = mapped_column(String(500))
+    credits: Mapped[dict | None] = mapped_column(JSON)
+    credits_synced_at: Mapped[datetime | None] = mapped_column(DateTime)
+    followed_at: Mapped[datetime] = mapped_column(
+        DateTime,
+        default=utc_now,
+        server_default=text("CURRENT_TIMESTAMP"),
+        nullable=False,
+    )
