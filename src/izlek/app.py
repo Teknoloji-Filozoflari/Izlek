@@ -35,6 +35,7 @@ from izlek.ui.controllers.token_controller import TokenController
 from izlek.ui.controllers.transfer_controller import TransferController
 from izlek.ui.controllers.tv_detail_controller import TvDetailController
 from izlek.ui.controllers.tv_library_controller import TvLibraryController
+from izlek.ui.controllers.upcoming_controller import UpcomingController
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
 _MAIN_QML = _PACKAGE_DIR / "ui/qml/Main.qml"
@@ -65,6 +66,7 @@ def create_application(
     tags_controller: TagsController | None = None,
     locale_controller: LocaleController | None = None,
     awards_controller: AwardsController | None = None,
+    upcoming_controller: UpcomingController | None = None,
     sidebar_controller: SidebarController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
@@ -281,6 +283,21 @@ def create_application(
         for source in (library, shows, movie, tv):
             source.libraryChanged.connect(awards.refresh)
         application.aboutToQuit.connect(awards.close)
+        upcoming = upcoming_controller or UpcomingController(
+            metadata_settings=shared_metadata, parent=engine
+        )
+        if upcoming.parent() is None:
+            upcoming.setParent(engine)
+        engine.rootContext().setContextProperty("upcomingController", upcoming)
+        controller.tokenSaved.connect(upcoming.refresh_token)
+        locale.localeChanged.connect(upcoming.refresh_locale)
+        # Library edits only re-read saved data; TMDb is asked from the page.
+        transfer.dataImported.connect(upcoming.reload)
+        quick_library.libraryAdded.connect(upcoming.reload)
+        continuing.progressSaved.connect(upcoming.reload)
+        for source in (shows, tv):
+            source.libraryChanged.connect(upcoming.reload)
+        application.aboutToQuit.connect(upcoming.close)
         engine.rootContext().setContextProperty("appVersion", __version__)
     qml_file = _GALLERY_QML if gallery else _MAIN_QML
     engine.load(QUrl.fromLocalFile(str(qml_file)))

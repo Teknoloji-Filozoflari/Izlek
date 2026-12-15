@@ -18,7 +18,8 @@
     "settings": "Ayarlar",
     "awards": "Ödüller",
     "expand": "Menüyü genişlet",
-    "collapse": "Menüyü daralt"
+    "collapse": "Menüyü daralt",
+    "upcoming": "Yaklaşanlar"
   },
   "page": {
     "home": "Ana Sayfa",
@@ -31,7 +32,8 @@
     "tv_detail": "Dizi Detayı",
     "media_detail": "Medya Detayı",
     "discover": "Ana Sayfa · Keşfet",
-    "awards": "Ödüller"
+    "awards": "Ödüller",
+    "upcoming": "Yaklaşan Bölümler"
   },
   "common": {
     "back": "← Geri",
@@ -470,5 +472,45 @@
       "failed_write": "Ödül verisi kaydedilemedi. Önceki veri korunuyor."
     },
     "go_settings": "Ayarlar'a git"
+  },
+  "upcoming": {
+    "subtitle": "Takip ettiğin dizilerin önümüzdeki bölümleri, güne göre.",
+    "refresh": "Yenile",
+    "refreshing": "TMDb'den güncelleniyor…",
+    "checked": "Son güncelleme: {date}, {time}",
+    "never_checked": "Henüz güncellenmedi",
+    "range": "{days} gün",
+    "include_planned": "Başlamadığım dizileri de göster",
+    "summary_episodes": "Bu aralıktaki bölümler",
+    "summary_shows": "Dizi",
+    "summary_next": "Sıradaki",
+    "today": "Bugün",
+    "tomorrow": "Yarın",
+    "in_days": "{count} gün sonra",
+    "date": "{day} {month}",
+    "episode_line": "{season}. sezon, {episode}. bölüm",
+    "open_show": "Diziye git",
+    "announced_title": "Devamı gelecek, tarihi belli değil",
+    "season_coming": "{season}. sezon bekleniyor",
+    "more_coming": "Yeni bölüm bekleniyor",
+    "empty_title": "Bu aralıkta yeni bölüm yok",
+    "empty_detail": "İzlediğin dizilere yeni bölüm tarihi eklenince burada görünür.",
+    "note": "Tarihler TMDb'den gelir ve günde bir kez güncellenir. Yayın saati ülkeye göre değişebilir.",
+    "token_invalid": "TMDb tokenı geçersiz. Ayarlar'dan yeni bir token ekleyin.",
+    "weekday": {
+      "0": "Pazartesi",
+      "1": "Salı",
+      "2": "Çarşamba",
+      "3": "Perşembe",
+      "4": "Cuma",
+      "5": "Cumartesi",
+      "6": "Pazar"
+    },
+    "badge": {
+      "premiere": "{season}. sezon başlıyor",
+      "finale": "Sezon finali",
+      "behind": "{count} bölüm geridesin",
+      "not_started": "Başlamadın"
+    }
   }
 }
