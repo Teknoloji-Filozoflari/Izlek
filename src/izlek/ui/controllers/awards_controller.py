@@ -2,10 +2,15 @@
 
 from __future__ import annotations
 
+import json
+import threading
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from pathlib import Path
 from typing import Any
 
+import httpx
 from PySide6.QtCore import Property, QObject, Signal, Slot
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -14,8 +19,10 @@ from izlek.i18n import get_locale, t
 from izlek.security.token_store import TokenStore
 from izlek.services.awards import (
     AWARD_KINDS,
+    BUNDLED_PATH,
     GROUP_PREFIX,
     MEDIA_KINDS,
+    USER_FILE_NAME,
     AwardsCatalog,
     AwardsDataError,
     AwardsQuery,
@@ -26,11 +33,31 @@ from izlek.services.awards import (
     resolve_tmdb_id,
 )
 from izlek.services.awards_library import AwardsLibrary
+from izlek.services.awards_wikidata import (
+    UpdateCancelled,
+    WikidataError,
+    fetch_snapshot,
+    write_snapshot,
+)
 from izlek.tmdb.client import TmdbClient, TMDbError
 from izlek.ui.controllers.messages import network_unavailable
 
 _LIST_LIMIT = 300
 _SUMMARY_LIMIT = 12
+
+# (base snapshot, progress(step, total), cancelled()) -> new snapshot
+Updater = Callable[
+    [dict[str, Any], Callable[[int, int], None], Callable[[], bool]], dict[str, Any]
+]
+
+
+def _download(
+    base: dict[str, Any],
+    progress: Callable[[int, int], None],
+    cancelled: Callable[[], bool],
+) -> dict[str, Any]:
+    snapshot, _missing = fetch_snapshot(base, progress=progress, cancelled=cancelled)
+    return snapshot
 
 
 class AwardsController(QObject):
@@ -42,6 +69,8 @@ class AwardsController(QObject):
     addRequested = Signal("QVariantMap")
     _watched_ready = Signal(object)
     _resolved = Signal(int, str, str, int, str)
+    _update_progress = Signal(int, int)
+    _update_finished = Signal(object, str)
 
     def __init__(
         self,
@@ -50,12 +79,22 @@ class AwardsController(QObject):
         client: Any | None = None,
         store: TokenStore | None = None,
         parent: QObject | None = None,
+        updater: Updater | None = None,
+        data_dir: Path | None = None,
     ) -> None:
         super().__init__(parent)
         self._error = ""
+        self._data_dir = data_dir
+        self._updater = updater or _download
+        self._update_executor = ThreadPoolExecutor(max_workers=1)
+        self._update_cancel = threading.Event()
+        self._updating = False
+        self._update_step = 0
+        self._update_message = ""
+        self._update_failed = False
         if catalog is None:
             try:
-                catalog = AwardsCatalog.load(app_paths().data)
+                catalog = AwardsCatalog.load(self._user_dir())
             except (AwardsDataError, OSError):
                 catalog = AwardsCatalog(
                     {"schema": 1, "awards": [], "categories": [], "records": []}
@@ -81,6 +120,8 @@ class AwardsController(QObject):
         self._token = 0
         self._watched_ready.connect(self._apply_watched)
         self._resolved.connect(self._apply_resolved)
+        self._update_progress.connect(self._apply_update_progress)
+        self._update_finished.connect(self._apply_update)
         self._rebuild()
         self.refresh()
 
@@ -231,6 +272,34 @@ class AwardsController(QObject):
     @Property(bool, notify=changed)
     def sample(self) -> bool:
         return self._catalog.sample
+
+    @Property(bool, notify=changed)
+    def hasRecords(self) -> bool:
+        return self._catalog.record_count > 0
+
+    @Property(bool, notify=changed)
+    def updating(self) -> bool:
+        return self._updating
+
+    @Property(str, notify=changed)
+    def updateStatus(self) -> str:
+        if self._updating:
+            return t("awards.update.step", step=self._update_step, total=4)
+        return self._update_message
+
+    @Property(bool, notify=changed)
+    def updateFailed(self) -> bool:
+        return self._update_failed
+
+    @Property(str, notify=changed)
+    def dataLabel(self) -> str:
+        if self._catalog.sample or not self._catalog.generated:
+            return t("awards.update.sample_data")
+        return t(
+            "awards.update.last",
+            date=format_date(self._catalog.generated, self._months()),
+            count=self._catalog.record_count,
+        )
 
     @Property(str, notify=changed)
     def emptyText(self) -> str:
@@ -576,6 +645,90 @@ class AwardsController(QObject):
             ),
         }
 
+    # Updating the snapshot -----------------------------------------------
+
+    def _user_dir(self) -> Path:
+        return self._data_dir if self._data_dir is not None else app_paths().data
+
+    @Slot()
+    def updateData(self) -> None:
+        if self._updating or self._closed:
+            return
+        self._update_cancel.clear()
+        self._updating = True
+        self._update_step = 0
+        self._update_message = ""
+        self._update_failed = False
+        self.changed.emit()
+        self._update_executor.submit(self._run_update)
+
+    @Slot()
+    def cancelUpdate(self) -> None:
+        if self._updating:
+            self._update_cancel.set()
+
+    def _run_update(self) -> None:
+        cancel = self._update_cancel
+        try:
+            base = json.loads(BUNDLED_PATH.read_text(encoding="utf-8"))
+            snapshot = self._updater(
+                base,
+                lambda step, _total: self._update_progress.emit(step, _total),
+                cancel.is_set,
+            )
+            if cancel.is_set():
+                raise UpdateCancelled
+            AwardsCatalog(snapshot)  # validates before anything is written
+            write_snapshot(snapshot, self._user_dir() / USER_FILE_NAME)
+        except UpdateCancelled:
+            self._update_finished.emit(None, t("awards.update.cancelled"))
+        except (WikidataError, httpx.HTTPError):
+            self._update_finished.emit(None, t("awards.update.failed_network"))
+        except (AwardsDataError, KeyError, TypeError, ValueError):
+            self._update_finished.emit(None, t("awards.update.failed_data"))
+        except OSError:
+            self._update_finished.emit(None, t("awards.update.failed_write"))
+        else:
+            self._update_finished.emit(snapshot, "")
+
+    @Slot(int, int)
+    def _apply_update_progress(self, step: int, _total: int) -> None:
+        if self._updating and not self._closed:
+            self._update_step = step
+            self.changed.emit()
+
+    @Slot(object, str)
+    def _apply_update(self, snapshot: dict[str, Any] | None, problem: str) -> None:
+        if self._closed:
+            return
+        self._updating = False
+        self._update_step = 0
+        if snapshot is None:
+            self._update_failed = not self._update_cancel.is_set()
+            self._update_message = problem
+        else:
+            self._catalog = AwardsCatalog(snapshot)
+            self._update_failed = False
+            self._update_message = t(
+                "awards.update.done", count=self._catalog.record_count
+            )
+            self._error = ""
+            if self._query.award and self._catalog.award(self._query.award) is None:
+                self._query = replace(self._query, award="", category="")
+            category = self._query.category
+            if (
+                category
+                and not category.startswith(GROUP_PREFIX)
+                and self._catalog.category(category) is None
+            ):
+                self._query = replace(self._query, category="")
+            self._detail_id = ""
+            self._picks = []
+            self._round = -1
+            self.detailChanged.emit()
+        self._rebuild()
+        self.changed.emit()
+
     # Lifecycle -----------------------------------------------------------
 
     @Slot()
@@ -588,5 +741,7 @@ class AwardsController(QObject):
     def close(self) -> None:
         self._closed = True
         self._token += 1
+        self._update_cancel.set()
+        self._update_executor.shutdown(wait=True, cancel_futures=True)
         self._executor.shutdown(wait=True, cancel_futures=True)
         self._library.close()

@@ -357,6 +357,7 @@ ApplicationWindow {
             onMediaSelected: function(kind, itemId) {
                 window.openMediaDetail(kind, itemId)
             }
+            onSettingsRequested: window.navigate(5)
         }
     }
     Component {
@@ -365,6 +366,7 @@ ApplicationWindow {
             controller: tokenController
             transferModelController: transferController
             metadataModelController: metadataSettingsController
+            awardsModelController: awardsController
         }
     }
     Component {

@@ -17,6 +17,7 @@ Rectangle {
     readonly property var detail: controller.detail
     readonly property bool hasDetail: !!detail.id
     signal mediaSelected(string kind, int tmdbId)
+    signal settingsRequested()
     color: Tokens.Theme.background
 
     Component.onCompleted: controller.refresh()
@@ -161,12 +162,21 @@ Rectangle {
                 }
                 Item { Layout.fillHeight: true }
                 Label {
+                    objectName: "awardsSampleNote"
                     Layout.fillWidth: true
-                    visible: page.controller.sample
+                    visible: page.controller.sample || !page.controller.hasRecords
                     text: (i18n.revision, i18n.t("awards.sample_note"))
                     color: Tokens.Theme.textMuted
                     font.pixelSize: Tokens.Theme.textSmall
                     wrapMode: Text.WordWrap
+                }
+                IzlekButton {
+                    objectName: "awardsGoSettings"
+                    Layout.fillWidth: true
+                    visible: page.controller.sample || !page.controller.hasRecords
+                    text: (i18n.revision, i18n.t("awards.go_settings"))
+                    variant: "secondary"
+                    onClicked: page.settingsRequested()
                 }
                 Label {
                     Layout.fillWidth: true
@@ -575,6 +585,8 @@ Rectangle {
                             Layout.preferredHeight: 260
                             title: page.controller.emptyText
                             description: (i18n.revision, i18n.t("awards.empty_hint"))
+                            actionText: page.controller.hasRecords ? "" : (i18n.revision, i18n.t("awards.go_settings"))
+                            onActionRequested: page.settingsRequested()
                         }
                     }
                 }

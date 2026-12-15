@@ -4,13 +4,9 @@ import copy
 import json
 from types import SimpleNamespace
 
+import httpx
 import pytest
-from scripts.build_awards_snapshot import (
-    build_snapshot,
-    guess_group,
-    guess_media,
-    short_name,
-)
+from scripts.build_awards_snapshot import main as snapshot_main
 
 from izlek.services.awards import (
     BUNDLED_PATH,
@@ -22,6 +18,17 @@ from izlek.services.awards import (
     normalize_title,
     resolve_tmdb_id,
     validate,
+)
+from izlek.services.awards_wikidata import (
+    UpdateCancelled,
+    WikidataError,
+    build_snapshot,
+    fetch_snapshot,
+    guess_group,
+    guess_media,
+    run_sparql,
+    short_name,
+    write_snapshot,
 )
 
 
@@ -303,3 +310,124 @@ def test_snapshot_script_turns_sparql_rows_into_a_valid_snapshot(raw):
     assert actor["title"]["original"] == "Oppenheimer"
     catalog = AwardsCatalog(snapshot)
     assert catalog.query(AwardsQuery(award="oscar"))
+
+
+WD = "http://www.wikidata.org/entity/"
+
+
+def _fake_sparql(records=True):
+    calls = []
+
+    def sparql(query):
+        calls.append(query)
+        if "schema:about" in query:
+            return [{"title": "Academy Awards", "item": WD + "Q19020"}]
+        if "FILTER EXISTS" in query:
+            return [
+                {"award": WD + "Q19020", "cat": WD + "Q102427",
+                 "en": "Academy Award for Best Picture"}
+            ]
+        if "pq:P585" in query:
+            if not records:
+                return []
+            return [
+                {"cat": WD + "Q102427", "subject": WD + "Q10",
+                 "result": "winner", "time": "2024-01-01T00:00:00Z"}
+            ]
+        if "wdt:P1476" in query:
+            return [
+                {"item": WD + "Q10", "en": "Oppenheimer",
+                 "title": "Oppenheimer", "movie": "872585"}
+            ]
+        raise AssertionError(query)
+
+    sparql.calls = calls
+    return sparql
+
+
+def test_fetch_snapshot_reports_progress_and_builds_a_catalog(raw):
+    steps = []
+    sparql = _fake_sparql()
+    snapshot, missing = fetch_snapshot(
+        raw,
+        sparql,
+        today="2026-12-15",
+        progress=lambda step, total: steps.append((step, total)),
+        sleep=lambda _seconds: None,
+    )
+    assert steps == [(1, 4), (2, 4), (3, 4), (4, 4)]
+    assert len(sparql.calls) == 4
+    assert "Academy Awards" not in missing and "Golden Globe Awards" in missing
+    assert snapshot["sample"] is False and snapshot["generated"] == "2026-12-15"
+    catalog = AwardsCatalog(snapshot)
+    assert catalog.record_count == 1
+    assert catalog.query(AwardsQuery(award="oscar"))[0]["tmdb_id"] == 872585
+
+
+def test_fetch_snapshot_stops_when_cancelled_or_empty(raw):
+    asked = []
+
+    def cancelled():
+        asked.append(True)
+        return len(asked) > 2
+
+    sparql = _fake_sparql()
+    with pytest.raises(UpdateCancelled):
+        fetch_snapshot(raw, sparql, cancelled=cancelled, sleep=lambda _s: None)
+    assert len(sparql.calls) == 2
+    with pytest.raises(WikidataError):
+        fetch_snapshot(raw, _fake_sparql(records=False), sleep=lambda _s: None)
+    with pytest.raises(WikidataError):
+        fetch_snapshot(raw, lambda _query: [], sleep=lambda _s: None)
+
+
+def test_run_sparql_retries_politely_and_reports_failures():
+    seen = []
+    waits = []
+
+    def handler(request):
+        seen.append(request)
+        if len(seen) == 1:
+            return httpx.Response(429, headers={"Retry-After": "7"})
+        return httpx.Response(
+            200,
+            json={"results": {"bindings": [{"item": {"value": WD + "Q1"}}]}},
+        )
+
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    rows = run_sparql("SELECT 1", client=client, sleep=waits.append)
+    assert rows == [{"item": WD + "Q1"}]
+    assert waits == [7.0]
+    assert seen[0].headers["User-Agent"].startswith("izlek")
+    assert b"format=json" in seen[0].content
+
+    refused = httpx.Client(
+        transport=httpx.MockTransport(lambda _request: httpx.Response(400))
+    )
+    with pytest.raises(WikidataError):
+        run_sparql("SELECT 1", client=refused, sleep=waits.append)
+
+    def offline(_request):
+        raise httpx.ConnectError("offline")
+
+    down = httpx.Client(transport=httpx.MockTransport(offline))
+    with pytest.raises(WikidataError):
+        run_sparql("SELECT 1", retries=1, client=down, sleep=lambda _s: None)
+
+
+def test_write_snapshot_replaces_the_file_in_one_step(tmp_path, raw):
+    target = tmp_path / "nested" / "awards.json"
+    write_snapshot(raw, target)
+    assert json.loads(target.read_text(encoding="utf-8")) == raw
+    assert not list(target.parent.glob("*.tmp"))
+
+
+def test_snapshot_script_writes_the_downloaded_file(tmp_path, capsys):
+    output = tmp_path / "awards.json"
+    code = snapshot_main(
+        ["--output", str(output)], sparql=_fake_sparql(), sleep=lambda _s: None
+    )
+    assert code == 0
+    written = json.loads(output.read_text(encoding="utf-8"))
+    assert written["sample"] is False and len(written["records"]) == 1
+    assert "oscar: 1" in capsys.readouterr().out

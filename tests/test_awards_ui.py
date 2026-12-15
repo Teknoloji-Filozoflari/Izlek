@@ -1,9 +1,12 @@
 """Awards controller, the folding main menu and the Awards page in the shell."""
 
+import json
+import threading
 import time
 from types import SimpleNamespace
 
 from PySide6.QtCore import (
+    QMetaObject,
     QPoint,
     QPointF,
     QSettings,
@@ -17,7 +20,8 @@ from PySide6.QtTest import QTest
 
 from izlek.app import create_application
 from izlek.security.token_store import StoredToken
-from izlek.services.awards import WatchedIndex
+from izlek.services.awards import BUNDLED_PATH, SCHEMA_VERSION, WatchedIndex
+from izlek.services.awards_wikidata import UpdateCancelled, WikidataError
 from izlek.tmdb.client import NetworkError
 from izlek.ui.controllers.awards_controller import AwardsController
 from izlek.ui.controllers.sidebar_controller import SidebarController
@@ -126,7 +130,7 @@ def test_controller_filters_follow_award_and_tab():
         assert controller.kindOptions[controller.kindIndex]["value"] == "festival"
         controller.setAward("goya")
         assert controller.items == []
-        assert controller.emptyText == "Bu ödül için henüz veri yok"
+        assert controller.emptyText.startswith("Bu ödül için henüz veri yok")
         controller.clear()
         assert controller.awardId == "" and controller.info == {}
         assert controller.resultIndex == 0 and controller.kindIndex == 0
@@ -300,5 +304,129 @@ def test_awards_page_and_menu_toggle_in_the_shell(monkeypatch, tmp_path):
         window.close()
         application.processEvents()
         assert not warnings
+    finally:
+        qInstallMessageHandler(previous_handler)
+
+
+def _fresh_snapshot():
+    snapshot = json.loads(BUNDLED_PATH.read_text(encoding="utf-8"))
+    snapshot["sample"] = False
+    snapshot["generated"] = "2099-01-01"
+    return snapshot
+
+
+def test_controller_updates_awards_in_the_background(tmp_path):
+    seen = []
+
+    def updater(base, progress, cancelled):
+        seen.append(base["schema"])
+        for step in range(1, 5):
+            progress(step, 4)
+        return _fresh_snapshot()
+
+    controller = _controller(updater=updater, data_dir=tmp_path)
+    try:
+        assert controller.sample is True and controller.hasRecords is True
+        assert controller.dataLabel.startswith("Şu an örnek")
+        controller.setAward("cannes")
+        controller.updateData()
+        assert controller.updating is True
+        assert controller.updateStatus.startswith("İndiriliyor")
+        assert _wait_for(lambda: not controller.updating)
+        assert seen == [SCHEMA_VERSION]
+        assert controller.updateFailed is False
+        assert controller.updateStatus.startswith("Ödüller güncellendi")
+        assert controller.sample is False and controller.awardId == "cannes"
+        assert "2099" in controller.dataLabel
+        written = json.loads((tmp_path / "awards.json").read_text(encoding="utf-8"))
+        assert written["generated"] == "2099-01-01"
+    finally:
+        controller.close()
+    reopened = _controller(data_dir=tmp_path)
+    try:
+        assert reopened.sample is False
+    finally:
+        reopened.close()
+
+
+def test_controller_reports_failed_and_cancelled_updates(tmp_path):
+    def offline(base, progress, cancelled):
+        raise WikidataError("HTTP 503")
+
+    controller = _controller(updater=offline, data_dir=tmp_path)
+    try:
+        controller.updateData()
+        assert _wait_for(lambda: not controller.updating)
+        assert controller.updateFailed is True
+        assert "bağlan" in controller.updateStatus.lower()
+        assert controller.sample is True
+        assert not (tmp_path / "awards.json").exists()
+    finally:
+        controller.close()
+
+    started = threading.Event()
+
+    def slow(base, progress, cancelled):
+        started.set()
+        while not cancelled():
+            time.sleep(0.01)
+        raise UpdateCancelled
+
+    controller = _controller(updater=slow, data_dir=tmp_path)
+    try:
+        controller.updateData()
+        assert started.wait(2)
+        controller.updateData()  # a second press while running is ignored
+        controller.cancelUpdate()
+        assert _wait_for(lambda: not controller.updating)
+        assert controller.updateFailed is False
+        assert controller.updateStatus == "Güncelleme durduruldu."
+        assert not (tmp_path / "awards.json").exists()
+    finally:
+        controller.close()
+
+
+def test_awards_page_points_to_the_settings_update_button(monkeypatch, tmp_path):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    warnings = []
+
+    def collect_warning(kind, context, message):
+        if kind in (QtMsgType.QtWarningMsg, QtMsgType.QtCriticalMsg):
+            warnings.append(message)
+
+    previous_handler = qInstallMessageHandler(collect_warning)
+    awards = _controller(
+        updater=lambda base, progress, cancelled: _fresh_snapshot(),
+        data_dir=tmp_path / "data",
+    )
+    try:
+        application, engine, window = create_application(
+            token_controller=TokenController(store=ExistingTokenStore()),
+            awards_controller=awards,
+        )
+        QTest.keyClick(window, Qt.Key.Key_6, Qt.KeyboardModifier.ControlModifier)
+        application.processEvents()
+        assert window.property("currentIndex") == 6
+        assert _wait_for(lambda: _items(window, "awardsGoSettings"))
+        go_settings = _items(window, "awardsGoSettings")[0]
+        assert go_settings.isVisible()
+        _click(window, go_settings)
+        application.processEvents()
+        assert window.property("currentIndex") == 5
+
+        card = window.findChild(QQuickItem, "awardsSettingsCard")
+        assert card is not None and card.isVisible()
+        label = window.findChild(QQuickItem, "awardsDataLabel")
+        assert label.property("text").startswith("Şu an örnek")
+        button = window.findChild(QQuickItem, "updateAwardsButton")
+        assert QMetaObject.invokeMethod(button, "click")
+        assert _wait_for(lambda: awards.sample is False)
+        status = window.findChild(QQuickItem, "awardsUpdateStatus")
+        assert _wait_for(lambda: status.property("text").startswith("Ödüller"))
+        assert "2099" in label.property("text")
+        window.close()
+        application.processEvents()
+        # Some Qt SVG builds warn about the TMDB logo on Settings; not ours.
+        assert not [text for text in warnings if "tmdb.svg" not in text]
     finally:
         qInstallMessageHandler(previous_handler)

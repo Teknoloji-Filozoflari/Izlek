@@ -390,12 +390,12 @@
     "watched_tag": "Gördüň",
     "empty": "Bu süzgüçlere laýyk baýrak ýok",
     "empty_hint": "Süzgüçleri arassalap görüň.",
-    "empty_award": "Bu baýrak üçin entek maglumat ýok",
+    "empty_award": "Bu baýrak üçin entek maglumat ýok. Baýraklary Sazlamalardan täzeläp bilersiň.",
     "data_error": "Baýrak maglumaty okalyp bilinmedi.",
     "no_token": "Bu ady açmak üçin TMDb açary gerek.",
     "not_found": "Bu at TMDb-de tapylmady.",
     "resolving": "Gözlenýär…",
-    "sample_note": "Häzirlikçe nusga maglumat görkezilýär. Ähli baýraklar üçin maglumat täzelenmeli.",
+    "sample_note": "Häzirlikçe mysal maglumat görkezilýär. Ähli baýraklar üçin Sazlamalardaky Baýraklary täzele düwmesine bas.",
     "international": "Halkara",
     "source": "Çeşme: Wikidata (CC0)",
     "kind": {
@@ -454,6 +454,21 @@
       "TW": "Taýwan",
       "IN": "Hindistan",
       "MX": "Meksika"
-    }
+    },
+    "update": {
+      "title": "Baýrak maglumaty",
+      "help": "Baýraklar sahypasyndaky ýeňijiler we dalaşgärler Wikidata-dan (CC0) ýüklenýär. Açar ýa-da hasap gerek däl; ýükleme birnäçe minut alyp biler.",
+      "button": "Baýraklary täzele",
+      "stop": "Duruz",
+      "step": "Ýüklenýär… ({step}/{total})",
+      "last": "Soňky täzelenme: {date} · {count} ýazgy",
+      "sample_data": "Häzir mysal maglumat ulanylýar.",
+      "done": "Baýraklar täzelendi: {count} ýazgy.",
+      "cancelled": "Täzelenme duruzyldy.",
+      "failed_network": "Wikidata-a birigip bolmady. Internet baglanyşygyňy barla we täzeden synanyş.",
+      "failed_data": "Wikidata-dan gelen maglumaty ulanyp bolmady. Öňki maglumat saklanýar.",
+      "failed_write": "Baýrak maglumatyny ýazdyryp bolmady. Öňki maglumat saklanýar."
+    },
+    "go_settings": "Sazlamalara geç"
   }
 }

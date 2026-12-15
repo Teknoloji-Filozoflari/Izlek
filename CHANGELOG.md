@@ -17,9 +17,12 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   yapım TMDb'de açılabilir veya İzlenecek listesine eklenebilir.
 - Sol menü açılır/kapanır: alttaki menü düğmesi kenar çubuğunu etiketli
   geniş görünüme açar; seçim kalıcıdır (varsayılan dar).
-- `scripts/build_awards_snapshot.py`: Wikidata'dan (CC0) ödül verisi
-  anlık görüntüsü üretir. Gelen `awards.json` örnek veridir; betiğin
-  ürettiği dosya veri klasörüne konursa uygulama onu kullanır.
+- **Ayarlar → Ödül verisi → Ödülleri güncelle**: uygulama bütün ödül
+  geçmişini Wikidata'dan (CC0) kendisi indirir, ilerlemeyi gösterir,
+  durdurulabilir ve veri klasörüne yazar. Gelen `awards.json` örnek veridir;
+  Ödüller sayfası bu durumda Ayarlar'a giden bir düğme gösterir.
+- `scripts/build_awards_snapshot.py`: aynı indirmeyi komut satırından yapar
+  (paketteki dosyayı yenilemek için).
 
 ### Fixed
 

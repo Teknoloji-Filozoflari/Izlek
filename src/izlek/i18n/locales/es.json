@@ -390,12 +390,12 @@
     "watched_tag": "Vista",
     "empty": "Ningún premio coincide con estos filtros",
     "empty_hint": "Prueba a borrar los filtros.",
-    "empty_award": "Aún no hay datos de este premio",
+    "empty_award": "Aún no hay datos de este premio. Puedes actualizar los premios en Ajustes.",
     "data_error": "No se pudieron leer los datos de premios.",
     "no_token": "Hace falta una clave de TMDb para abrir este título.",
     "not_found": "No se encontró este título en TMDb.",
     "resolving": "Buscando…",
-    "sample_note": "Por ahora se muestran datos de ejemplo. Hace falta actualizar los datos para todos los premios.",
+    "sample_note": "Por ahora se muestran datos de ejemplo. Para todos los premios, usa Actualizar premios en Ajustes.",
     "international": "Internacional",
     "source": "Fuente: Wikidata (CC0)",
     "kind": {
@@ -454,6 +454,21 @@
       "TW": "Taiwán",
       "IN": "India",
       "MX": "México"
-    }
+    },
+    "update": {
+      "title": "Datos de premios",
+      "help": "Los ganadores y nominados de la página Premios se descargan de Wikidata (CC0). No hace falta clave ni cuenta; la descarga puede tardar unos minutos.",
+      "button": "Actualizar premios",
+      "stop": "Detener",
+      "step": "Descargando… ({step}/{total})",
+      "last": "Última actualización: {date} · {count} registros",
+      "sample_data": "Ahora se usan datos de ejemplo.",
+      "done": "Premios actualizados: {count} registros.",
+      "cancelled": "Actualización detenida.",
+      "failed_network": "No se pudo conectar con Wikidata. Revisa tu conexión a internet y vuelve a intentarlo.",
+      "failed_data": "No se pudieron usar los datos de Wikidata. Se conservan los datos anteriores.",
+      "failed_write": "No se pudieron guardar los datos de premios. Se conservan los datos anteriores."
+    },
+    "go_settings": "Ir a Ajustes"
   }
 }

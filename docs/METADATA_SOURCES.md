@@ -97,14 +97,20 @@ dosyasındadır. Bu dosya şimdilik **örnek veridir** (`"sample": true`); 27 ö
 tanımlıdır, kayıtlar yalnız öne çıkan 8 ödül için vardır.
 
 Gerçek veri [Wikidata](https://www.wikidata.org)'dan gelir (CC0 1.0, atıf
-gerekmez ama sayfada kaynak gösterilir). Anlık görüntüyü yenilemek için:
+gerekmez ama sayfada kaynak gösterilir). Kullanıcı bütün veriyi uygulamanın
+içinden indirir: **Ayarlar → Ödül verisi → Ödülleri güncelle**. İndirme arka
+planda dört adımda yürür (ödüller, kategoriler, kayıtlar, adlar), durdurulabilir;
+sonuç doğrulanır ve `XDG_DATA_HOME/izlek/awards.json` dosyasına tek adımda
+yazılır. Ağ, veri veya yazma hatası Ayarlar'da gösterilir, eski veri kalır.
+
+Paketteki dosyayı yenilemek için aynı kod komut satırından da çalışır:
 
 ```bash
 python scripts/build_awards_snapshot.py --since 1990 \
   --output ~/.local/share/izlek/awards.json
 ```
 
-- Betik `query.wikidata.org` SPARQL uç noktasını kullanır; anahtar gerekmez.
+- İndirme `query.wikidata.org` SPARQL uç noktasını kullanır; anahtar gerekmez.
 - Kullanılan özellikler: P166 (aldığı ödül), P1411 (aday gösterildiği),
   P585 (tarih), P1686 (hangi yapım için), P805 (tören), P4947 / P4983
   (TMDb film / dizi kimliği).

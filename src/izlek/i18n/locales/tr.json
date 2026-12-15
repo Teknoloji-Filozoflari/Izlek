@@ -390,12 +390,12 @@
     "watched_tag": "İzledin",
     "empty": "Bu filtrelere uyan ödül yok",
     "empty_hint": "Filtreleri temizlemeyi deneyin.",
-    "empty_award": "Bu ödül için henüz veri yok",
+    "empty_award": "Bu ödül için henüz veri yok. Ayarlar'dan ödülleri güncelleyebilirsin.",
     "data_error": "Ödül verisi okunamadı.",
     "no_token": "Bu başlığı açmak için TMDb anahtarı gerekiyor.",
     "not_found": "Bu başlık TMDb’de bulunamadı.",
     "resolving": "Aranıyor…",
-    "sample_note": "Şimdilik örnek veri gösteriliyor. Bütün ödüller için veri güncellemesi gerekiyor.",
+    "sample_note": "Şimdilik örnek veri gösteriliyor. Bütün ödüller için Ayarlar'daki Ödülleri güncelle tuşuna bas.",
     "international": "Uluslararası",
     "source": "Kaynak: Wikidata (CC0)",
     "kind": {
@@ -454,6 +454,21 @@
       "TW": "Tayvan",
       "IN": "Hindistan",
       "MX": "Meksika"
-    }
+    },
+    "update": {
+      "title": "Ödül verisi",
+      "help": "Ödüller sayfasındaki kazanan ve aday bilgileri Wikidata'dan (CC0) indirilir. Anahtar ya da hesap gerekmez; indirme birkaç dakika sürebilir.",
+      "button": "Ödülleri güncelle",
+      "stop": "Durdur",
+      "step": "İndiriliyor… ({step}/{total})",
+      "last": "Son güncelleme: {date} · {count} kayıt",
+      "sample_data": "Şu an örnek veri kullanılıyor.",
+      "done": "Ödüller güncellendi: {count} kayıt.",
+      "cancelled": "Güncelleme durduruldu.",
+      "failed_network": "Wikidata'ya ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.",
+      "failed_data": "Wikidata'dan gelen veri kullanılamadı. Önceki veri korunuyor.",
+      "failed_write": "Ödül verisi kaydedilemedi. Önceki veri korunuyor."
+    },
+    "go_settings": "Ayarlar'a git"
   }
 }

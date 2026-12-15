@@ -390,12 +390,12 @@
     "watched_tag": "Watched",
     "empty": "No awards match these filters",
     "empty_hint": "Try clearing the filters.",
-    "empty_award": "No data for this award yet",
+    "empty_award": "No data for this award yet. You can update awards in Settings.",
     "data_error": "Award data could not be read.",
     "no_token": "A TMDb key is needed to open this title.",
     "not_found": "This title was not found on TMDb.",
     "resolving": "Searching…",
-    "sample_note": "Showing sample data for now. A data update is needed for all awards.",
+    "sample_note": "Showing sample data for now. For all awards, use Update awards in Settings.",
     "international": "International",
     "source": "Source: Wikidata (CC0)",
     "kind": {
@@ -454,6 +454,21 @@
       "TW": "Taiwan",
       "IN": "India",
       "MX": "Mexico"
-    }
+    },
+    "update": {
+      "title": "Award data",
+      "help": "Winners and nominees on the Awards page are downloaded from Wikidata (CC0). No key or account is needed; the download can take a few minutes.",
+      "button": "Update awards",
+      "stop": "Stop",
+      "step": "Downloading… ({step}/{total})",
+      "last": "Last updated: {date} · {count} records",
+      "sample_data": "Sample data is in use right now.",
+      "done": "Awards updated: {count} records.",
+      "cancelled": "Update stopped.",
+      "failed_network": "Wikidata could not be reached. Check your internet connection and try again.",
+      "failed_data": "The data from Wikidata could not be used. The previous data is kept.",
+      "failed_write": "Award data could not be saved. The previous data is kept."
+    },
+    "go_settings": "Go to Settings"
   }
 }

@@ -229,6 +229,10 @@ class AwardsCatalog:
             self._records.append(record)
         self._by_id = {record["id"]: record for record in self._records}
 
+    @property
+    def record_count(self) -> int:
+        return len(self._records)
+
     # Loading -------------------------------------------------------------
 
     @classmethod

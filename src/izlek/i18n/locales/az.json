@@ -390,12 +390,12 @@
     "watched_tag": "İzlədin",
     "empty": "Bu filtrlərə uyğun mükafat yoxdur",
     "empty_hint": "Filtrləri təmizləməyə çalışın.",
-    "empty_award": "Bu mükafat üçün hələ məlumat yoxdur",
+    "empty_award": "Bu mükafat üçün hələ məlumat yoxdur. Mükafatları Parametrlərdən yeniləyə bilərsən.",
     "data_error": "Mükafat məlumatı oxuna bilmədi.",
     "no_token": "Bu başlığı açmaq üçün TMDb açarı lazımdır.",
     "not_found": "Bu başlıq TMDb-də tapılmadı.",
     "resolving": "Axtarılır…",
-    "sample_note": "Hələlik nümunə məlumat göstərilir. Bütün mükafatlar üçün məlumat yeniləməsi lazımdır.",
+    "sample_note": "Hələlik nümunə məlumat göstərilir. Bütün mükafatlar üçün Parametrlərdəki Mükafatları yenilə düyməsini bas.",
     "international": "Beynəlxalq",
     "source": "Mənbə: Wikidata (CC0)",
     "kind": {
@@ -454,6 +454,21 @@
       "TW": "Tayvan",
       "IN": "Hindistan",
       "MX": "Meksika"
-    }
+    },
+    "update": {
+      "title": "Mükafat məlumatı",
+      "help": "Mükafatlar səhifəsindəki qalib və namizəd məlumatları Wikidata-dan (CC0) endirilir. Açar və ya hesab lazım deyil; endirmə bir neçə dəqiqə çəkə bilər.",
+      "button": "Mükafatları yenilə",
+      "stop": "Dayandır",
+      "step": "Endirilir… ({step}/{total})",
+      "last": "Son yeniləmə: {date} · {count} qeyd",
+      "sample_data": "Hazırda nümunə məlumat istifadə olunur.",
+      "done": "Mükafatlar yeniləndi: {count} qeyd.",
+      "cancelled": "Yeniləmə dayandırıldı.",
+      "failed_network": "Wikidata-ya qoşulmaq olmadı. İnternet bağlantını yoxlayıb yenidən cəhd et.",
+      "failed_data": "Wikidata-dan gələn məlumat istifadə edilə bilmədi. Əvvəlki məlumat saxlanılır.",
+      "failed_write": "Mükafat məlumatı saxlanıla bilmədi. Əvvəlki məlumat saxlanılır."
+    },
+    "go_settings": "Parametrlərə keç"
   }
 }

@@ -390,12 +390,12 @@
     "watched_tag": "Ko‘rilgan",
     "empty": "Bu filtrlarga mos mukofot yo‘q",
     "empty_hint": "Filtrlarni tozalab ko‘ring.",
-    "empty_award": "Bu mukofot uchun hali ma’lumot yo‘q",
+    "empty_award": "Bu mukofot uchun hali maʼlumot yoʻq. Mukofotlarni Sozlamalardan yangilashingiz mumkin.",
     "data_error": "Mukofot ma’lumotlarini o‘qib bo‘lmadi.",
     "no_token": "Bu nomni ochish uchun TMDb kaliti kerak.",
     "not_found": "Bu nom TMDb’da topilmadi.",
     "resolving": "Qidirilmoqda…",
-    "sample_note": "Hozircha namuna ma’lumotlar ko‘rsatilmoqda. Barcha mukofotlar uchun ma’lumotlarni yangilash kerak.",
+    "sample_note": "Hozircha namunaviy maʼlumot koʻrsatilmoqda. Barcha mukofotlar uchun Sozlamalardagi Mukofotlarni yangilash tugmasini bosing.",
     "international": "Xalqaro",
     "source": "Manba: Wikidata (CC0)",
     "kind": {
@@ -454,6 +454,21 @@
       "TW": "Tayvan",
       "IN": "Hindiston",
       "MX": "Meksika"
-    }
+    },
+    "update": {
+      "title": "Mukofot maʼlumotlari",
+      "help": "Mukofotlar sahifasidagi gʻoliblar va nomzodlar Wikidata’dan (CC0) yuklab olinadi. Kalit yoki hisob kerak emas; yuklash bir necha daqiqa olishi mumkin.",
+      "button": "Mukofotlarni yangilash",
+      "stop": "Toʻxtatish",
+      "step": "Yuklanmoqda… ({step}/{total})",
+      "last": "Oxirgi yangilanish: {date} · {count} ta yozuv",
+      "sample_data": "Hozir namunaviy maʼlumot ishlatilmoqda.",
+      "done": "Mukofotlar yangilandi: {count} ta yozuv.",
+      "cancelled": "Yangilash toʻxtatildi.",
+      "failed_network": "Wikidata’ga ulanib boʻlmadi. Internet aloqasini tekshirib, qayta urinib koʻring.",
+      "failed_data": "Wikidata’dan kelgan maʼlumotdan foydalanib boʻlmadi. Avvalgi maʼlumot saqlanadi.",
+      "failed_write": "Mukofot maʼlumotlarini saqlab boʻlmadi. Avvalgi maʼlumot saqlanadi."
+    },
+    "go_settings": "Sozlamalarga oʻtish"
   }
 }

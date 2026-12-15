@@ -13,6 +13,7 @@ Rectangle {
     property var controller
     property var transferModelController
     property var metadataModelController
+    property var awardsModelController
     property bool editingToken: false
     property int regionComboIndex: 0
     color: Tokens.Theme.background
@@ -338,6 +339,46 @@ Rectangle {
                         }
                         IzlekButton { objectName: "confirmImportButton"; text: page.tr("settings.import"); onClicked: page.transferModelController.importSelected() }
                     }
+                }
+            }
+
+            Card { objectName: "awardsSettingsCard"; title: page.tr("awards.update.title"); visible: !!page.awardsModelController
+                Label { Layout.fillWidth: true; text: page.tr("awards.update.help"); color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
+                Label {
+                    objectName: "awardsDataLabel"
+                    Layout.fillWidth: true
+                    text: page.awardsModelController ? page.awardsModelController.dataLabel : ""
+                    color: Tokens.Theme.textMuted
+                    wrapMode: Text.WordWrap
+                }
+                RowLayout {
+                    IzlekButton {
+                        objectName: "updateAwardsButton"
+                        text: page.tr("awards.update.button")
+                        enabled: !!page.awardsModelController && !page.awardsModelController.updating
+                        onClicked: page.awardsModelController.updateData()
+                    }
+                    IzlekButton {
+                        objectName: "stopAwardsUpdateButton"
+                        visible: !!page.awardsModelController && page.awardsModelController.updating
+                        text: page.tr("awards.update.stop")
+                        variant: "secondary"
+                        onClicked: page.awardsModelController.cancelUpdate()
+                    }
+                    BusyIndicator {
+                        visible: !!page.awardsModelController && page.awardsModelController.updating
+                        running: visible
+                        implicitWidth: 28
+                        implicitHeight: 28
+                    }
+                }
+                Label {
+                    objectName: "awardsUpdateStatus"
+                    Layout.fillWidth: true
+                    visible: text.length > 0
+                    text: page.awardsModelController ? page.awardsModelController.updateStatus : ""
+                    color: page.awardsModelController && page.awardsModelController.updateFailed ? Tokens.Theme.danger : Tokens.Theme.textSecondary
+                    wrapMode: Text.WordWrap
                 }
             }
 
