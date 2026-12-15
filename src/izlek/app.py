@@ -35,6 +35,7 @@ from izlek.ui.controllers.token_controller import TokenController
 from izlek.ui.controllers.transfer_controller import TransferController
 from izlek.ui.controllers.tv_detail_controller import TvDetailController
 from izlek.ui.controllers.tv_library_controller import TvLibraryController
+from izlek.ui.controllers.year_review_controller import YearReviewController
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
 _MAIN_QML = _PACKAGE_DIR / "ui/qml/Main.qml"
@@ -66,6 +67,7 @@ def create_application(
     locale_controller: LocaleController | None = None,
     awards_controller: AwardsController | None = None,
     sidebar_controller: SidebarController | None = None,
+    year_review_controller: YearReviewController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
     application = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
@@ -281,6 +283,14 @@ def create_application(
         for source in (library, shows, movie, tv):
             source.libraryChanged.connect(awards.refresh)
         application.aboutToQuit.connect(awards.close)
+        year_review = year_review_controller or YearReviewController(parent=engine)
+        if year_review.parent() is None:
+            year_review.setParent(engine)
+        engine.rootContext().setContextProperty("yearReviewController", year_review)
+        controller.tokenSaved.connect(year_review.refresh_token)
+        locale.localeChanged.connect(year_review.refresh_locale)
+        transfer.dataImported.connect(year_review.refresh)
+        application.aboutToQuit.connect(year_review.close)
         engine.rootContext().setContextProperty("appVersion", __version__)
     qml_file = _GALLERY_QML if gallery else _MAIN_QML
     engine.load(QUrl.fromLocalFile(str(qml_file)))

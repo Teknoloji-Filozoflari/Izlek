@@ -7,6 +7,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Yılın özeti** (İstatistikler'in üstündeki "2026 özetin hazır" kartından
+  açılır): seçilen yılın toplam saati, film, bölüm ve dizi sayıları, ay ay
+  grafik, en çok izlenen diziler, en yüksek puanlı filmler, yılın ilk ve son
+  filmi, türler, en çok izlenen oyuncu ve yönetmen ile en uzun maraton, üst
+  üste izlenen günler ve farklı diller. Her şey yerel veriden hesaplanır;
+  izleme tarihi olmayan kayıtlar sayılmaz ve bu açıkça yazılır. **Paylaşım
+  kartı** dikey (4:5) veya hikâye (9:16) boyutunda PNG olarak Resimler
+  klasörüne kaydedilir ya da panoya kopyalanır; hiçbir yere gönderilmez.
 - **Ödüller** sayfası (kenar çubuğunda Anasayfa'nın altında, `Ctrl+6`):
   Oscar, Altın Küre, Emmy, BAFTA, Cannes, Berlin, Venedik, Altın Portakal ve
   dünyanın öbür önemli film/dizi ödülleri. Ödül seçici bölgelere göre

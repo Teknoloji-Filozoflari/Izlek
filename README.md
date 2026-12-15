@@ -135,6 +135,7 @@ ayrıca hesap gerekmez.
 | **Öneri tercihleri** | Bir daha önerme ile gizle; Ayarlar’dan geri aç. |
 | **Ödüller** | Oscar'dan Altın Portakal'a ödüllü film ve diziler; kategori ve kazanan süzgeci, adaylar, "Bana öner"; veri Ayarlar'dan tek tuşla Wikidata'dan güncellenir. |
 | **İstatistikler** | Toplam / film / bölüm süreleri, tür grafikleri, son izlemeler. |
+| **Yılın özeti** | Yılın saatleri, en çok izlenen dizi ve filmler, oyuncu, yönetmen ve rekorlar; kaydedilebilir paylaşım kartı. |
 | **Tema ve dil** | Koyu/açık tema; çok dilli arayüz. |
 | **Çevrimdışı** | Kayıtlı kütüphane; afiş ve arka planlar yerelde korunabilir. |
 | **Veri aktarımı** | JSON dışa/içe aktarma; Trakt / Letterboxd içe aktarma. |
