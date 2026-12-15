@@ -18,7 +18,8 @@
     "settings": "Ayarlar",
     "awards": "Ödüller",
     "expand": "Menüyü genişlet",
-    "collapse": "Menüyü daralt"
+    "collapse": "Menüyü daralt",
+    "series": "Seriler"
   },
   "page": {
     "home": "Ana Sayfa",
@@ -293,7 +294,12 @@
     "show_watched_a11y": "Diziyi izlendi yap",
     "show_unwatched_a11y": "Diziyi izlenmedi yap",
     "no_episodes": "Bu sezonda bölüm bulunmuyor.",
-    "saved": "Kaydedildi."
+    "saved": "Kaydedildi.",
+    "series_line": "{name} · {total} yapımdan {watched} tanesini izledin",
+    "series_next": "Sıradaki: {title}",
+    "series_coming": "Sıradaki: {title}, {date} çıkıyor",
+    "series_done": "Serinin hepsini izledin",
+    "series_open": "Seriyi aç"
   },
   "search": {
     "placeholder": "Film veya dizi ara",
@@ -470,5 +476,71 @@
       "failed_write": "Ödül verisi kaydedilemedi. Önceki veri korunuyor."
     },
     "go_settings": "Ayarlar'a git"
+  },
+  "franchises": {
+    "title": "Seriler ve evrenler",
+    "subtitle": "Film serilerinde ve büyük evrenlerde nerede kaldığını gör.",
+    "tab": {
+      "series": "Seriler",
+      "universes": "Evrenler"
+    },
+    "filter": {
+      "active": "Devam edenler",
+      "new": "Başlamadıklarım",
+      "done": "Bitenler",
+      "all": "Tümü"
+    },
+    "refresh": "Yenile",
+    "refreshing": "TMDb'den güncelleniyor…",
+    "date": "{day} {month} {year}",
+    "universe": {
+      "mcu": "Marvel Sinematik Evreni",
+      "middle-earth": "Orta Dünya",
+      "wizarding-world": "Büyücülük Dünyası"
+    },
+    "all_watched": "Hepsini izledin",
+    "soon": "yakında",
+    "new_coming": "Yeni film geliyor: {title}, {date}",
+    "coming": "Sıradaki: {title}, {date} çıkıyor",
+    "next": "Sıradaki: {title}",
+    "order": {
+      "release": "Çıkış sırası",
+      "story": "Hikâye sırası"
+    },
+    "custom_note": "Bu senin evrenin. Sırasını Listeler sayfasından değiştirebilirsin.",
+    "story_note": "Hikâye sırası yaklaşıktır; bazı yapımlar aynı döneme denk gelir.",
+    "row_coming": "{date} çıkıyor",
+    "kind": {
+      "movie": "Film",
+      "tv": "Dizi"
+    },
+    "token_invalid": "TMDb anahtarı geçersiz. Ayarlar'dan yeni bir anahtar girebilirsin.",
+    "progress": "{watched}/{total} izlendi",
+    "count": "{count} yapım",
+    "pending": "{count} filmin serisi henüz bilinmiyor; TMDb'ye bağlanınca tamamlanır.",
+    "empty_title": "Henüz bir seri yok",
+    "empty_body": "Kitaplığındaki filmlerden biri bir seriye aitse burada görünür.",
+    "empty_filter": "Bu filtrede seri yok.",
+    "hide_watched": "İzlediklerimi gizle",
+    "mark": "İzledim",
+    "marked": "İzlendi",
+    "mark_a11y": "{title} izlendi olarak işaretle",
+    "unmark_a11y": "{title} izlendi işaretini kaldır",
+    "unresolved": "TMDb'de bulunamadı",
+    "open_show": "Diziyi aç",
+    "build": "+ Kendi evrenini kur",
+    "build_body": "Kendi izleme sıranı bir liste olarak kur.",
+    "dialog": {
+      "title": "Kendi evrenini kur",
+      "new": "Yeni liste",
+      "name": "Evren adı",
+      "create": "Oluştur",
+      "existing": "Var olan listeler",
+      "existing_hint": "Bir listeyi evren yaparsan, listedeki sıra izleme sırası olur.",
+      "make": "Evren yap",
+      "unmake": "Evrenden çıkar",
+      "none": "Henüz listen yok."
+    },
+    "back": "← Geri"
   }
 }

@@ -413,6 +413,7 @@ class TransferService:
                     "name": custom_list.name,
                     "sort_order": custom_list.sort_order,
                     "created_at": _aware(custom_list.created_at),
+                    "is_universe": custom_list.is_universe,
                     "items": items_by_list[custom_list.id],
                 }
                 for custom_list in list_rows
@@ -785,6 +786,8 @@ class TransferService:
                 report["lists_created"] += 1
             else:
                 report["lists_merged"] += 1
+            if record.is_universe:
+                custom_list.is_universe = True
             existing_members = {
                 member.media_id: member
                 for member in list_repo.list_items(custom_list.id)

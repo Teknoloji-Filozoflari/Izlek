@@ -20,6 +20,7 @@ from izlek.ui.controllers.continue_watching_controller import ContinueWatchingCo
 from izlek.ui.controllers.custom_lists_controller import CustomListsController
 from izlek.ui.controllers.discover_controller import DiscoverController
 from izlek.ui.controllers.favorites_controller import FavoritesController
+from izlek.ui.controllers.franchises_controller import FranchisesController
 from izlek.ui.controllers.locale_controller import LocaleController
 from izlek.ui.controllers.metadata_settings_controller import MetadataSettingsController
 from izlek.ui.controllers.movie_detail_controller import MovieDetailController
@@ -65,6 +66,7 @@ def create_application(
     tags_controller: TagsController | None = None,
     locale_controller: LocaleController | None = None,
     awards_controller: AwardsController | None = None,
+    franchises_controller: FranchisesController | None = None,
     sidebar_controller: SidebarController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
@@ -281,6 +283,14 @@ def create_application(
         for source in (library, shows, movie, tv):
             source.libraryChanged.connect(awards.refresh)
         application.aboutToQuit.connect(awards.close)
+        franchises = franchises_controller or FranchisesController(parent=engine)
+        if franchises.parent() is None:
+            franchises.setParent(engine)
+        engine.rootContext().setContextProperty("franchisesController", franchises)
+        controller.tokenSaved.connect(franchises.refresh_token)
+        locale.localeChanged.connect(franchises.refresh_locale)
+        franchises.listsChanged.connect(custom_lists.refresh)
+        application.aboutToQuit.connect(franchises.close)
         engine.rootContext().setContextProperty("appVersion", __version__)
     qml_file = _GALLERY_QML if gallery else _MAIN_QML
     engine.load(QUrl.fromLocalFile(str(qml_file)))

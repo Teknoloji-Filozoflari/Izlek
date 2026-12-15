@@ -7,6 +7,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Seriler ve evrenler** sayfası (`Ctrl+8`): kütüphanendeki filmlerin
+  TMDb serileri kendiliğinden toplanır; her kartta kaç tanesini izlediğin,
+  sıradaki film ve yaklaşan parçalar görünür. **Evrenler** sekmesinde MCU,
+  Orta Dünya ve Büyücülük Dünyası çıkış sırası veya hikâye sırasıyla
+  izlenir (MCU hikâye sırası yaklaşıktır); herhangi bir özel liste
+  **evren** olarak işaretlenip kendi sırasıyla takip edilebilir. Film
+  detayında seri ilerlemesi şerit olarak görünür. Evren işareti JSON
+  yedeğe dahildir.
 - **Ödüller** sayfası (kenar çubuğunda Anasayfa'nın altında, `Ctrl+6`):
   Oscar, Altın Küre, Emmy, BAFTA, Cannes, Berlin, Venedik, Altın Portakal ve
   dünyanın öbür önemli film/dizi ödülleri. Ödül seçici bölgelere göre

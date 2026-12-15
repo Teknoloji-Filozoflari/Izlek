@@ -479,3 +479,36 @@ def test_v4_backup_without_tags_still_imports(tmp_path):
     finally:
         service.close()
         engine.dispose()
+
+
+def test_universe_flag_round_trips_and_merges(tmp_path):
+    source_engine = initialize_database(tmp_path / "source.sqlite3")
+    target_engine = initialize_database(tmp_path / "target.sqlite3")
+    source_factory = create_session_factory(source_engine)
+    target_factory = create_session_factory(target_engine)
+    _seed_full_state(source_factory)
+    with source_factory.begin() as session:
+        universe = CustomListRepository(session).create("Benim evrenim")
+        universe.is_universe = True
+    with target_factory.begin() as session:
+        CustomListRepository(session).create("Benim evrenim")  # merged by name
+    source = TransferService(source_factory)
+    target = TransferService(target_factory)
+    export_path = tmp_path / "universe.json"
+    try:
+        source.export_file(export_path)
+        payload = json.loads(export_path.read_text(encoding="utf-8"))
+        flags = {item["name"]: item["is_universe"] for item in payload["lists"]}
+        assert flags["Benim evrenim"] is True
+        assert not any(flag for name, flag in flags.items() if name != "Benim evrenim")
+
+        target.import_file(export_path)
+        with target_factory() as session:
+            rows = session.scalars(select(CustomList).order_by(CustomList.name)).all()
+            assert {row.name: row.is_universe for row in rows}["Benim evrenim"] is True
+            assert [row.name for row in rows if row.is_universe] == ["Benim evrenim"]
+    finally:
+        source.close()
+        target.close()
+        source_engine.dispose()
+        target_engine.dispose()

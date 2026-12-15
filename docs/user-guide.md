@@ -139,6 +139,34 @@ Liste satırlarında **İzlendi**, **İzleniyor**, **İzlenecek** veya
 kayıtlar İzlenmedi olarak gösterilir. Durumu detay ekranında değiştirdikten
 sonra listene döndüğünde etiket güncellenir.
 
+## Seriler ve evrenler
+
+Sol menüdeki **Seriler** sayfası (`Ctrl+8`) iki sekmeden oluşur.
+
+**Seriler** sekmesi, kütüphanendeki (durumu veya favorisi olan) filmlerin
+TMDb koleksiyonlarını kendiliğinden toplar. Her kart serideki çıkmış
+filmlerden kaçını izlediğini, sıradaki filmi ve yaklaşan parçaları gösterir.
+**Devam edenler**, **Başlamadıklarım**, **Bitenler** ve **Tümü** süzgeçleri kartları ayırır.
+Seri bilgileri yerelde önbelleğe alınır; **Yenile** TMDb'den tazeler. Detayını
+hiç açmadığın filmlerin seri bilgisi arka planda, sınırlı sayıda istekle
+tamamlanır.
+
+**Evrenler** sekmesinde MCU, Orta Dünya ve Büyücülük Dünyası hazır gelir.
+Bir evreni açınca **Çıkış sırası** ile **Hikâye sırası** arasında geçebilirsin.
+MCU'nun hikâye sırası yaklaşıktır, sayfa bunu not olarak gösterir.
+**İzlediklerimi gizle** yalnızca kalanları listeler. Satırdaki düğmeyle bir
+filmi izlendi olarak işaretleyebilir veya işareti kaldırabilirsin (işaret
+kalkınca film İzlenecek'e döner). Diziler işaretlenmez, dizinin sayfası
+açılır.
+
+**Kendi evrenini kur** kartı yeni bir özel liste oluşturur veya var olan bir
+listeyi evren olarak işaretler. Bu evrenin sırası listenin sırasıdır;
+sırayı **Listeler** sayfasında değiştirirsin. Evren işareti JSON yedeğe
+dahildir.
+
+Film detayında, film en az iki parçalı bir seriye aitse seri ilerlemesi ve
+sıradaki film bir şerit olarak görünür; **Seriyi aç** bu sayfaya götürür.
+
 ## İçe ve dışa aktarma
 
 **Ayarlar → Görünüm** bölümünden koyu veya açık temayı seçebilirsin; tercih

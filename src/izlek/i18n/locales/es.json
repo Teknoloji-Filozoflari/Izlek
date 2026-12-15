@@ -18,7 +18,8 @@
     "settings": "Ajustes",
     "awards": "Premios",
     "expand": "Expandir menú",
-    "collapse": "Contraer menú"
+    "collapse": "Contraer menú",
+    "series": "Sagas"
   },
   "page": {
     "home": "Inicio",
@@ -293,7 +294,12 @@
     "saved": "Guardado.",
     "add_collection_list": "Add series / collection to list",
     "collection_added": "Added {added}/{total} movies to «{name}».",
-    "collection_failed": "Could not add the collection to a list."
+    "collection_failed": "Could not add the collection to a list.",
+    "series_line": "{name} · has visto {watched} de {total} títulos",
+    "series_next": "Siguiente: {title}",
+    "series_coming": "Siguiente: {title}, se estrena el {date}",
+    "series_done": "Has visto toda la saga",
+    "series_open": "Abrir saga"
   },
   "search": {
     "placeholder": "Buscar películas o series",
@@ -470,5 +476,71 @@
       "failed_write": "No se pudieron guardar los datos de premios. Se conservan los datos anteriores."
     },
     "go_settings": "Ir a Ajustes"
+  },
+  "franchises": {
+    "title": "Sagas y universos",
+    "subtitle": "Mira dónde te quedaste en sagas de películas y grandes universos.",
+    "tab": {
+      "series": "Sagas",
+      "universes": "Universos"
+    },
+    "filter": {
+      "active": "En curso",
+      "new": "Sin empezar",
+      "done": "Terminadas",
+      "all": "Todas"
+    },
+    "refresh": "Actualizar",
+    "refreshing": "Actualizando desde TMDb…",
+    "date": "{day} de {month} de {year}",
+    "universe": {
+      "mcu": "Universo Cinematográfico de Marvel",
+      "middle-earth": "Tierra Media",
+      "wizarding-world": "Mundo Mágico"
+    },
+    "all_watched": "Las has visto todas",
+    "soon": "pronto",
+    "new_coming": "Llega una película nueva: {title}, {date}",
+    "coming": "Siguiente: {title}, se estrena el {date}",
+    "next": "Siguiente: {title}",
+    "order": {
+      "release": "Orden de estreno",
+      "story": "Orden de la historia"
+    },
+    "custom_note": "Este es tu propio universo. Puedes cambiar su orden en la página Listas.",
+    "story_note": "El orden de la historia es aproximado; algunos títulos ocurren a la vez.",
+    "row_coming": "Se estrena el {date}",
+    "kind": {
+      "movie": "Película",
+      "tv": "Serie"
+    },
+    "token_invalid": "La clave de TMDb no es válida. Puedes poner una nueva en Ajustes.",
+    "progress": "{watched}/{total} vistas",
+    "count": "{count} títulos",
+    "pending": "Aún no se sabe la saga de {count} películas; se completa cuando haya conexión con TMDb.",
+    "empty_title": "Todavía no hay sagas",
+    "empty_body": "Cuando una película de tu biblioteca pertenezca a una saga, aparecerá aquí.",
+    "empty_filter": "No hay sagas con este filtro.",
+    "hide_watched": "Ocultar lo que he visto",
+    "mark": "La vi",
+    "marked": "Vista",
+    "mark_a11y": "Marcar {title} como vista",
+    "unmark_a11y": "Quitar la marca de vista de {title}",
+    "unresolved": "No encontrado en TMDb",
+    "open_show": "Abrir serie",
+    "build": "+ Crea tu propio universo",
+    "build_body": "Arma tu propio orden para ver como una lista.",
+    "dialog": {
+      "title": "Crea tu propio universo",
+      "new": "Lista nueva",
+      "name": "Nombre del universo",
+      "create": "Crear",
+      "existing": "Tus listas",
+      "existing_hint": "Si conviertes una lista en universo, su orden pasa a ser el orden para ver.",
+      "make": "Convertir en universo",
+      "unmake": "Quitar de universos",
+      "none": "Aún no tienes listas."
+    },
+    "back": "← Atrás"
   }
 }

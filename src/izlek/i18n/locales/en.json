@@ -18,7 +18,8 @@
     "settings": "Settings",
     "awards": "Awards",
     "expand": "Expand menu",
-    "collapse": "Collapse menu"
+    "collapse": "Collapse menu",
+    "series": "Series"
   },
   "page": {
     "home": "Home",
@@ -293,7 +294,12 @@
     "show_watched_a11y": "Mark show watched",
     "show_unwatched_a11y": "Mark show unwatched",
     "no_episodes": "No episodes in this season.",
-    "saved": "Saved."
+    "saved": "Saved.",
+    "series_line": "{name} · you've watched {watched} of {total} titles",
+    "series_next": "Next: {title}",
+    "series_coming": "Next: {title}, out {date}",
+    "series_done": "You've watched the whole series",
+    "series_open": "Open series"
   },
   "search": {
     "placeholder": "Search movies or shows",
@@ -470,5 +476,71 @@
       "failed_write": "Award data could not be saved. The previous data is kept."
     },
     "go_settings": "Go to Settings"
+  },
+  "franchises": {
+    "title": "Series and universes",
+    "subtitle": "See where you left off in film series and big universes.",
+    "tab": {
+      "series": "Series",
+      "universes": "Universes"
+    },
+    "filter": {
+      "active": "In progress",
+      "new": "Not started",
+      "done": "Finished",
+      "all": "All"
+    },
+    "refresh": "Refresh",
+    "refreshing": "Updating from TMDb…",
+    "date": "{month} {day}, {year}",
+    "universe": {
+      "mcu": "Marvel Cinematic Universe",
+      "middle-earth": "Middle-earth",
+      "wizarding-world": "Wizarding World"
+    },
+    "all_watched": "You've watched them all",
+    "soon": "soon",
+    "new_coming": "New film coming: {title}, {date}",
+    "coming": "Next: {title}, out {date}",
+    "next": "Next: {title}",
+    "order": {
+      "release": "Release order",
+      "story": "Story order"
+    },
+    "custom_note": "This is your own universe. You can change its order on the Lists page.",
+    "story_note": "Story order is approximate; some titles happen at the same time.",
+    "row_coming": "Out {date}",
+    "kind": {
+      "movie": "Movie",
+      "tv": "Show"
+    },
+    "token_invalid": "The TMDb key isn't valid. You can enter a new one in Settings.",
+    "progress": "{watched}/{total} watched",
+    "count": "{count} titles",
+    "pending": "The series of {count} films isn't known yet; it fills in once TMDb is reachable.",
+    "empty_title": "No series yet",
+    "empty_body": "When a film in your library belongs to a series, it shows up here.",
+    "empty_filter": "No series in this filter.",
+    "hide_watched": "Hide what I've watched",
+    "mark": "Watched it",
+    "marked": "Watched",
+    "mark_a11y": "Mark {title} as watched",
+    "unmark_a11y": "Remove watched mark from {title}",
+    "unresolved": "Not found on TMDb",
+    "open_show": "Open show",
+    "build": "+ Build your own universe",
+    "build_body": "Set up your own watch order as a list.",
+    "dialog": {
+      "title": "Build your own universe",
+      "new": "New list",
+      "name": "Universe name",
+      "create": "Create",
+      "existing": "Your lists",
+      "existing_hint": "When you make a list a universe, its order becomes the watch order.",
+      "make": "Make universe",
+      "unmake": "Remove from universes",
+      "none": "You don't have any lists yet."
+    },
+    "back": "← Back"
   }
 }
