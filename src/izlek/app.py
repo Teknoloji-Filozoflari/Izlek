@@ -14,6 +14,7 @@ from izlek.core.paths import app_paths
 from izlek.db.engine import initialize_database
 from izlek.metadata.registry import MetadataClientRegistry
 from izlek.metadata.settings import MetadataSettings
+from izlek.ui.controllers.awards_controller import AwardsController
 from izlek.ui.controllers.cache_controller import CacheController
 from izlek.ui.controllers.continue_watching_controller import ContinueWatchingController
 from izlek.ui.controllers.custom_lists_controller import CustomListsController
@@ -26,6 +27,7 @@ from izlek.ui.controllers.movie_library_controller import MovieLibraryController
 from izlek.ui.controllers.personal_media_controller import PersonalMediaController
 from izlek.ui.controllers.quick_library_controller import QuickLibraryController
 from izlek.ui.controllers.search_controller import SearchController
+from izlek.ui.controllers.sidebar_controller import SidebarController
 from izlek.ui.controllers.statistics_controller import StatisticsController
 from izlek.ui.controllers.tags_controller import TagsController
 from izlek.ui.controllers.theme_controller import ThemeController
@@ -62,6 +64,8 @@ def create_application(
     theme_controller: ThemeController | None = None,
     tags_controller: TagsController | None = None,
     locale_controller: LocaleController | None = None,
+    awards_controller: AwardsController | None = None,
+    sidebar_controller: SidebarController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
     application = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
@@ -95,6 +99,10 @@ def create_application(
     if locale.parent() is None:
         locale.setParent(engine)
     engine.rootContext().setContextProperty("i18n", locale)
+    sidebar = sidebar_controller or SidebarController(settings=settings, parent=engine)
+    if sidebar.parent() is None:
+        sidebar.setParent(engine)
+    engine.rootContext().setContextProperty("sidebarController", sidebar)
     if not gallery:
         controller = token_controller or TokenController(parent=engine)
         if controller.parent() is None:
@@ -261,6 +269,18 @@ def create_application(
         quick_library.libraryAdded.connect(search.refresh_visibility)
         for local_controller in (library, shows, statistics, custom_lists, favorites):
             quick_library.libraryAdded.connect(local_controller.refresh)
+        awards = awards_controller or AwardsController(parent=engine)
+        if awards.parent() is None:
+            awards.setParent(engine)
+        engine.rootContext().setContextProperty("awardsController", awards)
+        controller.tokenSaved.connect(awards.refresh_token)
+        locale.localeChanged.connect(awards.refresh_locale)
+        transfer.dataImported.connect(awards.refresh)
+        quick_library.libraryAdded.connect(awards.refresh)
+        continuing.progressSaved.connect(awards.refresh)
+        for source in (library, shows, movie, tv):
+            source.libraryChanged.connect(awards.refresh)
+        application.aboutToQuit.connect(awards.close)
         engine.rootContext().setContextProperty("appVersion", __version__)
     qml_file = _GALLERY_QML if gallery else _MAIN_QML
     engine.load(QUrl.fromLocalFile(str(qml_file)))

@@ -133,6 +133,7 @@ ayrıca hesap gerekmez.
 | **Kişisel puan ve not** | 1–10 puan ve 2000 karaktere kadar not; etiket yönetimi. |
 | **Filtre ve toplu işlem** | Tür/yıl/süre/durum/puan süz; kart seçip durum, favori veya liste uygula. |
 | **Öneri tercihleri** | Bir daha önerme ile gizle; Ayarlar’dan geri aç. |
+| **Ödüller** | Oscar'dan Altın Portakal'a ödüllü film ve diziler; kategori ve kazanan süzgeci, adaylar, "Bana öner"; veri Ayarlar'dan tek tuşla Wikidata'dan güncellenir. |
 | **İstatistikler** | Toplam / film / bölüm süreleri, tür grafikleri, son izlemeler. |
 | **Tema ve dil** | Koyu/açık tema; çok dilli arayüz. |
 | **Çevrimdışı** | Kayıtlı kütüphane; afiş ve arka planlar yerelde korunabilir. |

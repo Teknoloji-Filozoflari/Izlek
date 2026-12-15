@@ -15,7 +15,10 @@
     "shows": "Diziler",
     "lists": "Listeler",
     "statistics": "İstatistikler",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "awards": "Ödüller",
+    "expand": "Menüyü genişlet",
+    "collapse": "Menüyü daralt"
   },
   "page": {
     "home": "Ana Sayfa",
@@ -27,7 +30,8 @@
     "movie_detail": "Film Detayı",
     "tv_detail": "Dizi Detayı",
     "media_detail": "Medya Detayı",
-    "discover": "Ana Sayfa · Keşfet"
+    "discover": "Ana Sayfa · Keşfet",
+    "awards": "Ödüller"
   },
   "common": {
     "back": "← Geri",
@@ -345,5 +349,126 @@
   },
   "personal": {
     "saved": "Kaydedildi."
+  },
+  "awards": {
+    "award": "Ödül",
+    "category": "Kategori",
+    "kind_label": "Ödül türü",
+    "result_label": "Sonuç",
+    "results_winners": "Kazananlar",
+    "results_all": "Adaylar da",
+    "hide_watched": "İzlediklerimi gizle",
+    "all_awards": "Tüm ödüller",
+    "all_categories": "Tüm kategoriler",
+    "search_award": "Ödül ara",
+    "search": "Film, dizi ya da kişi ara",
+    "suggest": "Kararsızım",
+    "suggest_again": "Başka öner",
+    "picks_title": "Bugün bunlardan birine ne dersin?",
+    "count": "{count} sonuç",
+    "heading_movie": "Ödüllü filmler",
+    "heading_tv": "Ödüllü diziler",
+    "category_note_award": "Seçili ödülün kendi kategorileri",
+    "category_note_all": "Bütün ödüllerde ortak kategoriler",
+    "kind_all": "Hepsi",
+    "about": "{name} hakkında",
+    "since": "{year} yılından beri",
+    "result_winner": "Kazandı",
+    "result_nominee": "Aday",
+    "nominees": "Adaylar",
+    "same_ceremony": "Aynı törende verilen öbür ödüller",
+    "others": "Diğer ödülleri",
+    "sub_role": "{title} filmindeki rolüyle",
+    "sub_role_tv": "{title} dizisindeki rolüyle",
+    "sub_director": "{title} filmiyle",
+    "sub_original": "Özgün adı: {original}",
+    "open_movie": "Film sayfasını aç",
+    "open_tv": "Dizi sayfasını aç",
+    "add": "+ Listeye ekle",
+    "added": "Listene eklendi",
+    "close": "Kapat",
+    "watched_tag": "İzledin",
+    "empty": "Bu filtrelere uyan ödül yok",
+    "empty_hint": "Filtreleri temizlemeyi deneyin.",
+    "empty_award": "Bu ödül için henüz veri yok. Ayarlar'dan ödülleri güncelleyebilirsin.",
+    "data_error": "Ödül verisi okunamadı.",
+    "no_token": "Bu başlığı açmak için TMDb anahtarı gerekiyor.",
+    "not_found": "Bu başlık TMDb’de bulunamadı.",
+    "resolving": "Aranıyor…",
+    "sample_note": "Şimdilik örnek veri gösteriliyor. Bütün ödüller için Ayarlar'daki Ödülleri güncelle tuşuna bas.",
+    "international": "Uluslararası",
+    "source": "Kaynak: Wikidata (CC0)",
+    "kind": {
+      "festival": "Festival",
+      "academy": "Akademi ödülleri",
+      "critics": "Eleştirmen ve basın ödülleri",
+      "guild": "Sektör birlikleri",
+      "audience": "Seyirci ödülleri",
+      "other": "Diğer"
+    },
+    "region": {
+      "featured": "Öne çıkanlar",
+      "international": "Uluslararası",
+      "north_america": "Kuzey Amerika",
+      "turkey": "Türkiye",
+      "europe": "Avrupa",
+      "asia_other": "Asya ve diğerleri"
+    },
+    "group": {
+      "picture": "En İyi Film",
+      "director": "En İyi Yönetmen",
+      "actor": "En İyi Erkek Oyuncu",
+      "actress": "En İyi Kadın Oyuncu",
+      "international": "Uluslararası Film",
+      "series": "En İyi Dizi",
+      "limited": "En İyi Mini Dizi"
+    },
+    "fact": {
+      "country": "Ülke",
+      "kind": "Türü",
+      "first": "İlk tören",
+      "when": "Ne zaman",
+      "ceremony": "Tören",
+      "date": "Tarih",
+      "category": "Kategori",
+      "result": "Sonuç"
+    },
+    "month": {
+      "1": "Ocak",
+      "2": "Şubat",
+      "3": "Mart",
+      "4": "Nisan",
+      "5": "Mayıs",
+      "6": "Haziran",
+      "7": "Temmuz",
+      "8": "Ağustos",
+      "9": "Eylül",
+      "10": "Ekim",
+      "11": "Kasım",
+      "12": "Aralık"
+    },
+    "country": {
+      "CA": "Kanada",
+      "ES": "İspanya",
+      "IT": "İtalya",
+      "TW": "Tayvan",
+      "IN": "Hindistan",
+      "MX": "Meksika"
+    },
+    "update": {
+      "title": "Ödül verisi",
+      "help": "Ödüller sayfasındaki kazanan ve aday bilgileri Wikidata'dan (CC0) indirilir. Anahtar ya da hesap gerekmez; indirme birkaç dakika sürebilir.",
+      "button": "Ödülleri güncelle",
+      "stop": "Durdur",
+      "step": "İndiriliyor… ({step}/{total})",
+      "last": "Son güncelleme: {date} · {count} kayıt",
+      "sample_data": "Şu an örnek veri kullanılıyor.",
+      "done": "Ödüller güncellendi: {count} kayıt.",
+      "cancelled": "Güncelleme durduruldu.",
+      "failed_network": "Wikidata'ya ulaşılamadı. İnternet bağlantını kontrol edip yeniden dene.",
+      "failed_data": "Wikidata'dan gelen veri kullanılamadı. Önceki veri korunuyor.",
+      "failed_write": "Ödül verisi kaydedilemedi. Önceki veri korunuyor."
+    },
+    "go_settings": "Ayarlar'a git"
   }
 }

@@ -15,7 +15,10 @@
     "shows": "Seriallar",
     "lists": "Siyahılar",
     "statistics": "Statistika",
-    "settings": "Parametrlər"
+    "settings": "Parametrlər",
+    "awards": "Mükafatlar",
+    "expand": "Menyunu genişlət",
+    "collapse": "Menyunu daralt"
   },
   "page": {
     "home": "Ana səhifə",
@@ -27,7 +30,8 @@
     "movie_detail": "Film təfərrüatı",
     "tv_detail": "Serial təfərrüatı",
     "media_detail": "Media təfərrüatı",
-    "discover": "Ana səhifə · Kəşf"
+    "discover": "Ana səhifə · Kəşf",
+    "awards": "Mükafatlar"
   },
   "common": {
     "back": "← Geri",
@@ -345,5 +349,126 @@
   },
   "personal": {
     "saved": "Saxlanıldı."
+  },
+  "awards": {
+    "award": "Mükafat",
+    "category": "Kateqoriya",
+    "kind_label": "Mükafat növü",
+    "result_label": "Nəticə",
+    "results_winners": "Qaliblər",
+    "results_all": "Namizədlər də",
+    "hide_watched": "İzlədiklərimi gizlət",
+    "all_awards": "Bütün mükafatlar",
+    "all_categories": "Bütün kateqoriyalar",
+    "search_award": "Mükafat axtar",
+    "search": "Film, serial və ya şəxs axtar",
+    "suggest": "Qərarsızam",
+    "suggest_again": "Başqasını təklif et",
+    "picks_title": "Bu gün bunlardan birinə nə deyirsən?",
+    "count": "{count} nəticə",
+    "heading_movie": "Mükafatlı filmlər",
+    "heading_tv": "Mükafatlı seriallar",
+    "category_note_award": "Seçilmiş mükafatın öz kateqoriyaları",
+    "category_note_all": "Bütün mükafatlarda ortaq kateqoriyalar",
+    "kind_all": "Hamısı",
+    "about": "{name} haqqında",
+    "since": "{year}-ci ildən bəri",
+    "result_winner": "Qazandı",
+    "result_nominee": "Namizəd",
+    "nominees": "Namizədlər",
+    "same_ceremony": "Eyni mərasimdə verilən digər mükafatlar",
+    "others": "Digər mükafatları",
+    "sub_role": "{title} filmindəki rolu ilə",
+    "sub_role_tv": "{title} serialındakı rolu ilə",
+    "sub_director": "{title} filmi ilə",
+    "sub_original": "Orijinal adı: {original}",
+    "open_movie": "Film səhifəsini aç",
+    "open_tv": "Serial səhifəsini aç",
+    "add": "+ Siyahıya əlavə et",
+    "added": "Siyahına əlavə edildi",
+    "close": "Bağla",
+    "watched_tag": "İzlədin",
+    "empty": "Bu filtrlərə uyğun mükafat yoxdur",
+    "empty_hint": "Filtrləri təmizləməyə çalışın.",
+    "empty_award": "Bu mükafat üçün hələ məlumat yoxdur. Mükafatları Parametrlərdən yeniləyə bilərsən.",
+    "data_error": "Mükafat məlumatı oxuna bilmədi.",
+    "no_token": "Bu başlığı açmaq üçün TMDb açarı lazımdır.",
+    "not_found": "Bu başlıq TMDb-də tapılmadı.",
+    "resolving": "Axtarılır…",
+    "sample_note": "Hələlik nümunə məlumat göstərilir. Bütün mükafatlar üçün Parametrlərdəki Mükafatları yenilə düyməsini bas.",
+    "international": "Beynəlxalq",
+    "source": "Mənbə: Wikidata (CC0)",
+    "kind": {
+      "festival": "Festival",
+      "academy": "Akademiya mükafatları",
+      "critics": "Tənqidçi və mətbuat mükafatları",
+      "guild": "Sektor birlikləri",
+      "audience": "Tamaşaçı mükafatları",
+      "other": "Digər"
+    },
+    "region": {
+      "featured": "Önə çıxanlar",
+      "international": "Beynəlxalq",
+      "north_america": "Şimali Amerika",
+      "turkey": "Türkiyə",
+      "europe": "Avropa",
+      "asia_other": "Asiya və digərləri"
+    },
+    "group": {
+      "picture": "Ən yaxşı film",
+      "director": "Ən yaxşı rejissor",
+      "actor": "Ən yaxşı kişi aktyor",
+      "actress": "Ən yaxşı qadın aktyor",
+      "international": "Beynəlxalq film",
+      "series": "Ən yaxşı serial",
+      "limited": "Ən yaxşı mini serial"
+    },
+    "fact": {
+      "country": "Ölkə",
+      "kind": "Növü",
+      "first": "İlk mərasim",
+      "when": "Nə vaxt",
+      "ceremony": "Mərasim",
+      "date": "Tarix",
+      "category": "Kateqoriya",
+      "result": "Nəticə"
+    },
+    "month": {
+      "1": "yanvar",
+      "2": "fevral",
+      "3": "mart",
+      "4": "aprel",
+      "5": "may",
+      "6": "iyun",
+      "7": "iyul",
+      "8": "avqust",
+      "9": "sentyabr",
+      "10": "oktyabr",
+      "11": "noyabr",
+      "12": "dekabr"
+    },
+    "country": {
+      "CA": "Kanada",
+      "ES": "İspaniya",
+      "IT": "İtaliya",
+      "TW": "Tayvan",
+      "IN": "Hindistan",
+      "MX": "Meksika"
+    },
+    "update": {
+      "title": "Mükafat məlumatı",
+      "help": "Mükafatlar səhifəsindəki qalib və namizəd məlumatları Wikidata-dan (CC0) endirilir. Açar və ya hesab lazım deyil; endirmə bir neçə dəqiqə çəkə bilər.",
+      "button": "Mükafatları yenilə",
+      "stop": "Dayandır",
+      "step": "Endirilir… ({step}/{total})",
+      "last": "Son yeniləmə: {date} · {count} qeyd",
+      "sample_data": "Hazırda nümunə məlumat istifadə olunur.",
+      "done": "Mükafatlar yeniləndi: {count} qeyd.",
+      "cancelled": "Yeniləmə dayandırıldı.",
+      "failed_network": "Wikidata-ya qoşulmaq olmadı. İnternet bağlantını yoxlayıb yenidən cəhd et.",
+      "failed_data": "Wikidata-dan gələn məlumat istifadə edilə bilmədi. Əvvəlki məlumat saxlanılır.",
+      "failed_write": "Mükafat məlumatı saxlanıla bilmədi. Əvvəlki məlumat saxlanılır."
+    },
+    "go_settings": "Parametrlərə keç"
   }
 }

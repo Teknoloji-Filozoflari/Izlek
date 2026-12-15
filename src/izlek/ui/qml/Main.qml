@@ -17,10 +17,13 @@ ApplicationWindow {
     color: Tokens.Theme.background
 
     property int currentIndex: 0
-    // Design C: the sidebar is always an icon rail; labels show as tooltips.
-    readonly property bool compactSidebar: true
+    // The menu opens to show labels or folds into an icon rail with tooltips.
+    // Folded is the default; sidebarController remembers the choice.
+    readonly property bool compactSidebar: !sidebarController.expanded
+    // New pages go at the end so existing indexes and shortcuts stay stable.
     readonly property var pageComponents: [
-        discoverPage, moviesPage, showsPage, listsPage, homePage, settingsPage
+        discoverPage, moviesPage, showsPage, listsPage, homePage, settingsPage,
+        awardsPage
     ]
 
     function applyThemeMode() {
@@ -40,7 +43,8 @@ ApplicationWindow {
         else if (index === 2) {
             tvLibraryController.cancelPending()
             continueController.cancelPending()
-        }
+        } else if (index === 6)
+            awardsController.cancelPending()
     }
 
     function isMovieDetail(item) {
@@ -125,6 +129,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+3"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(2) }
     Shortcut { sequence: "Ctrl+4"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(3) }
     Shortcut { sequence: "Ctrl+5"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(4) }
+    Shortcut { sequence: "Ctrl+6"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(6) }
     Shortcut { sequence: "Ctrl+,"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(5) }
     Shortcut {
         sequence: "Escape"
@@ -208,6 +213,17 @@ ApplicationWindow {
                     onActivated: window.navigate(0)
                 }
                 NavItem {
+                    objectName: "navAwards"
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
+                    label: (i18n.revision, i18n.t("nav.awards"))
+                    iconSource: Qt.resolvedUrl("../../resources/icons/award.svg")
+                    selected: window.currentIndex === 6
+                    compact: window.compactSidebar
+                    onActivated: window.navigate(6)
+                }
+                NavItem {
                     objectName: "navMovies"
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
@@ -264,6 +280,17 @@ ApplicationWindow {
                     selected: window.currentIndex === 5
                     compact: window.compactSidebar
                     onActivated: window.navigate(5)
+                }
+                NavItem {
+                    objectName: "sidebarToggle"
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
+                    label: (i18n.revision, i18n.t(window.compactSidebar ? "nav.expand" : "nav.collapse"))
+                    iconSource: Qt.resolvedUrl("../../resources/icons/menu.svg")
+                    selected: false
+                    compact: window.compactSidebar
+                    onActivated: sidebarController.toggle()
                 }
             }
         }
@@ -324,11 +351,22 @@ ApplicationWindow {
         }
     }
     Component {
+        id: awardsPage
+        AwardsPage {
+            controller: awardsController
+            onMediaSelected: function(kind, itemId) {
+                window.openMediaDetail(kind, itemId)
+            }
+            onSettingsRequested: window.navigate(5)
+        }
+    }
+    Component {
         id: settingsPage
         SettingsPage {
             controller: tokenController
             transferModelController: transferController
             metadataModelController: metadataSettingsController
+            awardsModelController: awardsController
         }
     }
     Component {

@@ -15,7 +15,10 @@
     "shows": "Series",
     "lists": "Listas",
     "statistics": "Estadísticas",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "awards": "Premios",
+    "expand": "Expandir menú",
+    "collapse": "Contraer menú"
   },
   "page": {
     "home": "Inicio",
@@ -27,7 +30,8 @@
     "movie_detail": "Detalle de película",
     "tv_detail": "Detalle de serie",
     "media_detail": "Detalle de medio",
-    "discover": "Inicio · Descubrir"
+    "discover": "Inicio · Descubrir",
+    "awards": "Premios"
   },
   "common": {
     "back": "← Atrás",
@@ -345,5 +349,126 @@
   },
   "personal": {
     "saved": "Guardado."
+  },
+  "awards": {
+    "award": "Premio",
+    "category": "Categoría",
+    "kind_label": "Tipo de premio",
+    "result_label": "Resultado",
+    "results_winners": "Ganadores",
+    "results_all": "Incluir nominados",
+    "hide_watched": "Ocultar vistos",
+    "all_awards": "Todos los premios",
+    "all_categories": "Todas las categorías",
+    "search_award": "Buscar premio",
+    "search": "Buscar películas, series o personas",
+    "suggest": "No me decido",
+    "suggest_again": "Sugerir otras",
+    "picks_title": "¿Qué tal una de estas hoy?",
+    "count": "{count} resultados",
+    "heading_movie": "Películas premiadas",
+    "heading_tv": "Series premiadas",
+    "category_note_award": "Categorías propias del premio elegido",
+    "category_note_all": "Categorías comunes a todos los premios",
+    "kind_all": "Todos",
+    "about": "Sobre {name}",
+    "since": "Desde {year}",
+    "result_winner": "Ganó",
+    "result_nominee": "Nominada",
+    "nominees": "Nominados",
+    "same_ceremony": "Otros premios de la misma ceremonia",
+    "others": "Otros premios",
+    "sub_role": "Por su papel en {title}",
+    "sub_role_tv": "Por su papel en {title}",
+    "sub_director": "Por {title}",
+    "sub_original": "Título original: {original}",
+    "open_movie": "Abrir la película",
+    "open_tv": "Abrir la serie",
+    "add": "+ Añadir a la lista",
+    "added": "Añadido a tu lista",
+    "close": "Cerrar",
+    "watched_tag": "Vista",
+    "empty": "Ningún premio coincide con estos filtros",
+    "empty_hint": "Prueba a borrar los filtros.",
+    "empty_award": "Aún no hay datos de este premio. Puedes actualizar los premios en Ajustes.",
+    "data_error": "No se pudieron leer los datos de premios.",
+    "no_token": "Hace falta una clave de TMDb para abrir este título.",
+    "not_found": "No se encontró este título en TMDb.",
+    "resolving": "Buscando…",
+    "sample_note": "Por ahora se muestran datos de ejemplo. Para todos los premios, usa Actualizar premios en Ajustes.",
+    "international": "Internacional",
+    "source": "Fuente: Wikidata (CC0)",
+    "kind": {
+      "festival": "Festival",
+      "academy": "Premios de academia",
+      "critics": "Premios de la crítica y la prensa",
+      "guild": "Gremios del sector",
+      "audience": "Premios del público",
+      "other": "Otros"
+    },
+    "region": {
+      "featured": "Destacados",
+      "international": "Internacionales",
+      "north_america": "Norteamérica",
+      "turkey": "Turquía",
+      "europe": "Europa",
+      "asia_other": "Asia y otros"
+    },
+    "group": {
+      "picture": "Mejor película",
+      "director": "Mejor dirección",
+      "actor": "Mejor actor",
+      "actress": "Mejor actriz",
+      "international": "Película internacional",
+      "series": "Mejor serie",
+      "limited": "Mejor miniserie"
+    },
+    "fact": {
+      "country": "País",
+      "kind": "Tipo",
+      "first": "Primera ceremonia",
+      "when": "Cuándo",
+      "ceremony": "Ceremonia",
+      "date": "Fecha",
+      "category": "Categoría",
+      "result": "Resultado"
+    },
+    "month": {
+      "1": "enero",
+      "2": "febrero",
+      "3": "marzo",
+      "4": "abril",
+      "5": "mayo",
+      "6": "junio",
+      "7": "julio",
+      "8": "agosto",
+      "9": "septiembre",
+      "10": "octubre",
+      "11": "noviembre",
+      "12": "diciembre"
+    },
+    "country": {
+      "CA": "Canadá",
+      "ES": "España",
+      "IT": "Italia",
+      "TW": "Taiwán",
+      "IN": "India",
+      "MX": "México"
+    },
+    "update": {
+      "title": "Datos de premios",
+      "help": "Los ganadores y nominados de la página Premios se descargan de Wikidata (CC0). No hace falta clave ni cuenta; la descarga puede tardar unos minutos.",
+      "button": "Actualizar premios",
+      "stop": "Detener",
+      "step": "Descargando… ({step}/{total})",
+      "last": "Última actualización: {date} · {count} registros",
+      "sample_data": "Ahora se usan datos de ejemplo.",
+      "done": "Premios actualizados: {count} registros.",
+      "cancelled": "Actualización detenida.",
+      "failed_network": "No se pudo conectar con Wikidata. Revisa tu conexión a internet y vuelve a intentarlo.",
+      "failed_data": "No se pudieron usar los datos de Wikidata. Se conservan los datos anteriores.",
+      "failed_write": "No se pudieron guardar los datos de premios. Se conservan los datos anteriores."
+    },
+    "go_settings": "Ir a Ajustes"
   }
 }
