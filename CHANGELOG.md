@@ -5,6 +5,22 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Ödüller** sayfası (kenar çubuğunda Anasayfa'nın altında, `Ctrl+6`):
+  Oscar, Altın Küre, Emmy, BAFTA, Cannes, Berlin, Venedik, Altın Portakal ve
+  dünyanın öbür önemli film/dizi ödülleri. Ödül seçici bölgelere göre
+  gruplu ve aranabilir; kategori, ödül türü, kazananlar/adaylar ve
+  "izlediklerimi gizle" süzgeçleri anında uygulanır. Sonuçlar yeniden
+  eskiye sıralanır; kartta tören, tarih, adaylar ve aynı yapımın öbür
+  ödülleri görünür. **Bana öner** izlemediğin üç ödüllü yapım seçer;
+  yapım TMDb'de açılabilir veya İzlenecek listesine eklenebilir.
+- Sol menü açılır/kapanır: alttaki menü düğmesi kenar çubuğunu etiketli
+  geniş görünüme açar; seçim kalıcıdır (varsayılan dar).
+- `scripts/build_awards_snapshot.py`: Wikidata'dan (CC0) ödül verisi
+  anlık görüntüsü üretir. Gelen `awards.json` örnek veridir; betiğin
+  ürettiği dosya veri klasörüne konursa uygulama onu kullanır.
+
 ### Fixed
 
 - Açılışta bir bağımlılık yüklenemediğinde (ör. sistemden gelen `pydantic` ile

@@ -15,7 +15,10 @@
     "shows": "TV Shows",
     "lists": "Lists",
     "statistics": "Statistics",
-    "settings": "Settings"
+    "settings": "Settings",
+    "awards": "Awards",
+    "expand": "Expand menu",
+    "collapse": "Collapse menu"
   },
   "page": {
     "home": "Home",
@@ -27,7 +30,8 @@
     "movie_detail": "Movie Details",
     "tv_detail": "Show Details",
     "media_detail": "Media Details",
-    "discover": "Home · Discover"
+    "discover": "Home · Discover",
+    "awards": "Awards"
   },
   "common": {
     "back": "← Back",
@@ -345,5 +349,111 @@
   },
   "personal": {
     "saved": "Saved."
+  },
+  "awards": {
+    "award": "Award",
+    "category": "Category",
+    "kind_label": "Award type",
+    "result_label": "Result",
+    "results_winners": "Winners",
+    "results_all": "Include nominees",
+    "hide_watched": "Hide watched",
+    "all_awards": "All awards",
+    "all_categories": "All categories",
+    "search_award": "Search awards",
+    "search": "Search films, series or people",
+    "suggest": "Can't decide",
+    "suggest_again": "Suggest others",
+    "picks_title": "How about one of these today?",
+    "count": "{count} results",
+    "heading_movie": "Award-winning films",
+    "heading_tv": "Award-winning series",
+    "category_note_award": "This award's own categories",
+    "category_note_all": "Categories shared by all awards",
+    "kind_all": "All",
+    "about": "About {name}",
+    "since": "Since {year}",
+    "result_winner": "Won",
+    "result_nominee": "Nominated",
+    "nominees": "Nominees",
+    "same_ceremony": "Other awards at the same ceremony",
+    "others": "Other awards",
+    "sub_role": "For the role in {title}",
+    "sub_role_tv": "For the role in {title}",
+    "sub_director": "For {title}",
+    "sub_original": "Original title: {original}",
+    "open_movie": "Open film page",
+    "open_tv": "Open series page",
+    "add": "+ Add to list",
+    "added": "Added to your list",
+    "close": "Close",
+    "watched_tag": "Watched",
+    "empty": "No awards match these filters",
+    "empty_hint": "Try clearing the filters.",
+    "empty_award": "No data for this award yet",
+    "data_error": "Award data could not be read.",
+    "no_token": "A TMDb key is needed to open this title.",
+    "not_found": "This title was not found on TMDb.",
+    "resolving": "Searching…",
+    "sample_note": "Showing sample data for now. A data update is needed for all awards.",
+    "international": "International",
+    "source": "Source: Wikidata (CC0)",
+    "kind": {
+      "festival": "Festival",
+      "academy": "Academy awards",
+      "critics": "Critics and press awards",
+      "guild": "Industry guilds",
+      "audience": "Audience awards",
+      "other": "Other"
+    },
+    "region": {
+      "featured": "Featured",
+      "international": "International",
+      "north_america": "North America",
+      "turkey": "Türkiye",
+      "europe": "Europe",
+      "asia_other": "Asia and others"
+    },
+    "group": {
+      "picture": "Best Film",
+      "director": "Best Director",
+      "actor": "Best Actor",
+      "actress": "Best Actress",
+      "international": "International Film",
+      "series": "Best Series",
+      "limited": "Best Limited Series"
+    },
+    "fact": {
+      "country": "Country",
+      "kind": "Type",
+      "first": "First ceremony",
+      "when": "When",
+      "ceremony": "Ceremony",
+      "date": "Date",
+      "category": "Category",
+      "result": "Result"
+    },
+    "month": {
+      "1": "January",
+      "2": "February",
+      "3": "March",
+      "4": "April",
+      "5": "May",
+      "6": "June",
+      "7": "July",
+      "8": "August",
+      "9": "September",
+      "10": "October",
+      "11": "November",
+      "12": "December"
+    },
+    "country": {
+      "CA": "Canada",
+      "ES": "Spain",
+      "IT": "Italy",
+      "TW": "Taiwan",
+      "IN": "India",
+      "MX": "Mexico"
+    }
   }
 }

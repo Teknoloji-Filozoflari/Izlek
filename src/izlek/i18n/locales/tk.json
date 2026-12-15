@@ -15,7 +15,10 @@
     "shows": "Seriallar",
     "lists": "Sanawlar",
     "statistics": "Statistika",
-    "settings": "Sazlamalar"
+    "settings": "Sazlamalar",
+    "awards": "Baýraklar",
+    "expand": "Menýuny giňelt",
+    "collapse": "Menýuny daralt"
   },
   "page": {
     "home": "Baş sahypa",
@@ -27,7 +30,8 @@
     "movie_detail": "Film jikme-jigi",
     "tv_detail": "Serial jikme-jigi",
     "media_detail": "Media jikme-jigi",
-    "discover": "Baş sahypa · Gözleg"
+    "discover": "Baş sahypa · Gözleg",
+    "awards": "Baýraklar"
   },
   "common": {
     "back": "← Yza",
@@ -345,5 +349,111 @@
   },
   "personal": {
     "saved": "Ýatda saklandy."
+  },
+  "awards": {
+    "award": "Baýrak",
+    "category": "Kategoriýa",
+    "kind_label": "Baýrak görnüşi",
+    "result_label": "Netije",
+    "results_winners": "Ýeňijiler",
+    "results_all": "Dalaşgärler hem",
+    "hide_watched": "Görenlerimi gizle",
+    "all_awards": "Ähli baýraklar",
+    "all_categories": "Ähli kategoriýalar",
+    "search_award": "Baýrak gözle",
+    "search": "Film, serial ýa-da adam gözle",
+    "suggest": "Saýlap bilemok",
+    "suggest_again": "Başgasyny teklip et",
+    "picks_title": "Şu gün bularyň birine näme diýýärsiň?",
+    "count": "{count} netije",
+    "heading_movie": "Baýrakly filmler",
+    "heading_tv": "Baýrakly seriallar",
+    "category_note_award": "Saýlanan baýragyň öz kategoriýalary",
+    "category_note_all": "Ähli baýraklarda umumy kategoriýalar",
+    "kind_all": "Hemmesi",
+    "about": "{name} barada",
+    "since": "{year} ýyldan bäri",
+    "result_winner": "Ýeňdi",
+    "result_nominee": "Dalaşgär",
+    "nominees": "Dalaşgärler",
+    "same_ceremony": "Şol dabarada berlen beýleki baýraklar",
+    "others": "Beýleki baýraklary",
+    "sub_role": "{title} filmindäki roly üçin",
+    "sub_role_tv": "{title} serialyndaky roly üçin",
+    "sub_director": "{title} filmi üçin",
+    "sub_original": "Asyl ady: {original}",
+    "open_movie": "Film sahypasyny aç",
+    "open_tv": "Serial sahypasyny aç",
+    "add": "+ Sanawa goş",
+    "added": "Sanawyňa goşuldy",
+    "close": "Ýap",
+    "watched_tag": "Gördüň",
+    "empty": "Bu süzgüçlere laýyk baýrak ýok",
+    "empty_hint": "Süzgüçleri arassalap görüň.",
+    "empty_award": "Bu baýrak üçin entek maglumat ýok",
+    "data_error": "Baýrak maglumaty okalyp bilinmedi.",
+    "no_token": "Bu ady açmak üçin TMDb açary gerek.",
+    "not_found": "Bu at TMDb-de tapylmady.",
+    "resolving": "Gözlenýär…",
+    "sample_note": "Häzirlikçe nusga maglumat görkezilýär. Ähli baýraklar üçin maglumat täzelenmeli.",
+    "international": "Halkara",
+    "source": "Çeşme: Wikidata (CC0)",
+    "kind": {
+      "festival": "Festiwal",
+      "academy": "Akademiýa baýraklary",
+      "critics": "Tankytçy we metbugat baýraklary",
+      "guild": "Pudak birleşikleri",
+      "audience": "Tomaşaçy baýraklary",
+      "other": "Beýleki"
+    },
+    "region": {
+      "featured": "Saýlananlar",
+      "international": "Halkara",
+      "north_america": "Demirgazyk Amerika",
+      "turkey": "Türkiýe",
+      "europe": "Ýewropa",
+      "asia_other": "Aziýa we beýlekiler"
+    },
+    "group": {
+      "picture": "Iň gowy film",
+      "director": "Iň gowy režissýor",
+      "actor": "Iň gowy erkek aktýor",
+      "actress": "Iň gowy aýal aktrisa",
+      "international": "Halkara film",
+      "series": "Iň gowy serial",
+      "limited": "Iň gowy mini serial"
+    },
+    "fact": {
+      "country": "Ýurt",
+      "kind": "Görnüşi",
+      "first": "Ilkinji dabara",
+      "when": "Haçan",
+      "ceremony": "Dabara",
+      "date": "Sene",
+      "category": "Kategoriýa",
+      "result": "Netije"
+    },
+    "month": {
+      "1": "ýanwar",
+      "2": "fewral",
+      "3": "mart",
+      "4": "aprel",
+      "5": "maý",
+      "6": "iýun",
+      "7": "iýul",
+      "8": "awgust",
+      "9": "sentýabr",
+      "10": "oktýabr",
+      "11": "noýabr",
+      "12": "dekabr"
+    },
+    "country": {
+      "CA": "Kanada",
+      "ES": "Ispaniýa",
+      "IT": "Italiýa",
+      "TW": "Taýwan",
+      "IN": "Hindistan",
+      "MX": "Meksika"
+    }
   }
 }

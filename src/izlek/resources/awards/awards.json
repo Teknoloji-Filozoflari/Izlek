@@ -1,0 +1,4226 @@
+{
+ "schema": 1,
+ "source": "Wikidata (CC0 1.0)",
+ "sample": true,
+ "generated": "2026-12-15",
+ "awards": [
+  {
+   "id": "oscar",
+   "wikipedia_en": "Academy Awards",
+   "name": {
+    "tr": "Oscar",
+    "en": "Oscars"
+   },
+   "country": "US",
+   "kind": "academy",
+   "featured": true,
+   "first_year": 1929,
+   "media": [
+    "movie"
+   ],
+   "schedule": {
+    "tr": "Her yıl, Şubat–Mart",
+    "en": "Every year, February–March"
+   },
+   "note": {
+    "tr": "Amerikan Film Akademisi üyelerinin oylarıyla verilir. Uluslararası Film dışındaki kategoriler çoğunlukla ABD’de gösterime giren filmlere açıktır.",
+    "en": "Voted by members of the Academy of Motion Picture Arts and Sciences. Apart from International Feature, categories are mostly open to films released in the US."
+   }
+  },
+  {
+   "id": "golden_globe",
+   "wikipedia_en": "Golden Globe Awards",
+   "name": {
+    "tr": "Altın Küre",
+    "en": "Golden Globes"
+   },
+   "country": "US",
+   "kind": "critics",
+   "featured": true,
+   "first_year": 1944,
+   "media": [
+    "movie",
+    "tv"
+   ],
+   "schedule": {
+    "tr": "Her yıl, Ocak",
+    "en": "Every year, January"
+   },
+   "note": {
+    "tr": "Hem film hem dizi ödülü verir. Filmde drama ile müzikal/komedi ayrı yarışır.",
+    "en": "Honours both film and television. Drama and musical/comedy films compete separately."
+   }
+  },
+  {
+   "id": "emmy",
+   "wikipedia_en": "Primetime Emmy Awards",
+   "name": {
+    "tr": "Emmy",
+    "en": "Emmys"
+   },
+   "country": "US",
+   "kind": "academy",
+   "featured": true,
+   "first_year": 1949,
+   "media": [
+    "tv"
+   ],
+   "schedule": {
+    "tr": "Her yıl, genelde Eylül",
+    "en": "Every year, usually September"
+   },
+   "note": {
+    "tr": "Primetime Emmy, ABD televizyonundaki dizilere verilir. Drama, komedi ve mini dizi ayrı kategorilerde yarışır.",
+    "en": "The Primetime Emmys honour US television. Drama, comedy and limited series compete in separate categories."
+   }
+  },
+  {
+   "id": "bafta",
+   "wikipedia_en": "British Academy Film Awards",
+   "name": {
+    "tr": "BAFTA",
+    "en": "BAFTA"
+   },
+   "country": "GB",
+   "kind": "academy",
+   "featured": true,
+   "first_year": 1949,
+   "media": [
+    "movie"
+   ],
+   "schedule": {
+    "tr": "Her yıl, Şubat",
+    "en": "Every year, February"
+   },
+   "note": {
+    "tr": "İngiliz Film ve Televizyon Sanatları Akademisi verir. Film ödülleri ile TV ödülleri ayrı törenlerdir.",
+    "en": "Presented by the British Academy of Film and Television Arts. Film and TV awards are separate ceremonies."
+   }
+  },
+  {
+   "id": "cannes",
+   "wikipedia_en": "Cannes Film Festival",
+   "name": {
+    "tr": "Cannes",
+    "en": "Cannes"
+   },
+   "country": "FR",
+   "kind": "festival",
+   "featured": true,
+   "first_year": 1946,
+   "media": [
+    "movie"
+   ],
+   "schedule": {
+    "tr": "Her yıl, Mayıs",
+    "en": "Every year, May"
+   },
+   "note": {
+    "tr": "Aday listesi yoktur; ana yarışmadaki filmler arasından jüri seçer. Birkaç yıl festival yapılmadı.",
+    "en": "There is no nominee list; a jury picks from the main competition. The festival skipped a few years."
+   }
+  },
+  {
+   "id": "berlin",
+   "wikipedia_en": "Berlin International Film Festival",
+   "name": {
+    "tr": "Berlin",
+    "en": "Berlinale"
+   },
+   "country": "DE",
+   "kind": "festival",
+   "featured": true,
+   "first_year": 1951,
+   "media": [
+    "movie"
+   ],
+   "schedule": {
+    "tr": "Her yıl, Şubat",
+    "en": "Every year, February"
+   },
+   "note": {
+    "tr": "Oyunculuk ödülleri 2021’den beri kadın ve erkek diye ayrılmıyor; başrol ve yardımcı rol olarak veriliyor.",
+    "en": "Since 2021 acting awards are gender-neutral: leading and supporting performance."
+   }
+  },
+  {
+   "id": "venice",
+   "wikipedia_en": "Venice Film Festival",
+   "name": {
+    "tr": "Venedik",
+    "en": "Venice"
+   },
+   "country": "IT",
+   "kind": "festival",
+   "featured": true,
+   "first_year": 1932,
+   "media": [
+    "movie"
+   ],
+   "schedule": {
+    "tr": "Bugün her yıl, Ağustos–Eylül",
+    "en": "Today every year, August–September"
+   },
+   "note": {
+    "tr": "Dünyanın en eski film festivalidir. Oyunculuk ödülüne Volpi Kupası denir.",
+    "en": "The world's oldest film festival. Its acting prize is the Volpi Cup."
+   }
+  },
+  {
+   "id": "golden_orange",
+   "wikipedia_en": "Antalya Golden Orange Film Festival",
+   "name": {
+    "tr": "Altın Portakal",
+    "en": "Golden Orange"
+   },
+   "country": "TR",
+   "kind": "festival",
+   "featured": true,
+   "first_year": 1964,
+   "media": [
+    "movie"
+   ],
+   "schedule": {
+    "tr": "Bugün her yıl, Ekim–Kasım",
+    "en": "Today every year, October–November"
+   },
+   "note": {
+    "tr": "Antalya’da düzenlenir. Türk sinemasının en köklü ödüllerindendir.",
+    "en": "Held in Antalya. One of the oldest awards of Turkish cinema."
+   }
+  },
+  {
+   "id": "european_film",
+   "wikipedia_en": "European Film Awards",
+   "name": {
+    "tr": "Avrupa Film Ödülleri",
+    "en": "European Film Awards"
+   },
+   "country": null,
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1988,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "asian_film",
+   "wikipedia_en": "Asian Film Awards",
+   "name": {
+    "tr": "Asya Film Ödülleri",
+    "en": "Asian Film Awards"
+   },
+   "country": null,
+   "kind": "academy",
+   "featured": false,
+   "first_year": 2007,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "toronto",
+   "wikipedia_en": "Toronto International Film Festival",
+   "name": {
+    "tr": "Toronto Film Festivali",
+    "en": "Toronto International Film Festival"
+   },
+   "country": "CA",
+   "kind": "audience",
+   "featured": false,
+   "first_year": 1976,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "san_sebastian",
+   "wikipedia_en": "San Sebastián International Film Festival",
+   "name": {
+    "tr": "San Sebastián",
+    "en": "San Sebastián"
+   },
+   "country": "ES",
+   "kind": "festival",
+   "featured": false,
+   "first_year": 1953,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "sundance",
+   "wikipedia_en": "Sundance Film Festival",
+   "name": {
+    "tr": "Sundance",
+    "en": "Sundance"
+   },
+   "country": "US",
+   "kind": "festival",
+   "featured": false,
+   "first_year": 1978,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "independent_spirit",
+   "wikipedia_en": "Independent Spirit Awards",
+   "name": {
+    "tr": "Independent Spirit",
+    "en": "Independent Spirit Awards"
+   },
+   "country": "US",
+   "kind": "guild",
+   "featured": false,
+   "first_year": 1986,
+   "media": [
+    "movie",
+    "tv"
+   ]
+  },
+  {
+   "id": "critics_choice",
+   "wikipedia_en": "Critics' Choice Movie Awards",
+   "name": {
+    "tr": "Critics Choice",
+    "en": "Critics' Choice Awards"
+   },
+   "country": "US",
+   "kind": "critics",
+   "featured": false,
+   "first_year": 1996,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "dga",
+   "wikipedia_en": "Directors Guild of America Award",
+   "name": {
+    "tr": "Yönetmenler Birliği (DGA)",
+    "en": "Directors Guild of America Awards"
+   },
+   "country": "US",
+   "kind": "guild",
+   "featured": false,
+   "first_year": 1949,
+   "media": [
+    "movie",
+    "tv"
+   ]
+  },
+  {
+   "id": "golden_boll",
+   "wikipedia_en": "Adana Golden Boll Film Festival",
+   "name": {
+    "tr": "Altın Koza",
+    "en": "Golden Boll"
+   },
+   "country": "TR",
+   "kind": "festival",
+   "featured": false,
+   "first_year": 1969,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "sadri_alisik",
+   "wikipedia_en": "Sadri Alışık Awards",
+   "name": {
+    "tr": "Sadri Alışık Ödülleri",
+    "en": "Sadri Alışık Awards"
+   },
+   "country": "TR",
+   "kind": "other",
+   "featured": false,
+   "first_year": 1995,
+   "media": [
+    "movie",
+    "tv"
+   ]
+  },
+  {
+   "id": "istanbul_film",
+   "wikipedia_en": "Istanbul Film Festival",
+   "name": {
+    "tr": "İstanbul Film Festivali",
+    "en": "Istanbul Film Festival"
+   },
+   "country": "TR",
+   "kind": "festival",
+   "featured": false,
+   "first_year": 1982,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "cesar",
+   "wikipedia_en": "César Awards",
+   "name": {
+    "tr": "César",
+    "en": "César Awards"
+   },
+   "country": "FR",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1976,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "goya",
+   "wikipedia_en": "Goya Awards",
+   "name": {
+    "tr": "Goya",
+    "en": "Goya Awards"
+   },
+   "country": "ES",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1987,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "david",
+   "wikipedia_en": "David di Donatello",
+   "name": {
+    "tr": "David di Donatello",
+    "en": "David di Donatello"
+   },
+   "country": "IT",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1956,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "german_film",
+   "wikipedia_en": "German Film Awards",
+   "name": {
+    "tr": "Alman Film Ödülleri",
+    "en": "German Film Awards"
+   },
+   "country": "DE",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1951,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "japan_academy",
+   "wikipedia_en": "Japan Academy Film Prize",
+   "name": {
+    "tr": "Japon Akademi Ödülleri",
+    "en": "Japan Academy Film Prize"
+   },
+   "country": "JP",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1978,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "golden_horse",
+   "wikipedia_en": "Golden Horse Awards",
+   "name": {
+    "tr": "Altın At",
+    "en": "Golden Horse Awards"
+   },
+   "country": "TW",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1962,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "filmfare",
+   "wikipedia_en": "Filmfare Awards",
+   "name": {
+    "tr": "Filmfare",
+    "en": "Filmfare Awards"
+   },
+   "country": "IN",
+   "kind": "audience",
+   "featured": false,
+   "first_year": 1954,
+   "media": [
+    "movie"
+   ]
+  },
+  {
+   "id": "ariel",
+   "wikipedia_en": "Ariel Award",
+   "name": {
+    "tr": "Ariel",
+    "en": "Ariel Awards"
+   },
+   "country": "MX",
+   "kind": "academy",
+   "featured": false,
+   "first_year": 1947,
+   "media": [
+    "movie"
+   ]
+  }
+ ],
+ "categories": [
+  {
+   "id": "oscar.best_picture",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Film",
+    "en": "Best Picture"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "oscar.best_director",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Yönetmen",
+    "en": "Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 1
+  },
+  {
+   "id": "oscar.best_actor",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Erkek Oyuncu",
+    "en": "Best Actor"
+   },
+   "media": "movie",
+   "group": "actor",
+   "order": 2
+  },
+  {
+   "id": "oscar.best_actress",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Kadın Oyuncu",
+    "en": "Best Actress"
+   },
+   "media": "movie",
+   "group": "actress",
+   "order": 3
+  },
+  {
+   "id": "oscar.best_supporting_actor",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Yardımcı Erkek Oyuncu",
+    "en": "Best Supporting Actor"
+   },
+   "media": "movie",
+   "group": "supporting_actor",
+   "order": 4
+  },
+  {
+   "id": "oscar.best_supporting_actress",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Yardımcı Kadın Oyuncu",
+    "en": "Best Supporting Actress"
+   },
+   "media": "movie",
+   "group": "supporting_actress",
+   "order": 5
+  },
+  {
+   "id": "oscar.best_original_screenplay",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Özgün Senaryo",
+    "en": "Best Original Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 6
+  },
+  {
+   "id": "oscar.best_adapted_screenplay",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Uyarlama Senaryo",
+    "en": "Best Adapted Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 7
+  },
+  {
+   "id": "oscar.best_international_feature",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Uluslararası Film",
+    "en": "Best International Feature Film"
+   },
+   "media": "movie",
+   "group": "international",
+   "order": 8
+  },
+  {
+   "id": "oscar.best_animated_feature",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Animasyon Film",
+    "en": "Best Animated Feature"
+   },
+   "media": "movie",
+   "group": "animated",
+   "order": 9
+  },
+  {
+   "id": "oscar.best_documentary_feature",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Belgesel",
+    "en": "Best Documentary Feature"
+   },
+   "media": "movie",
+   "group": "documentary",
+   "order": 10
+  },
+  {
+   "id": "oscar.best_cinematography",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Görüntü Yönetimi",
+    "en": "Best Cinematography"
+   },
+   "media": "movie",
+   "group": "craft",
+   "order": 11
+  },
+  {
+   "id": "oscar.best_film_editing",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Kurgu",
+    "en": "Best Film Editing"
+   },
+   "media": "movie",
+   "group": "craft",
+   "order": 12
+  },
+  {
+   "id": "oscar.best_original_score",
+   "award": "oscar",
+   "name": {
+    "tr": "En İyi Film Müziği",
+    "en": "Best Original Score"
+   },
+   "media": "movie",
+   "group": "craft",
+   "order": 13
+  },
+  {
+   "id": "golden_globe.best_drama_film",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Film (Drama)",
+    "en": "Best Motion Picture – Drama"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "golden_globe.best_comedy_film",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Film (Müzikal/Komedi)",
+    "en": "Best Motion Picture – Musical or Comedy"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 1
+  },
+  {
+   "id": "golden_globe.best_director",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Yönetmen",
+    "en": "Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 2
+  },
+  {
+   "id": "golden_globe.best_drama_actor",
+   "award": "golden_globe",
+   "name": {
+    "tr": "Drama Filminde En İyi Erkek Oyuncu",
+    "en": "Best Actor – Motion Picture Drama"
+   },
+   "media": "movie",
+   "group": "actor",
+   "order": 3
+  },
+  {
+   "id": "golden_globe.best_drama_actress",
+   "award": "golden_globe",
+   "name": {
+    "tr": "Drama Filminde En İyi Kadın Oyuncu",
+    "en": "Best Actress – Motion Picture Drama"
+   },
+   "media": "movie",
+   "group": "actress",
+   "order": 4
+  },
+  {
+   "id": "golden_globe.best_screenplay",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Senaryo",
+    "en": "Best Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 5
+  },
+  {
+   "id": "golden_globe.best_drama_series",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Drama Dizisi",
+    "en": "Best Television Series – Drama"
+   },
+   "media": "tv",
+   "group": "series",
+   "order": 6
+  },
+  {
+   "id": "golden_globe.best_comedy_series",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Müzikal/Komedi Dizisi",
+    "en": "Best Television Series – Musical or Comedy"
+   },
+   "media": "tv",
+   "group": "series",
+   "order": 7
+  },
+  {
+   "id": "golden_globe.best_limited_series",
+   "award": "golden_globe",
+   "name": {
+    "tr": "En İyi Mini Dizi",
+    "en": "Best Limited Series"
+   },
+   "media": "tv",
+   "group": "limited",
+   "order": 8
+  },
+  {
+   "id": "emmy.drama_series",
+   "award": "emmy",
+   "name": {
+    "tr": "En İyi Drama Dizisi",
+    "en": "Outstanding Drama Series"
+   },
+   "media": "tv",
+   "group": "series",
+   "order": 0
+  },
+  {
+   "id": "emmy.comedy_series",
+   "award": "emmy",
+   "name": {
+    "tr": "En İyi Komedi Dizisi",
+    "en": "Outstanding Comedy Series"
+   },
+   "media": "tv",
+   "group": "series",
+   "order": 1
+  },
+  {
+   "id": "emmy.limited_series",
+   "award": "emmy",
+   "name": {
+    "tr": "En İyi Mini Dizi",
+    "en": "Outstanding Limited Series"
+   },
+   "media": "tv",
+   "group": "limited",
+   "order": 2
+  },
+  {
+   "id": "emmy.drama_actor",
+   "award": "emmy",
+   "name": {
+    "tr": "Drama Dizisinde En İyi Erkek Oyuncu",
+    "en": "Outstanding Lead Actor in a Drama Series"
+   },
+   "media": "tv",
+   "group": "actor",
+   "order": 3
+  },
+  {
+   "id": "emmy.drama_actress",
+   "award": "emmy",
+   "name": {
+    "tr": "Drama Dizisinde En İyi Kadın Oyuncu",
+    "en": "Outstanding Lead Actress in a Drama Series"
+   },
+   "media": "tv",
+   "group": "actress",
+   "order": 4
+  },
+  {
+   "id": "emmy.comedy_actor",
+   "award": "emmy",
+   "name": {
+    "tr": "Komedi Dizisinde En İyi Erkek Oyuncu",
+    "en": "Outstanding Lead Actor in a Comedy Series"
+   },
+   "media": "tv",
+   "group": "actor",
+   "order": 5
+  },
+  {
+   "id": "emmy.comedy_actress",
+   "award": "emmy",
+   "name": {
+    "tr": "Komedi Dizisinde En İyi Kadın Oyuncu",
+    "en": "Outstanding Lead Actress in a Comedy Series"
+   },
+   "media": "tv",
+   "group": "actress",
+   "order": 6
+  },
+  {
+   "id": "bafta.best_film",
+   "award": "bafta",
+   "name": {
+    "tr": "En İyi Film",
+    "en": "Best Film"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "bafta.outstanding_british_film",
+   "award": "bafta",
+   "name": {
+    "tr": "En İyi İngiliz Filmi",
+    "en": "Outstanding British Film"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 1
+  },
+  {
+   "id": "bafta.film_not_in_english",
+   "award": "bafta",
+   "name": {
+    "tr": "İngilizce Olmayan En İyi Film",
+    "en": "Best Film Not in the English Language"
+   },
+   "media": "movie",
+   "group": "international",
+   "order": 2
+  },
+  {
+   "id": "bafta.best_director",
+   "award": "bafta",
+   "name": {
+    "tr": "En İyi Yönetmen",
+    "en": "Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 3
+  },
+  {
+   "id": "bafta.best_actor",
+   "award": "bafta",
+   "name": {
+    "tr": "En İyi Erkek Oyuncu",
+    "en": "Best Actor in a Leading Role"
+   },
+   "media": "movie",
+   "group": "actor",
+   "order": 4
+  },
+  {
+   "id": "bafta.best_actress",
+   "award": "bafta",
+   "name": {
+    "tr": "En İyi Kadın Oyuncu",
+    "en": "Best Actress in a Leading Role"
+   },
+   "media": "movie",
+   "group": "actress",
+   "order": 5
+  },
+  {
+   "id": "cannes.palme_dor",
+   "award": "cannes",
+   "name": {
+    "tr": "Altın Palmiye",
+    "en": "Palme d'Or"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "cannes.grand_prix",
+   "award": "cannes",
+   "name": {
+    "tr": "Büyük Ödül",
+    "en": "Grand Prix"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 1
+  },
+  {
+   "id": "cannes.jury_prize",
+   "award": "cannes",
+   "name": {
+    "tr": "Jüri Ödülü",
+    "en": "Jury Prize"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 2
+  },
+  {
+   "id": "cannes.best_director",
+   "award": "cannes",
+   "name": {
+    "tr": "En İyi Yönetmen",
+    "en": "Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 3
+  },
+  {
+   "id": "cannes.best_actor",
+   "award": "cannes",
+   "name": {
+    "tr": "En İyi Erkek Oyuncu",
+    "en": "Best Actor"
+   },
+   "media": "movie",
+   "group": "actor",
+   "order": 4
+  },
+  {
+   "id": "cannes.best_actress",
+   "award": "cannes",
+   "name": {
+    "tr": "En İyi Kadın Oyuncu",
+    "en": "Best Actress"
+   },
+   "media": "movie",
+   "group": "actress",
+   "order": 5
+  },
+  {
+   "id": "cannes.best_screenplay",
+   "award": "cannes",
+   "name": {
+    "tr": "En İyi Senaryo",
+    "en": "Best Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 6
+  },
+  {
+   "id": "cannes.camera_dor",
+   "award": "cannes",
+   "name": {
+    "tr": "Altın Kamera",
+    "en": "Caméra d'Or"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 7
+  },
+  {
+   "id": "berlin.golden_bear",
+   "award": "berlin",
+   "name": {
+    "tr": "Altın Ayı",
+    "en": "Golden Bear"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "berlin.grand_jury",
+   "award": "berlin",
+   "name": {
+    "tr": "Gümüş Ayı Büyük Jüri Ödülü",
+    "en": "Silver Bear Grand Jury Prize"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 1
+  },
+  {
+   "id": "berlin.best_director",
+   "award": "berlin",
+   "name": {
+    "tr": "Gümüş Ayı En İyi Yönetmen",
+    "en": "Silver Bear for Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 2
+  },
+  {
+   "id": "berlin.leading_performance",
+   "award": "berlin",
+   "name": {
+    "tr": "Gümüş Ayı Başrol Performansı",
+    "en": "Silver Bear for Best Leading Performance"
+   },
+   "media": "movie",
+   "group": "performance",
+   "order": 3
+  },
+  {
+   "id": "berlin.supporting_performance",
+   "award": "berlin",
+   "name": {
+    "tr": "Gümüş Ayı Yardımcı Rol Performansı",
+    "en": "Silver Bear for Best Supporting Performance"
+   },
+   "media": "movie",
+   "group": "performance",
+   "order": 4
+  },
+  {
+   "id": "berlin.best_screenplay",
+   "award": "berlin",
+   "name": {
+    "tr": "Gümüş Ayı En İyi Senaryo",
+    "en": "Silver Bear for Best Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 5
+  },
+  {
+   "id": "venice.golden_lion",
+   "award": "venice",
+   "name": {
+    "tr": "Altın Aslan",
+    "en": "Golden Lion"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "venice.grand_jury",
+   "award": "venice",
+   "name": {
+    "tr": "Gümüş Aslan Büyük Jüri Ödülü",
+    "en": "Grand Jury Prize"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 1
+  },
+  {
+   "id": "venice.best_director",
+   "award": "venice",
+   "name": {
+    "tr": "Gümüş Aslan En İyi Yönetmen",
+    "en": "Silver Lion for Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 2
+  },
+  {
+   "id": "venice.volpi_actor",
+   "award": "venice",
+   "name": {
+    "tr": "Volpi Kupası En İyi Erkek Oyuncu",
+    "en": "Volpi Cup for Best Actor"
+   },
+   "media": "movie",
+   "group": "actor",
+   "order": 3
+  },
+  {
+   "id": "venice.volpi_actress",
+   "award": "venice",
+   "name": {
+    "tr": "Volpi Kupası En İyi Kadın Oyuncu",
+    "en": "Volpi Cup for Best Actress"
+   },
+   "media": "movie",
+   "group": "actress",
+   "order": 4
+  },
+  {
+   "id": "venice.best_screenplay",
+   "award": "venice",
+   "name": {
+    "tr": "En İyi Senaryo",
+    "en": "Best Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 5
+  },
+  {
+   "id": "venice.special_jury",
+   "award": "venice",
+   "name": {
+    "tr": "Özel Jüri Ödülü",
+    "en": "Special Jury Prize"
+   },
+   "media": "movie",
+   "group": "other",
+   "order": 6
+  },
+  {
+   "id": "golden_orange.best_film",
+   "award": "golden_orange",
+   "name": {
+    "tr": "En İyi Film",
+    "en": "Best Film"
+   },
+   "media": "movie",
+   "group": "picture",
+   "order": 0
+  },
+  {
+   "id": "golden_orange.best_director",
+   "award": "golden_orange",
+   "name": {
+    "tr": "En İyi Yönetmen",
+    "en": "Best Director"
+   },
+   "media": "movie",
+   "group": "director",
+   "order": 1
+  },
+  {
+   "id": "golden_orange.best_actor",
+   "award": "golden_orange",
+   "name": {
+    "tr": "En İyi Erkek Oyuncu",
+    "en": "Best Actor"
+   },
+   "media": "movie",
+   "group": "actor",
+   "order": 2
+  },
+  {
+   "id": "golden_orange.best_actress",
+   "award": "golden_orange",
+   "name": {
+    "tr": "En İyi Kadın Oyuncu",
+    "en": "Best Actress"
+   },
+   "media": "movie",
+   "group": "actress",
+   "order": 3
+  },
+  {
+   "id": "golden_orange.best_screenplay",
+   "award": "golden_orange",
+   "name": {
+    "tr": "En İyi Senaryo",
+    "en": "Best Screenplay"
+   },
+   "media": "movie",
+   "group": "screenplay",
+   "order": 4
+  }
+ ],
+ "records": [
+  {
+   "award": "cannes",
+   "year": 2014,
+   "date": "2014-05",
+   "ceremony": {
+    "tr": "67. Cannes Film Festivali",
+    "en": "67th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_actor",
+   "title": {
+    "tr": "Mr. Turner",
+    "en": "Mr. Turner",
+    "original": "Mr. Turner"
+   },
+   "person": "Timothy Spall",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2014,
+   "date": "2014-05",
+   "ceremony": {
+    "tr": "67. Cannes Film Festivali",
+    "en": "67th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_actress",
+   "title": {
+    "tr": "Maps to the Stars",
+    "en": "Maps to the Stars",
+    "original": "Maps to the Stars"
+   },
+   "person": "Julianne Moore",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2014,
+   "date": "2014-05",
+   "ceremony": {
+    "tr": "67. Cannes Film Festivali",
+    "en": "67th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_director",
+   "title": {
+    "tr": "Foxcatcher",
+    "en": "Foxcatcher",
+    "original": "Foxcatcher"
+   },
+   "person": "Bennett Miller",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2014,
+   "date": "2014-05",
+   "ceremony": {
+    "tr": "67. Cannes Film Festivali",
+    "en": "67th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.grand_prix",
+   "title": {
+    "tr": "Le meraviglie",
+    "en": "The Wonders",
+    "original": "Le meraviglie"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2014,
+   "date": "2014-05",
+   "ceremony": {
+    "tr": "67. Cannes Film Festivali",
+    "en": "67th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.palme_dor",
+   "title": {
+    "tr": "Kış Uykusu",
+    "en": "Winter Sleep",
+    "original": "Kış Uykusu"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2019,
+   "date": "2019-09-22",
+   "ceremony": {
+    "tr": "71. Primetime Emmy Ödülleri",
+    "en": "71st Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.limited_series",
+   "title": {
+    "tr": "Chernobyl",
+    "en": "Chernobyl",
+    "original": "Chernobyl"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Joker",
+    "en": "Joker",
+    "original": "Joker"
+   },
+   "person": "Joaquin Phoenix",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Pain and Glory",
+    "en": "Pain and Glory",
+    "original": "Dolor y gloria"
+   },
+   "person": "Antonio Banderas",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Marriage Story",
+    "en": "Marriage Story",
+    "original": "Marriage Story"
+   },
+   "person": "Adam Driver",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Once Upon a Time in Hollywood",
+    "en": "Once Upon a Time in Hollywood",
+    "original": "Once Upon a Time in Hollywood"
+   },
+   "person": "Leonardo DiCaprio",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "The Two Popes",
+    "en": "The Two Popes",
+    "original": "The Two Popes"
+   },
+   "person": "Jonathan Pryce",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Parazit",
+    "en": "Parasite",
+    "original": "기생충"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "1917",
+    "en": "1917",
+    "original": "1917"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Ford v Ferrari",
+    "en": "Ford v Ferrari",
+    "original": "Ford v Ferrari"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Jojo Rabbit",
+    "en": "Jojo Rabbit",
+    "original": "Jojo Rabbit"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Joker",
+    "en": "Joker",
+    "original": "Joker"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Little Women",
+    "en": "Little Women",
+    "original": "Little Women"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Marriage Story",
+    "en": "Marriage Story",
+    "original": "Marriage Story"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Once Upon a Time in Hollywood",
+    "en": "Once Upon a Time in Hollywood",
+    "original": "Once Upon a Time in Hollywood"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2020,
+   "date": "2020-02-09",
+   "ceremony": {
+    "tr": "92. Akademi Ödülleri",
+    "en": "92nd Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "The Irishman",
+    "en": "The Irishman",
+    "original": "The Irishman"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2022,
+   "date": "2022-03-27",
+   "ceremony": {
+    "tr": "94. Akademi Ödülleri",
+    "en": "94th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_international_feature",
+   "title": {
+    "tr": "Drive My Car",
+    "en": "Drive My Car",
+    "original": "ドライブ・マイ・カー"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2022,
+   "date": "2022-03-27",
+   "ceremony": {
+    "tr": "94. Akademi Ödülleri",
+    "en": "94th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_international_feature",
+   "title": {
+    "tr": "Flee",
+    "en": "Flee",
+    "original": "Flee"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2022,
+   "date": "2022-03-27",
+   "ceremony": {
+    "tr": "94. Akademi Ödülleri",
+    "en": "94th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_international_feature",
+   "title": {
+    "tr": "Lunana",
+    "en": "Lunana",
+    "original": "Lunana"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2022,
+   "date": "2022-03-27",
+   "ceremony": {
+    "tr": "94. Akademi Ödülleri",
+    "en": "94th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_international_feature",
+   "title": {
+    "tr": "The Worst Person in the World",
+    "en": "The Worst Person in the World",
+    "original": "Verdens verste menneske"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2022,
+   "date": "2022-03-27",
+   "ceremony": {
+    "tr": "94. Akademi Ödülleri",
+    "en": "94th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_international_feature",
+   "title": {
+    "tr": "The Hand of God",
+    "en": "The Hand of God",
+    "original": "È stata la mano di Dio"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Her Şey Her Yerde Aynı Anda",
+    "en": "Everything Everywhere All at Once",
+    "original": "Everything Everywhere All at Once"
+   },
+   "person": "Michelle Yeoh",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Blonde",
+    "en": "Blonde",
+    "original": "Blonde"
+   },
+   "person": "Ana de Armas",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "The Fabelmans",
+    "en": "The Fabelmans",
+    "original": "The Fabelmans"
+   },
+   "person": "Michelle Williams",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "To Leslie",
+    "en": "To Leslie",
+    "original": "To Leslie"
+   },
+   "person": "Andrea Riseborough",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Tár",
+    "en": "Tár",
+    "original": "Tár"
+   },
+   "person": "Cate Blanchett",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Her Şey Her Yerde Aynı Anda",
+    "en": "Everything Everywhere All at Once",
+    "original": "Everything Everywhere All at Once"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Avatar: The Way of Water",
+    "en": "Avatar: The Way of Water",
+    "original": "Avatar: The Way of Water"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Elvis",
+    "en": "Elvis",
+    "original": "Elvis"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Batı Cephesinde Yeni Bir Şey Yok",
+    "en": "All Quiet on the Western Front",
+    "original": "Im Westen nichts Neues"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "The Banshees of Inisherin",
+    "en": "The Banshees of Inisherin",
+    "original": "The Banshees of Inisherin"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "The Fabelmans",
+    "en": "The Fabelmans",
+    "original": "The Fabelmans"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Top Gun: Maverick",
+    "en": "Top Gun: Maverick",
+    "original": "Top Gun: Maverick"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Triangle of Sadness",
+    "en": "Triangle of Sadness",
+    "original": "Triangle of Sadness"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Tár",
+    "en": "Tár",
+    "original": "Tár"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2023,
+   "date": "2023-03-12",
+   "ceremony": {
+    "tr": "95. Akademi Ödülleri",
+    "en": "95th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Women Talking",
+    "en": "Women Talking",
+    "original": "Women Talking"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2023,
+   "date": "2023-05",
+   "ceremony": {
+    "tr": "76. Cannes Film Festivali",
+    "en": "76th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_actor",
+   "title": {
+    "tr": "Perfect Days",
+    "en": "Perfect Days",
+    "original": "Perfect Days"
+   },
+   "person": "Koji Yakusho",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2023,
+   "date": "2023-05",
+   "ceremony": {
+    "tr": "76. Cannes Film Festivali",
+    "en": "76th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_actress",
+   "title": {
+    "tr": "Kuru Otlar Üstüne",
+    "en": "About Dry Grasses",
+    "original": "Kuru Otlar Üstüne"
+   },
+   "person": "Merve Dizdar",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2023,
+   "date": "2023-05",
+   "ceremony": {
+    "tr": "76. Cannes Film Festivali",
+    "en": "76th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_director",
+   "title": {
+    "tr": "The Taste of Things",
+    "en": "The Taste of Things",
+    "original": "La Passion de Dodin Bouffant"
+   },
+   "person": "Trần Anh Hùng",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2023,
+   "date": "2023-05",
+   "ceremony": {
+    "tr": "76. Cannes Film Festivali",
+    "en": "76th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.grand_prix",
+   "title": {
+    "tr": "İlgi Alanı",
+    "en": "The Zone of Interest",
+    "original": "The Zone of Interest"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2023,
+   "date": "2023-05",
+   "ceremony": {
+    "tr": "76. Cannes Film Festivali",
+    "en": "76th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.jury_prize",
+   "title": {
+    "tr": "Fallen Leaves",
+    "en": "Fallen Leaves",
+    "original": "Kuolleet lehdet"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2023,
+   "date": "2023-05",
+   "ceremony": {
+    "tr": "76. Cannes Film Festivali",
+    "en": "76th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.palme_dor",
+   "title": {
+    "tr": "Bir Düşüşün Anatomisi",
+    "en": "Anatomy of a Fall",
+    "original": "Anatomie d'une chute"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2023,
+   "date": "2023-09",
+   "ceremony": {
+    "tr": "80. Venedik Film Festivali",
+    "en": "80th Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.best_director",
+   "title": {
+    "tr": "Io Capitano",
+    "en": "Io Capitano",
+    "original": "Io capitano"
+   },
+   "person": "Matteo Garrone",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2023,
+   "date": "2023-09",
+   "ceremony": {
+    "tr": "80. Venedik Film Festivali",
+    "en": "80th Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.golden_lion",
+   "title": {
+    "tr": "Zavallılar",
+    "en": "Poor Things",
+    "original": "Poor Things"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2023,
+   "date": "2023-09",
+   "ceremony": {
+    "tr": "80. Venedik Film Festivali",
+    "en": "80th Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.grand_jury",
+   "title": {
+    "tr": "Evil Does Not Exist",
+    "en": "Evil Does Not Exist",
+    "original": "悪は存在しない"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2023,
+   "date": "2023-09",
+   "ceremony": {
+    "tr": "80. Venedik Film Festivali",
+    "en": "80th Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.volpi_actor",
+   "title": {
+    "tr": "Memory",
+    "en": "Memory",
+    "original": "Memory"
+   },
+   "person": "Peter Sarsgaard",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2023,
+   "date": "2023-09",
+   "ceremony": {
+    "tr": "80. Venedik Film Festivali",
+    "en": "80th Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.volpi_actress",
+   "title": {
+    "tr": "Priscilla",
+    "en": "Priscilla",
+    "original": "Priscilla"
+   },
+   "person": "Cailee Spaeny",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "golden_globe",
+   "year": 2024,
+   "date": "2024-01-07",
+   "ceremony": {
+    "tr": "81. Altın Küre Ödülleri",
+    "en": "81st Golden Globe Awards"
+   },
+   "media": "movie",
+   "category": "golden_globe.best_drama_film",
+   "title": {
+    "tr": "Oppenheimer",
+    "en": "Oppenheimer",
+    "original": "Oppenheimer"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "golden_globe",
+   "year": 2024,
+   "date": "2024-01-07",
+   "ceremony": {
+    "tr": "81. Altın Küre Ödülleri",
+    "en": "81st Golden Globe Awards"
+   },
+   "media": "movie",
+   "category": "golden_globe.best_drama_film",
+   "title": {
+    "tr": "Bir Düşüşün Anatomisi",
+    "en": "Anatomy of a Fall",
+    "original": "Anatomie d'une chute"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "golden_globe",
+   "year": 2024,
+   "date": "2024-01-07",
+   "ceremony": {
+    "tr": "81. Altın Küre Ödülleri",
+    "en": "81st Golden Globe Awards"
+   },
+   "media": "movie",
+   "category": "golden_globe.best_drama_film",
+   "title": {
+    "tr": "Çiçek Ayı Katilleri",
+    "en": "Killers of the Flower Moon",
+    "original": "Killers of the Flower Moon"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "golden_globe",
+   "year": 2024,
+   "date": "2024-01-07",
+   "ceremony": {
+    "tr": "81. Altın Küre Ödülleri",
+    "en": "81st Golden Globe Awards"
+   },
+   "media": "movie",
+   "category": "golden_globe.best_drama_film",
+   "title": {
+    "tr": "Maestro",
+    "en": "Maestro",
+    "original": "Maestro"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "golden_globe",
+   "year": 2024,
+   "date": "2024-01-07",
+   "ceremony": {
+    "tr": "81. Altın Küre Ödülleri",
+    "en": "81st Golden Globe Awards"
+   },
+   "media": "movie",
+   "category": "golden_globe.best_drama_film",
+   "title": {
+    "tr": "Geçmiş Yaşamlar",
+    "en": "Past Lives",
+    "original": "Past Lives"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "golden_globe",
+   "year": 2024,
+   "date": "2024-01-07",
+   "ceremony": {
+    "tr": "81. Altın Küre Ödülleri",
+    "en": "81st Golden Globe Awards"
+   },
+   "media": "movie",
+   "category": "golden_globe.best_drama_film",
+   "title": {
+    "tr": "İlgi Alanı",
+    "en": "The Zone of Interest",
+    "original": "The Zone of Interest"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2023,
+   "date": "2024-01-15",
+   "ceremony": {
+    "tr": "75. Primetime Emmy Ödülleri",
+    "en": "75th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "The Bear",
+    "en": "The Bear",
+    "original": "The Bear"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2023,
+   "date": "2024-01-15",
+   "ceremony": {
+    "tr": "75. Primetime Emmy Ödülleri",
+    "en": "75th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "Succession",
+    "en": "Succession",
+    "original": "Succession"
+   },
+   "person": "Kieran Culkin",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2023,
+   "date": "2024-01-15",
+   "ceremony": {
+    "tr": "75. Primetime Emmy Ödülleri",
+    "en": "75th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "Succession",
+    "en": "Succession",
+    "original": "Succession"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "berlin",
+   "year": 2024,
+   "date": "2024-02",
+   "ceremony": {
+    "tr": "74. Berlin Film Festivali",
+    "en": "74th Berlin International Film Festival"
+   },
+   "media": "movie",
+   "category": "berlin.best_director",
+   "title": {
+    "tr": "Pepe",
+    "en": "Pepe",
+    "original": "Pepe"
+   },
+   "person": "Nelson Carlos De Los Santos Arias",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "berlin",
+   "year": 2024,
+   "date": "2024-02",
+   "ceremony": {
+    "tr": "74. Berlin Film Festivali",
+    "en": "74th Berlin International Film Festival"
+   },
+   "media": "movie",
+   "category": "berlin.golden_bear",
+   "title": {
+    "tr": "Dahomey",
+    "en": "Dahomey",
+    "original": "Dahomey"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "berlin",
+   "year": 2024,
+   "date": "2024-02",
+   "ceremony": {
+    "tr": "74. Berlin Film Festivali",
+    "en": "74th Berlin International Film Festival"
+   },
+   "media": "movie",
+   "category": "berlin.grand_jury",
+   "title": {
+    "tr": "A Traveler’s Needs",
+    "en": "A Traveler's Needs",
+    "original": "여행자의 필요"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "berlin",
+   "year": 2024,
+   "date": "2024-02",
+   "ceremony": {
+    "tr": "74. Berlin Film Festivali",
+    "en": "74th Berlin International Film Festival"
+   },
+   "media": "movie",
+   "category": "berlin.leading_performance",
+   "title": {
+    "tr": "A Different Man",
+    "en": "A Different Man",
+    "original": "A Different Man"
+   },
+   "person": "Sebastian Stan",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "berlin",
+   "year": 2024,
+   "date": "2024-02",
+   "ceremony": {
+    "tr": "74. Berlin Film Festivali",
+    "en": "74th Berlin International Film Festival"
+   },
+   "media": "movie",
+   "category": "berlin.supporting_performance",
+   "title": {
+    "tr": "Small Things Like These",
+    "en": "Small Things Like These",
+    "original": "Small Things Like These"
+   },
+   "person": "Emily Watson",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "bafta",
+   "year": 2024,
+   "date": "2024-02-18",
+   "ceremony": {
+    "tr": "77. BAFTA Film Ödülleri",
+    "en": "77th British Academy Film Awards"
+   },
+   "media": "movie",
+   "category": "bafta.best_film",
+   "title": {
+    "tr": "Oppenheimer",
+    "en": "Oppenheimer",
+    "original": "Oppenheimer"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "bafta",
+   "year": 2024,
+   "date": "2024-02-18",
+   "ceremony": {
+    "tr": "77. BAFTA Film Ödülleri",
+    "en": "77th British Academy Film Awards"
+   },
+   "media": "movie",
+   "category": "bafta.best_film",
+   "title": {
+    "tr": "Bir Düşüşün Anatomisi",
+    "en": "Anatomy of a Fall",
+    "original": "Anatomie d'une chute"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "bafta",
+   "year": 2024,
+   "date": "2024-02-18",
+   "ceremony": {
+    "tr": "77. BAFTA Film Ödülleri",
+    "en": "77th British Academy Film Awards"
+   },
+   "media": "movie",
+   "category": "bafta.best_film",
+   "title": {
+    "tr": "Çiçek Ayı Katilleri",
+    "en": "Killers of the Flower Moon",
+    "original": "Killers of the Flower Moon"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "bafta",
+   "year": 2024,
+   "date": "2024-02-18",
+   "ceremony": {
+    "tr": "77. BAFTA Film Ödülleri",
+    "en": "77th British Academy Film Awards"
+   },
+   "media": "movie",
+   "category": "bafta.best_film",
+   "title": {
+    "tr": "Zavallılar",
+    "en": "Poor Things",
+    "original": "Poor Things"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "bafta",
+   "year": 2024,
+   "date": "2024-02-18",
+   "ceremony": {
+    "tr": "77. BAFTA Film Ödülleri",
+    "en": "77th British Academy Film Awards"
+   },
+   "media": "movie",
+   "category": "bafta.best_film",
+   "title": {
+    "tr": "The Holdovers",
+    "en": "The Holdovers",
+    "original": "The Holdovers"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Oppenheimer",
+    "en": "Oppenheimer",
+    "original": "Oppenheimer"
+   },
+   "person": "Cillian Murphy",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "American Fiction",
+    "en": "American Fiction",
+    "original": "American Fiction"
+   },
+   "person": "Jeffrey Wright",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Maestro",
+    "en": "Maestro",
+    "original": "Maestro"
+   },
+   "person": "Bradley Cooper",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Rustin",
+    "en": "Rustin",
+    "original": "Rustin"
+   },
+   "person": "Colman Domingo",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "The Holdovers",
+    "en": "The Holdovers",
+    "original": "The Holdovers"
+   },
+   "person": "Paul Giamatti",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Zavallılar",
+    "en": "Poor Things",
+    "original": "Poor Things"
+   },
+   "person": "Emma Stone",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Bir Düşüşün Anatomisi",
+    "en": "Anatomy of a Fall",
+    "original": "Anatomie d'une chute"
+   },
+   "person": "Sandra Hüller",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Çiçek Ayı Katilleri",
+    "en": "Killers of the Flower Moon",
+    "original": "Killers of the Flower Moon"
+   },
+   "person": "Lily Gladstone",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Maestro",
+    "en": "Maestro",
+    "original": "Maestro"
+   },
+   "person": "Carey Mulligan",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Nyad",
+    "en": "Nyad",
+    "original": "Nyad"
+   },
+   "person": "Annette Bening",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "Oppenheimer",
+    "en": "Oppenheimer",
+    "original": "Oppenheimer"
+   },
+   "person": "Christopher Nolan",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "Bir Düşüşün Anatomisi",
+    "en": "Anatomy of a Fall",
+    "original": "Anatomie d'une chute"
+   },
+   "person": "Justine Triet",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "Çiçek Ayı Katilleri",
+    "en": "Killers of the Flower Moon",
+    "original": "Killers of the Flower Moon"
+   },
+   "person": "Martin Scorsese",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "Zavallılar",
+    "en": "Poor Things",
+    "original": "Poor Things"
+   },
+   "person": "Yorgos Lanthimos",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "İlgi Alanı",
+    "en": "The Zone of Interest",
+    "original": "The Zone of Interest"
+   },
+   "person": "Jonathan Glazer",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Oppenheimer",
+    "en": "Oppenheimer",
+    "original": "Oppenheimer"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "American Fiction",
+    "en": "American Fiction",
+    "original": "American Fiction"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Bir Düşüşün Anatomisi",
+    "en": "Anatomy of a Fall",
+    "original": "Anatomie d'une chute"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Barbie",
+    "en": "Barbie",
+    "original": "Barbie"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Çiçek Ayı Katilleri",
+    "en": "Killers of the Flower Moon",
+    "original": "Killers of the Flower Moon"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Maestro",
+    "en": "Maestro",
+    "original": "Maestro"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Geçmiş Yaşamlar",
+    "en": "Past Lives",
+    "original": "Past Lives"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Zavallılar",
+    "en": "Poor Things",
+    "original": "Poor Things"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "The Holdovers",
+    "en": "The Holdovers",
+    "original": "The Holdovers"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2024,
+   "date": "2024-03-10",
+   "ceremony": {
+    "tr": "96. Akademi Ödülleri",
+    "en": "96th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "İlgi Alanı",
+    "en": "The Zone of Interest",
+    "original": "The Zone of Interest"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2024,
+   "date": "2024-05",
+   "ceremony": {
+    "tr": "77. Cannes Film Festivali",
+    "en": "77th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_actor",
+   "title": {
+    "tr": "Kinds of Kindness",
+    "en": "Kinds of Kindness",
+    "original": "Kinds of Kindness"
+   },
+   "person": "Jesse Plemons",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2024,
+   "date": "2024-05",
+   "ceremony": {
+    "tr": "77. Cannes Film Festivali",
+    "en": "77th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_director",
+   "title": {
+    "tr": "Grand Tour",
+    "en": "Grand Tour",
+    "original": "Grand Tour"
+   },
+   "person": "Miguel Gomes",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2024,
+   "date": "2024-05",
+   "ceremony": {
+    "tr": "77. Cannes Film Festivali",
+    "en": "77th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.best_screenplay",
+   "title": {
+    "tr": "The Substance",
+    "en": "The Substance",
+    "original": "The Substance"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2024,
+   "date": "2024-05",
+   "ceremony": {
+    "tr": "77. Cannes Film Festivali",
+    "en": "77th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.grand_prix",
+   "title": {
+    "tr": "All We Imagine as Light",
+    "en": "All We Imagine as Light",
+    "original": "All We Imagine as Light"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2024,
+   "date": "2024-05",
+   "ceremony": {
+    "tr": "77. Cannes Film Festivali",
+    "en": "77th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.jury_prize",
+   "title": {
+    "tr": "Emilia Pérez",
+    "en": "Emilia Pérez",
+    "original": "Emilia Pérez"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "cannes",
+   "year": 2024,
+   "date": "2024-05",
+   "ceremony": {
+    "tr": "77. Cannes Film Festivali",
+    "en": "77th Cannes Film Festival"
+   },
+   "media": "movie",
+   "category": "cannes.palme_dor",
+   "title": {
+    "tr": "Anora",
+    "en": "Anora",
+    "original": "Anora"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2024,
+   "date": "2024-09",
+   "ceremony": {
+    "tr": "81. Venedik Film Festivali",
+    "en": "81st Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.best_director",
+   "title": {
+    "tr": "The Brutalist",
+    "en": "The Brutalist",
+    "original": "The Brutalist"
+   },
+   "person": "Brady Corbet",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2024,
+   "date": "2024-09",
+   "ceremony": {
+    "tr": "81. Venedik Film Festivali",
+    "en": "81st Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.golden_lion",
+   "title": {
+    "tr": "Yan Oda",
+    "en": "The Room Next Door",
+    "original": "The Room Next Door"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2024,
+   "date": "2024-09",
+   "ceremony": {
+    "tr": "81. Venedik Film Festivali",
+    "en": "81st Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.grand_jury",
+   "title": {
+    "tr": "Vermiglio",
+    "en": "Vermiglio",
+    "original": "Vermiglio"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2024,
+   "date": "2024-09",
+   "ceremony": {
+    "tr": "81. Venedik Film Festivali",
+    "en": "81st Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.volpi_actor",
+   "title": {
+    "tr": "The Quiet Son",
+    "en": "The Quiet Son",
+    "original": "Jouer avec le feu"
+   },
+   "person": "Vincent Lindon",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "venice",
+   "year": 2024,
+   "date": "2024-09",
+   "ceremony": {
+    "tr": "81. Venedik Film Festivali",
+    "en": "81st Venice International Film Festival"
+   },
+   "media": "movie",
+   "category": "venice.volpi_actress",
+   "title": {
+    "tr": "Babygirl",
+    "en": "Babygirl",
+    "original": "Babygirl"
+   },
+   "person": "Nicole Kidman",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_actor",
+   "title": {
+    "tr": "The Bear",
+    "en": "The Bear",
+    "original": "The Bear"
+   },
+   "person": "Jeremy Allen White",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_actress",
+   "title": {
+    "tr": "Hacks",
+    "en": "Hacks",
+    "original": "Hacks"
+   },
+   "person": "Jean Smart",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "Hacks",
+    "en": "Hacks",
+    "original": "Hacks"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "Abbott Elementary",
+    "en": "Abbott Elementary",
+    "original": "Abbott Elementary"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "Curb Your Enthusiasm",
+    "en": "Curb Your Enthusiasm",
+    "original": "Curb Your Enthusiasm"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "Only Murders in the Building",
+    "en": "Only Murders in the Building",
+    "original": "Only Murders in the Building"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "Palm Royale",
+    "en": "Palm Royale",
+    "original": "Palm Royale"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "Reservation Dogs",
+    "en": "Reservation Dogs",
+    "original": "Reservation Dogs"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "The Bear",
+    "en": "The Bear",
+    "original": "The Bear"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.comedy_series",
+   "title": {
+    "tr": "What We Do in the Shadows",
+    "en": "What We Do in the Shadows",
+    "original": "What We Do in the Shadows"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "Shōgun",
+    "en": "Shōgun",
+    "original": "Shōgun"
+   },
+   "person": "Hiroyuki Sanada",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "Fallout",
+    "en": "Fallout",
+    "original": "Fallout"
+   },
+   "person": "Walton Goggins",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "Hijack",
+    "en": "Hijack",
+    "original": "Hijack"
+   },
+   "person": "Idris Elba",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "Mr. & Mrs. Smith",
+    "en": "Mr. & Mrs. Smith",
+    "original": "Mr. & Mrs. Smith"
+   },
+   "person": "Donald Glover",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "Slow Horses",
+    "en": "Slow Horses",
+    "original": "Slow Horses"
+   },
+   "person": "Gary Oldman",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actor",
+   "title": {
+    "tr": "The Crown",
+    "en": "The Crown",
+    "original": "The Crown"
+   },
+   "person": "Dominic West",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actress",
+   "title": {
+    "tr": "Shōgun",
+    "en": "Shōgun",
+    "original": "Shōgun"
+   },
+   "person": "Anna Sawai",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actress",
+   "title": {
+    "tr": "Mr. & Mrs. Smith",
+    "en": "Mr. & Mrs. Smith",
+    "original": "Mr. & Mrs. Smith"
+   },
+   "person": "Maya Erskine",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actress",
+   "title": {
+    "tr": "The Crown",
+    "en": "The Crown",
+    "original": "The Crown"
+   },
+   "person": "Imelda Staunton",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actress",
+   "title": {
+    "tr": "The Gilded Age",
+    "en": "The Gilded Age",
+    "original": "The Gilded Age"
+   },
+   "person": "Carrie Coon",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actress",
+   "title": {
+    "tr": "The Morning Show",
+    "en": "The Morning Show",
+    "original": "The Morning Show"
+   },
+   "person": "Jennifer Aniston",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_actress",
+   "title": {
+    "tr": "The Morning Show",
+    "en": "The Morning Show",
+    "original": "The Morning Show"
+   },
+   "person": "Reese Witherspoon",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "Shōgun",
+    "en": "Shōgun",
+    "original": "Shōgun"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "3 Body Problem",
+    "en": "3 Body Problem",
+    "original": "3 Body Problem"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "Fallout",
+    "en": "Fallout",
+    "original": "Fallout"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "Mr. & Mrs. Smith",
+    "en": "Mr. & Mrs. Smith",
+    "original": "Mr. & Mrs. Smith"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "Slow Horses",
+    "en": "Slow Horses",
+    "original": "Slow Horses"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "The Crown",
+    "en": "The Crown",
+    "original": "The Crown"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "The Gilded Age",
+    "en": "The Gilded Age",
+    "original": "The Gilded Age"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "emmy",
+   "year": 2024,
+   "date": "2024-09-15",
+   "ceremony": {
+    "tr": "76. Primetime Emmy Ödülleri",
+    "en": "76th Primetime Emmy Awards"
+   },
+   "media": "tv",
+   "category": "emmy.drama_series",
+   "title": {
+    "tr": "The Morning Show",
+    "en": "The Morning Show",
+    "original": "The Morning Show"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "The Brutalist",
+    "en": "The Brutalist",
+    "original": "The Brutalist"
+   },
+   "person": "Adrien Brody",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "A Complete Unknown",
+    "en": "A Complete Unknown",
+    "original": "A Complete Unknown"
+   },
+   "person": "Timothée Chalamet",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Conclave",
+    "en": "Conclave",
+    "original": "Conclave"
+   },
+   "person": "Ralph Fiennes",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "Sing Sing",
+    "en": "Sing Sing",
+    "original": "Sing Sing"
+   },
+   "person": "Colman Domingo",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actor",
+   "title": {
+    "tr": "The Apprentice",
+    "en": "The Apprentice",
+    "original": "The Apprentice"
+   },
+   "person": "Sebastian Stan",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Anora",
+    "en": "Anora",
+    "original": "Anora"
+   },
+   "person": "Mikey Madison",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "I’m Still Here",
+    "en": "I'm Still Here",
+    "original": "Ainda Estou Aqui"
+   },
+   "person": "Fernanda Torres",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Emilia Pérez",
+    "en": "Emilia Pérez",
+    "original": "Emilia Pérez"
+   },
+   "person": "Karla Sofía Gascón",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "The Substance",
+    "en": "The Substance",
+    "original": "The Substance"
+   },
+   "person": "Demi Moore",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_actress",
+   "title": {
+    "tr": "Wicked",
+    "en": "Wicked",
+    "original": "Wicked"
+   },
+   "person": "Cynthia Erivo",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "Anora",
+    "en": "Anora",
+    "original": "Anora"
+   },
+   "person": "Sean Baker",
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "A Complete Unknown",
+    "en": "A Complete Unknown",
+    "original": "A Complete Unknown"
+   },
+   "person": "James Mangold",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "Emilia Pérez",
+    "en": "Emilia Pérez",
+    "original": "Emilia Pérez"
+   },
+   "person": "Jacques Audiard",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "The Brutalist",
+    "en": "The Brutalist",
+    "original": "The Brutalist"
+   },
+   "person": "Brady Corbet",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_director",
+   "title": {
+    "tr": "The Substance",
+    "en": "The Substance",
+    "original": "The Substance"
+   },
+   "person": "Coralie Fargeat",
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Anora",
+    "en": "Anora",
+    "original": "Anora"
+   },
+   "person": null,
+   "result": "winner",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "A Complete Unknown",
+    "en": "A Complete Unknown",
+    "original": "A Complete Unknown"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "I’m Still Here",
+    "en": "I'm Still Here",
+    "original": "Ainda Estou Aqui"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Conclave",
+    "en": "Conclave",
+    "original": "Conclave"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Dune: Part Two",
+    "en": "Dune: Part Two",
+    "original": "Dune: Part Two"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Emilia Pérez",
+    "en": "Emilia Pérez",
+    "original": "Emilia Pérez"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Nickel Boys",
+    "en": "Nickel Boys",
+    "original": "Nickel Boys"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "The Brutalist",
+    "en": "The Brutalist",
+    "original": "The Brutalist"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "The Substance",
+    "en": "The Substance",
+    "original": "The Substance"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  },
+  {
+   "award": "oscar",
+   "year": 2025,
+   "date": "2025-03-02",
+   "ceremony": {
+    "tr": "97. Akademi Ödülleri",
+    "en": "97th Academy Awards"
+   },
+   "media": "movie",
+   "category": "oscar.best_picture",
+   "title": {
+    "tr": "Wicked",
+    "en": "Wicked",
+    "original": "Wicked"
+   },
+   "person": null,
+   "result": "nominee",
+   "tmdb_id": null
+  }
+ ]
+}

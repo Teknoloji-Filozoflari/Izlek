@@ -15,7 +15,10 @@
     "shows": "Seriallar",
     "lists": "Roʻyxatlar",
     "statistics": "Statistika",
-    "settings": "Sozlamalar"
+    "settings": "Sozlamalar",
+    "awards": "Mukofotlar",
+    "expand": "Menyuni kengaytirish",
+    "collapse": "Menyuni yig‘ish"
   },
   "page": {
     "home": "Bosh sahifa",
@@ -27,7 +30,8 @@
     "movie_detail": "Film tafsiloti",
     "tv_detail": "Serial tafsiloti",
     "media_detail": "Media tafsiloti",
-    "discover": "Bosh sahifa · Kashf"
+    "discover": "Bosh sahifa · Kashf",
+    "awards": "Mukofotlar"
   },
   "common": {
     "back": "← Orqaga",
@@ -345,5 +349,111 @@
   },
   "personal": {
     "saved": "Saqlandi."
+  },
+  "awards": {
+    "award": "Mukofot",
+    "category": "Turkum",
+    "kind_label": "Mukofot turi",
+    "result_label": "Natija",
+    "results_winners": "G‘oliblar",
+    "results_all": "Nomzodlar ham",
+    "hide_watched": "Ko‘rganlarimni yashirish",
+    "all_awards": "Barcha mukofotlar",
+    "all_categories": "Barcha turkumlar",
+    "search_award": "Mukofot qidirish",
+    "search": "Film, serial yoki shaxs qidirish",
+    "suggest": "Tanlay olmayapman",
+    "suggest_again": "Boshqasini taklif qil",
+    "picks_title": "Bugun bulardan biri qanday?",
+    "count": "{count} ta natija",
+    "heading_movie": "Mukofotli filmlar",
+    "heading_tv": "Mukofotli seriallar",
+    "category_note_award": "Tanlangan mukofotning o‘z turkumlari",
+    "category_note_all": "Barcha mukofotlardagi umumiy turkumlar",
+    "kind_all": "Hammasi",
+    "about": "{name} haqida",
+    "since": "{year}-yildan beri",
+    "result_winner": "G‘olib",
+    "result_nominee": "Nomzod",
+    "nominees": "Nomzodlar",
+    "same_ceremony": "Shu marosimda berilgan boshqa mukofotlar",
+    "others": "Boshqa mukofotlari",
+    "sub_role": "{title} filmidagi roli uchun",
+    "sub_role_tv": "{title} serialidagi roli uchun",
+    "sub_director": "{title} filmi uchun",
+    "sub_original": "Asl nomi: {original}",
+    "open_movie": "Film sahifasini ochish",
+    "open_tv": "Serial sahifasini ochish",
+    "add": "+ Ro‘yxatga qo‘shish",
+    "added": "Ro‘yxatingizga qo‘shildi",
+    "close": "Yopish",
+    "watched_tag": "Ko‘rilgan",
+    "empty": "Bu filtrlarga mos mukofot yo‘q",
+    "empty_hint": "Filtrlarni tozalab ko‘ring.",
+    "empty_award": "Bu mukofot uchun hali ma’lumot yo‘q",
+    "data_error": "Mukofot ma’lumotlarini o‘qib bo‘lmadi.",
+    "no_token": "Bu nomni ochish uchun TMDb kaliti kerak.",
+    "not_found": "Bu nom TMDb’da topilmadi.",
+    "resolving": "Qidirilmoqda…",
+    "sample_note": "Hozircha namuna ma’lumotlar ko‘rsatilmoqda. Barcha mukofotlar uchun ma’lumotlarni yangilash kerak.",
+    "international": "Xalqaro",
+    "source": "Manba: Wikidata (CC0)",
+    "kind": {
+      "festival": "Festival",
+      "academy": "Akademiya mukofotlari",
+      "critics": "Tanqidchilar va matbuot mukofotlari",
+      "guild": "Soha uyushmalari",
+      "audience": "Tomoshabin mukofotlari",
+      "other": "Boshqa"
+    },
+    "region": {
+      "featured": "Saralanganlar",
+      "international": "Xalqaro",
+      "north_america": "Shimoliy Amerika",
+      "turkey": "Turkiya",
+      "europe": "Yevropa",
+      "asia_other": "Osiyo va boshqalar"
+    },
+    "group": {
+      "picture": "Eng yaxshi film",
+      "director": "Eng yaxshi rejissyor",
+      "actor": "Eng yaxshi erkak aktyor",
+      "actress": "Eng yaxshi ayol aktrisa",
+      "international": "Xalqaro film",
+      "series": "Eng yaxshi serial",
+      "limited": "Eng yaxshi mini serial"
+    },
+    "fact": {
+      "country": "Mamlakat",
+      "kind": "Turi",
+      "first": "Birinchi marosim",
+      "when": "Qachon",
+      "ceremony": "Marosim",
+      "date": "Sana",
+      "category": "Turkum",
+      "result": "Natija"
+    },
+    "month": {
+      "1": "yanvar",
+      "2": "fevral",
+      "3": "mart",
+      "4": "aprel",
+      "5": "may",
+      "6": "iyun",
+      "7": "iyul",
+      "8": "avgust",
+      "9": "sentyabr",
+      "10": "oktyabr",
+      "11": "noyabr",
+      "12": "dekabr"
+    },
+    "country": {
+      "CA": "Kanada",
+      "ES": "Ispaniya",
+      "IT": "Italiya",
+      "TW": "Tayvan",
+      "IN": "Hindiston",
+      "MX": "Meksika"
+    }
   }
 }

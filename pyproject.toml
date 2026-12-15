@@ -51,6 +51,7 @@ izlek = [
     "resources/desktop/*.desktop",
     "resources/images/*.svg",
     "i18n/locales/*.json",
+    "resources/awards/*.json",
 ]
 
 [tool.pytest.ini_options]
