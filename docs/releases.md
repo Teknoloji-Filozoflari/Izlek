@@ -22,27 +22,44 @@ yanıtlarını mock'lar.
 
 ## Otomatik akış
 
-`Release desktop artifacts` workflow'u AppImage, Debian ve Windows EXE
-workflow'larını çağırır. Linux paketleri kendi kalite/açılış kontrollerinden
-geçer. Windows runner EXE'yi üretir; paketli QML, kurulum, açılış, kaldırma
-ve kişisel veriyi koruma kontrollerinden sonra artifact olarak sunar.
+`Release desktop artifacts` workflow'u şu derlemeleri çağırır; her biri kendi
+kalite ve açılış kontrollerinden geçer:
 
-Workflow, tag ile `pyproject.toml` sürümünün birebir eşleşmesini zorunlu tutar.
-Başarılı adımların sonunda GitHub release, sürüme ait not dosyasıyla otomatik
-oluşturulur veya aynı tag tekrar çalıştırıldıysa notlar ve asset'ler
-güncellenir. v1.1.0 tag yayını beklenen dosyalar:
+| Workflow | Çıktı | Runner |
+| --- | --- | --- |
+| `appimage.yml` | AppImage (x86_64, glibc 2.35+) | ubuntu-22.04 |
+| `deb.yml` | DEB (amd64) | ubuntu-22.04 |
+| `rpm.yml` | RPM (Fedora 43 x86_64) | fedora:43 container |
+| `windows.yml` | Inno Setup EXE (x64) | windows-2022 |
+| `macos.yml` | DMG, Apple Silicon ve Intel | macos-15, macos-15-intel |
 
-- `Izlek-1.1.0-x86_64.AppImage` ve SHA-256 dosyası
-- `izlek_1.1.0_amd64.deb`
-- `Izlek-1.1.0-windows-x64-setup.exe` ve SHA-256 dosyası
-- `Izlek-1.1.0-source.tar.gz` ve SHA-256 dosyası
+Ardından `scripts/prepare_release.py`:
 
-Windows iş akışı kaynak/paketleme push'unda veya elle de başlatılabilir;
-[Windows rehberi](../packaging/windows/README.md) indirme adımlarını açıklar.
+- tag ile `pyproject.toml` sürümünün eşleştiğini ve
+  `docs/release-notes/vX.Y.Z.md` dosyasının varlığını denetler,
+- derleme yanındaki `.sha256` dosyalarını doğrular,
+- dosyaları **sürüm numarasız sabit adlarla** yükler
+  (`Izlek-Windows-x64-Setup.exe`, `Izlek-macOS-AppleSilicon.dmg`,
+  `Izlek-macOS-Intel.dmg`, `Izlek-Linux-x86_64.AppImage`,
+  `Izlek-Linux-amd64.deb`, `Izlek-Linux-x86_64.rpm`), kaynak arşivini ve tek
+  bir `SHA256SUMS` ekler,
+- sürüm notlarının başına boyutlarıyla bir "İndir" tablosu koyar.
 
-GitHub ayrıca tag için kendi otomatik source code `.zip` ve `.tar.gz`
-bağlantılarını gösterir. Workflow'un ürettiği source archive sabit
-`izlek-<sürüm>/` kök diziniyle ayrıca release asset olarak yüklenir.
+Sabit adlar sayesinde README ve [kurulum rehberi](install.md)
+`releases/latest/download/<ad>` bağlantılarıyla her zaman en yeni sürümü
+indirir. Bir dosya adı değişirse README, `docs/install.md` ve
+`scripts/prepare_release.py` birlikte güncellenmelidir (`tests/test_release_assets.py`).
+
+PyInstaller tanımı (`packaging/izlek.spec`) uygulamanın kullanmadığı PySide6
+eklentilerini (WebEngine, Multimedia/FFmpeg, 3D, PDF, Charts ...) pakete
+almaz; bu, tüm kurulum dosyalarını belirgin biçimde küçültür.
+
+Paketler imzasızdır. Windows SmartScreen ve macOS Gatekeeper uyarısını
+kaldırmak ücretli kod imzalama sertifikası ve Apple Developer Program
+üyeliği (notarization) gerektirir; şu an kullanılmıyor.
+
+Tek tek derlemeler `workflow_dispatch` ile elle de başlatılabilir;
+[Windows rehberi](../packaging/windows/README.md) ayrıntıları anlatır.
 
 ## Tag sonrası
 
@@ -50,10 +67,10 @@ GitHub release notlarını, artefact adlarını ve checksum'u gözden geçirin.
 PKGBUILD, AUR'a gönderilecekse release asset'i yerine AUR repository'sindeki
 doğrulanmış HTTPS tag kaynağı ve checksum ile güncel kalmalıdır.
 
-## RPM ve Snap geliştirme build'leri
+## Snap geliştirme build'i
 
-`RPM package` ve `Snap package` workflow'ları `workflow_dispatch` ile elle
-başlatılır. Çıktılar Actions artifact'i olarak saklanır; mevcut tag release
+`Snap package` workflow'u `workflow_dispatch` ile elle başlatılır (RPM artık
+tag akışına dahildir). Çıktılar Actions artifact'i olarak saklanır; mevcut tag release
 akışına otomatik eklenmez. RPM için Fedora 43 x86_64, Snap için core24 amd64
 hedeflenir. Başarılı build/kurulum kontrollerinden sonra RPM release asset
 olarak ayrıca yüklenebilir. Snap Store yayını için ad kaydı, gerçek masaüstü

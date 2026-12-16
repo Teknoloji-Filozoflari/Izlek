@@ -8,7 +8,7 @@ recursive-include tests *.py
 recursive-include packaging *
 recursive-include snap *.yaml izlek-launcher *.md
 include docs/architecture.md docs/components.md docs/development.md docs/izlek-json.md
-include docs/releases.md docs/status-automation.md docs/TMDB_JUSTWATCH_COMPLIANCE.md docs/user-guide.md
+include docs/install.md docs/releases.md docs/status-automation.md docs/TMDB_JUSTWATCH_COMPLIANCE.md docs/user-guide.md
 recursive-include docs/release-notes *.md
 include docs/screenshots/actor-new-1366.png docs/screenshots/card-direct-1366.png
 include docs/screenshots/multi-picker-1366.png docs/screenshots/design-statistics-1366.png

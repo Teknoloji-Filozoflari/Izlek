@@ -1,0 +1,63 @@
+name: macOS DMG
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  push:
+    branches: ["**"]
+    paths:
+      - "scripts/build_macos.py"
+      - "packaging/izlek.spec"
+      - ".github/workflows/macos.yml"
+  pull_request:
+    paths:
+      - "scripts/build_macos.py"
+      - "packaging/izlek.spec"
+      - ".github/workflows/macos.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            arch: arm64
+          - os: macos-15-intel
+            arch: x86_64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      QT_QPA_PLATFORM: offscreen
+      QT_QUICK_BACKEND: software
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install project and build tools
+        run: python -m pip install -e ".[dev,package]"
+      - name: Check code and packaging behavior
+        run: |
+          python -m ruff check .
+          python -m pytest tests/test_packaging.py tests/test_database.py
+      - name: Build app, smoke-test and create DMG
+        run: python scripts/build_macos.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: izlek-macos-${{ matrix.arch }}
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            dist/macos/Izlek-*-macos-*.dmg
+            dist/macos/Izlek-*-macos-*.dmg.sha256

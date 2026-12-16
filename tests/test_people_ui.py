@@ -18,6 +18,11 @@ from test_people_follow import NOW, TODAY, FakeClient, _save
 from test_tv_detail import FakeImages
 
 
+def _plain(value):
+    """Older PySide6 hands QML objects back as QJSValue; newer as a dict."""
+    return value.toVariant() if hasattr(value, "toVariant") else value
+
+
 class Store:
     def __init__(self, token="test-only"):
         self.token = token
@@ -183,7 +188,7 @@ def test_people_page_in_the_shell(monkeypatch, tmp_path):
         grid = _items(window, "peopleGrid")[0]
         assert _wait_for(lambda: len(grid.childItems()) >= 2, 3000)
         card = [item for item in grid.childItems() if item.property("item")][0]
-        assert card.property("item")["name"] == "Denis Villeneuve"
+        assert _plain(card.property("item"))["name"] == "Denis Villeneuve"
         _click(window, card)
         assert _wait_for(lambda: controller.detailId == 137427, 2000)
         assert _wait_for(lambda: len(_items(window, "peopleRow")) == 4, 3000)

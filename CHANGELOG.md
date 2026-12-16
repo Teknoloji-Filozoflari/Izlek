@@ -7,6 +7,13 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **macOS paketi**: Apple Silicon ve Intel için sürükle-bırak `.dmg`
+  (macOS 12+). Tag yayınında Windows, Linux (AppImage, DEB, RPM) ve macOS
+  paketleri birlikte üretilir.
+- **Tek tıkla indirme**: sürüm dosyaları numarasız sabit adlarla yüklenir
+  (`Izlek-Windows-x64-Setup.exe`, `Izlek-macOS-AppleSilicon.dmg` ...);
+  README ve [kurulum rehberi](docs/install.md) hep en yeni sürümü indirir.
+  Her sürümde tek bir `SHA256SUMS` ve notların başında indirme tablosu olur.
 - **IMDb'den içe aktarma** (Ayarlar → Veriler → İçe aktar): IMDb'nin
   puanlar, izleme listesi ve liste CSV dosyaları okunur. Her IMDb kimliği
   TMDb'de bir kez eşleştirilir (ilerleme çubuğu ve Vazgeç ile); eşleşmeler
@@ -78,6 +85,11 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   Ödüller sayfası bu durumda Ayarlar'a giden bir düğme gösterir.
 - `scripts/build_awards_snapshot.py`: aynı indirmeyi komut satırından yapar
   (paketteki dosyayı yenilemek için).
+
+### Changed
+
+- Kurulum paketleri küçüldü: İzlek'in kullanmadığı Qt eklentileri
+  (WebEngine, Multimedia/FFmpeg, 3D, PDF, Charts ...) artık pakete girmiyor.
 
 ### Fixed
 
