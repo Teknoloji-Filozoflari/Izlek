@@ -58,11 +58,17 @@ tmdb-token
 !/docs/TMDB_JUSTWATCH_COMPLIANCE.md
 !/docs/user-guide.md
 
-# Only the six screenshots used by README belong in the public repository.
+# Only the screenshots used by README belong in the public repository.
 /docs/screenshots/*
-!/docs/screenshots/actor-new-1366.png
-!/docs/screenshots/card-direct-1366.png
-!/docs/screenshots/multi-picker-1366.png
-!/docs/screenshots/design-statistics-1366.png
-!/docs/screenshots/review-actions-movie-open-1366.png
-!/docs/screenshots/personal-library-1366.png
+!/docs/screenshots/hero.png
+!/docs/screenshots/home.png
+!/docs/screenshots/movies.png
+!/docs/screenshots/shows.png
+!/docs/screenshots/lists.png
+!/docs/screenshots/statistics.png
+!/docs/screenshots/upcoming.png
+!/docs/screenshots/series.png
+!/docs/screenshots/people.png
+!/docs/screenshots/movie-detail.png
+!/docs/screenshots/tv-detail.png
+!/docs/screenshots/year-review.png

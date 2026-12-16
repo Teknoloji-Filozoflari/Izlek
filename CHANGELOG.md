@@ -90,6 +90,10 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 - Kurulum paketleri küçüldü: İzlek'in kullanmadığı Qt eklentileri
   (WebEngine, Multimedia/FFmpeg, 3D, PDF, Charts ...) artık pakete girmiyor.
+- README baştan yazıldı: kapak görseli, her sistem için tek tıklık indirme
+  tablosu, özellik özeti, güncel ekran görüntüleri ve sık sorulanlar.
+  Görseller `scripts/demo_screenshots.py` ile uydurma bir demo
+  kütüphaneden üretilir; veri konumları kullanım rehberine taşındı.
 
 ### Fixed
 
