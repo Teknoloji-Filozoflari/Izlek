@@ -14,6 +14,7 @@ from izlek.tmdb.models import (
     CollectionDetail,
     Configuration,
     ExternalIds,
+    FindResults,
     MovieCredits,
     MovieDetail,
     MovieSearchResults,
@@ -358,6 +359,14 @@ class TmdbClient:
     def movie_external_ids(self, id: int) -> ExternalIds:
         """Fetch IMDb and other external identifiers for a movie."""
         return self._request(endpoints.MOVIE_EXTERNAL_IDS.format(id=id), ExternalIds)
+
+    def find_by_imdb(self, imdb_id: str) -> FindResults:
+        """Look up the TMDb movie, show or episode for an IMDb ``tt`` id."""
+        return self._request(
+            endpoints.FIND.format(external_id=imdb_id),
+            FindResults,
+            {"external_source": "imdb_id"},
+        )
 
     def collection(self, id: int, *, language: str | None = None) -> CollectionDetail:
         """Fetch a TMDb movie collection and its ordered parts."""

@@ -314,31 +314,179 @@ Rectangle {
             }
 
             Card { objectName: "dataSettingsCard"; title: page.tr("settings.data")
+                id: dataCard
+                property bool helpOpen: false
+                property bool unmatchedOpen: false
+                readonly property var transfer: page.transferModelController
+                readonly property var summary: transfer.preview
+                readonly property bool hasPreview: Object.keys(summary).length > 0
+                readonly property bool isImdb: summary.source === "imdb"
+                readonly property bool matching: transfer.busy && transfer.progressTotal > 0
+                function fill(key, values) {
+                    let text = page.tr(key)
+                    for (const name in values)
+                        text = text.replace("{" + name + "}", values[name])
+                    return text
+                }
+                function imdbTitle() {
+                    const kind = summary.imdb_kind || "list"
+                    return page.tr("transfer.imdb_kind_" + kind)
+                }
                 Label { Layout.fillWidth: true; text: page.tr("settings.data_help"); color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
                 RowLayout {
-                    IzlekButton { objectName: "exportDataButton"; text: page.tr("settings.export"); enabled: !page.transferModelController.busy; onClicked: exportDialog.open() }
-                    IzlekButton { objectName: "selectImportButton"; text: page.tr("settings.import"); variant: "secondary"; enabled: !page.transferModelController.busy; onClicked: importDialog.open() }
+                    IzlekButton { objectName: "exportDataButton"; text: page.tr("settings.export"); enabled: !dataCard.transfer.busy; onClicked: exportDialog.open() }
+                    IzlekButton { objectName: "selectImportButton"; text: page.tr("settings.import"); variant: "secondary"; enabled: !dataCard.transfer.busy; onClicked: importDialog.open() }
+                    IzlekButton {
+                        objectName: "imdbHelpButton"
+                        text: page.tr("transfer.imdb_help_title")
+                        variant: "secondary"
+                        onClicked: dataCard.helpOpen = !dataCard.helpOpen
+                        Accessible.name: text
+                    }
                 }
-                Label { visible: page.transferModelController.busy; text: page.tr("common.working"); color: Tokens.Theme.textMuted }
-                Label { objectName: "transferFeedback"; visible: page.transferModelController.feedback.length > 0; text: page.transferModelController.feedback; color: page.transferModelController.feedbackKind === "danger" ? Tokens.Theme.danger : Tokens.Theme.success; wrapMode: Text.WordWrap; Layout.fillWidth: true }
-                Rectangle { objectName: "importPreview"; visible: Object.keys(page.transferModelController.preview).length > 0; Layout.fillWidth: true; implicitHeight: preview.implicitHeight + 2 * Tokens.Theme.spaceMd; color: Tokens.Theme.surfaceElevated; radius: Tokens.Theme.radiusMd; border.color: Tokens.Theme.border
+                Label {
+                    objectName: "imdbHelpText"
+                    visible: dataCard.helpOpen
+                    Layout.fillWidth: true
+                    text: page.tr("transfer.imdb_help")
+                    color: Tokens.Theme.textSecondary
+                    wrapMode: Text.WordWrap
+                }
+                Label { visible: dataCard.transfer.busy && !dataCard.matching; text: page.tr("common.working"); color: Tokens.Theme.textMuted }
+                Rectangle {
+                    objectName: "imdbMatchingPanel"
+                    visible: dataCard.matching
+                    Layout.fillWidth: true
+                    implicitHeight: matchingColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
+                    color: Tokens.Theme.surfaceElevated
+                    radius: Tokens.Theme.radiusMd
+                    border.color: Tokens.Theme.border
+                    ColumnLayout {
+                        id: matchingColumn
+                        anchors.fill: parent
+                        anchors.margins: Tokens.Theme.spaceMd
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Label { Layout.fillWidth: true; text: page.tr("transfer.imdb_matching"); color: Tokens.Theme.textPrimary; wrapMode: Text.WordWrap }
+                            Label {
+                                objectName: "imdbMatchingCount"
+                                text: dataCard.transfer.progressDone + " / " + dataCard.transfer.progressTotal
+                                color: Tokens.Theme.textSecondary
+                            }
+                        }
+                        ProgressBar {
+                            objectName: "imdbMatchingProgress"
+                            Layout.fillWidth: true
+                            from: 0
+                            to: Math.max(1, dataCard.transfer.progressTotal)
+                            value: dataCard.transfer.progressDone
+                            Accessible.name: page.tr("transfer.imdb_matching")
+                        }
+                        Label { Layout.fillWidth: true; text: page.tr("transfer.imdb_matching_help"); color: Tokens.Theme.textMuted; wrapMode: Text.WordWrap }
+                        IzlekButton { objectName: "cancelImdbButton"; text: page.tr("common.cancel"); variant: "secondary"; onClicked: dataCard.transfer.cancel() }
+                    }
+                }
+                Label { objectName: "transferFeedback"; visible: dataCard.transfer.feedback.length > 0; text: dataCard.transfer.feedback; color: dataCard.transfer.feedbackKind === "danger" ? Tokens.Theme.danger : dataCard.transfer.feedbackKind === "neutral" ? Tokens.Theme.textSecondary : Tokens.Theme.success; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                Rectangle { objectName: "importPreview"; visible: dataCard.hasPreview && !dataCard.transfer.busy; Layout.fillWidth: true; implicitHeight: preview.implicitHeight + 2 * Tokens.Theme.spaceMd; color: Tokens.Theme.surfaceElevated; radius: Tokens.Theme.radiusMd; border.color: Tokens.Theme.border
                     ColumnLayout {
                         id: preview
                         anchors.fill: parent
                         anchors.margins: Tokens.Theme.spaceMd
-                        Label { text: page.tr("settings.import_summary"); color: Tokens.Theme.textPrimary }
+                        Label { objectName: "importSummaryTitle"; text: dataCard.isImdb ? dataCard.imdbTitle() : page.tr("settings.import_summary"); color: Tokens.Theme.textPrimary; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                         Label {
-                            text: i18n.t("settings.import_counts").replace("{movies}", page.transferModelController.preview.movies || 0).replace("{shows}", page.transferModelController.preview.shows || 0).replace("{episodes}", page.transferModelController.preview.episode_progress || 0)
+                            objectName: "imdbRowsLabel"
+                            visible: dataCard.isImdb
+                            text: dataCard.fill("transfer.imdb_rows", { count: dataCard.summary.rows || 0 })
+                            color: Tokens.Theme.textMuted
+                        }
+                        Label {
+                            text: dataCard.fill("settings.import_counts", { movies: dataCard.summary.movies || 0, shows: dataCard.summary.shows || 0, episodes: dataCard.summary.episode_progress || 0 })
                             color: Tokens.Theme.textSecondary
                         }
                         Label {
-                            visible: (page.transferModelController.preview.metadata_skipped || 0) > 0
-                            text: i18n.t("settings.import_metadata_skipped").replace("{count}", page.transferModelController.preview.metadata_skipped || 0)
+                            objectName: "imdbSkippedLabel"
+                            visible: dataCard.isImdb && (dataCard.summary.skipped || 0) > 0
+                            text: dataCard.fill("transfer.imdb_skipped", { count: dataCard.summary.skipped || 0 })
                             color: Tokens.Theme.textMuted
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true
                         }
-                        IzlekButton { objectName: "confirmImportButton"; text: page.tr("settings.import"); onClicked: page.transferModelController.importSelected() }
+                        Label {
+                            visible: (dataCard.summary.metadata_skipped || 0) > 0
+                            text: dataCard.fill("settings.import_metadata_skipped", { count: dataCard.summary.metadata_skipped || 0 })
+                            color: Tokens.Theme.textMuted
+                            wrapMode: Text.WordWrap
+                            Layout.fillWidth: true
+                        }
+                        ColumnLayout {
+                            objectName: "imdbDestination"
+                            visible: dataCard.isImdb && dataCard.summary.imdb_kind === "list"
+                            Layout.fillWidth: true
+                            Label { text: page.tr("transfer.imdb_destination"); color: Tokens.Theme.textPrimary }
+                            SegmentedControl {
+                                objectName: "imdbDestinationControl"
+                                options: [page.tr("transfer.imdb_to_planned"), page.tr("transfer.imdb_to_list")]
+                                currentIndex: dataCard.transfer.imdbDestination === "list" ? 1 : 0
+                                onSelected: index => dataCard.transfer.setImdbDestination(index === 1 ? "list" : "planned")
+                            }
+                            TextField {
+                                id: imdbListName
+                                objectName: "imdbListNameInput"
+                                visible: dataCard.transfer.imdbDestination === "list"
+                                Layout.fillWidth: true
+                                text: dataCard.transfer.imdbListName || dataCard.summary.suggested_list_name || ""
+                                placeholderText: page.tr("transfer.imdb_list_name")
+                                Accessible.name: page.tr("transfer.imdb_list_name")
+                                color: Tokens.Theme.textPrimary
+                                placeholderTextColor: Tokens.Theme.textMuted
+                                onTextEdited: dataCard.transfer.setImdbListName(text)
+                                background: Rectangle {
+                                    color: Tokens.Theme.surface
+                                    radius: Tokens.Theme.radiusSm
+                                    border.color: imdbListName.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
+                                    border.width: imdbListName.activeFocus ? 2 : 1
+                                }
+                            }
+                        }
+                        ColumnLayout {
+                            objectName: "imdbUnmatched"
+                            visible: dataCard.isImdb && (dataCard.summary.unmatched || 0) > 0
+                            Layout.fillWidth: true
+                            IzlekButton {
+                                objectName: "toggleUnmatchedButton"
+                                variant: "secondary"
+                                text: dataCard.unmatchedOpen ? page.tr("transfer.imdb_unmatched_hide") : dataCard.fill("transfer.imdb_unmatched_show", { count: dataCard.summary.unmatched || 0 })
+                                onClicked: dataCard.unmatchedOpen = !dataCard.unmatchedOpen
+                            }
+                            Repeater {
+                                model: dataCard.unmatchedOpen ? (dataCard.summary.unmatched_titles || []) : []
+                                delegate: Label {
+                                    required property var modelData
+                                    Layout.fillWidth: true
+                                    text: String(modelData)
+                                    color: Tokens.Theme.textSecondary
+                                    elide: Text.ElideRight
+                                }
+                            }
+                            Label {
+                                visible: dataCard.unmatchedOpen
+                                Layout.fillWidth: true
+                                text: page.tr("transfer.imdb_unmatched_help")
+                                color: Tokens.Theme.textMuted
+                                wrapMode: Text.WordWrap
+                            }
+                            IzlekButton {
+                                objectName: "copyUnmatchedButton"
+                                visible: dataCard.unmatchedOpen
+                                variant: "secondary"
+                                text: page.tr("transfer.imdb_copy")
+                                onClicked: dataCard.transfer.copyUnmatched()
+                            }
+                        }
+                        RowLayout {
+                            IzlekButton { objectName: "confirmImportButton"; text: page.tr("settings.import"); onClicked: { dataCard.unmatchedOpen = false; dataCard.transfer.importSelected() } }
+                            IzlekButton { objectName: "discardImportButton"; text: page.tr("common.cancel"); variant: "secondary"; onClicked: { dataCard.unmatchedOpen = false; dataCard.transfer.clearPreview() } }
+                        }
                     }
                 }
             }
@@ -624,7 +772,7 @@ Rectangle {
         objectName: "importFileDialog"
         title: page.tr("settings.import_title")
         fileMode: FileDialog.OpenFile
-        nameFilters: ["Desteklenen (*.json *.csv)", "İzlek / Trakt JSON (*.json)", "Letterboxd CSV (*.csv)"]
+        nameFilters: ["Desteklenen (*.json *.csv)", "İzlek / Trakt JSON (*.json)", "Letterboxd / IMDb CSV (*.csv)"]
         onAccepted: page.transferModelController.previewImport(selectedFile.toString())
     }
 }

@@ -5,6 +5,7 @@ import os
 import tempfile
 from collections import defaultdict
 from collections.abc import Callable
+from dataclasses import replace
 from datetime import UTC, datetime
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
@@ -30,6 +31,15 @@ from izlek.repositories.local import (
     TagRepository,
     TransferRepository,
     UserMediaRepository,
+)
+from izlek.services.imdb_import import (
+    MAX_UNMATCHED_TITLES,
+    ImdbCancelled,
+    ImdbOptions,
+    ImdbResolver,
+    imdb_to_export,
+    looks_like_imdb_csv,
+    parse_imdb_csv,
 )
 from izlek.services.import_adapters import (
     ExternalImport,
@@ -76,6 +86,10 @@ _BLOCKED_METADATA_KEYS = {
 
 class TransferError(ValueError):
     """A safe validation or file-format error for the import UI."""
+
+
+class TransferCancelled(TransferError):
+    """The user stopped a long import step; nothing was changed."""
 
 
 def _app_version() -> str:
@@ -273,6 +287,34 @@ def prepare_document_for_import(
     return document.model_copy(update={"media": media}), skipped
 
 
+_STATUS_RANK = {
+    TrackingStatus.PLANNED: 1,
+    TrackingStatus.WATCHING: 2,
+    TrackingStatus.WATCHED: 3,
+}
+
+
+def _upgrade_tracking(state: Any, record: Any) -> None:
+    """Apply an external row without ever lowering what the user has locally."""
+    incoming = TrackingStatus(record.status) if record.status else None
+    current = state.status
+    if incoming is not None and (
+        current is None or _STATUS_RANK[incoming] > _STATUS_RANK[current]
+    ):
+        state.status = incoming
+        state.status_is_manual = bool(record.status_is_manual)
+        state.updated_at = max(
+            state.updated_at, _naive(record.updated_at) or state.updated_at
+        )
+    if record.personal_rating is not None and state.personal_rating is None:
+        state.personal_rating = record.personal_rating
+    if record.personal_note and not state.personal_note:
+        state.personal_note = record.personal_note
+    imported_added = _naive(record.added_at)
+    if imported_added is not None:
+        state.added_at = min(state.added_at, imported_added)
+
+
 def write_private_file(target: Path, content: str) -> None:
     """Replace ``target`` atomically with owner-only (0600) permissions."""
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -296,9 +338,16 @@ def write_private_file(target: Path, content: str) -> None:
 class TransferService:
     """Export and merge portable user data using one local transaction."""
 
-    def __init__(self, session_factory: sessionmaker[Session] | None = None) -> None:
+    def __init__(
+        self,
+        session_factory: sessionmaker[Session] | None = None,
+        *,
+        imdb_resolver_factory: Callable[[sessionmaker[Session]], ImdbResolver | None]
+        | None = None,
+    ) -> None:
         self._factory = session_factory
         self._owned_engine: Engine | None = None
+        self._imdb_resolver_factory = imdb_resolver_factory
 
     def _sessions(self) -> sessionmaker[Session]:
         if self._factory is None:
@@ -513,10 +562,63 @@ class TransferService:
         except OSError:
             raise TransferError("Import dosyası okunamadı") from None
 
-    def parse_import(self, path: Path) -> ExternalImport:
-        """Detect İzlek JSON, Trakt JSON, or Letterboxd CSV and normalize."""
+    def _parse_imdb(
+        self,
+        path: Path,
+        content: bytes,
+        options: ImdbOptions | None,
+        progress: Callable[[int, int], None] | None,
+        cancelled: Callable[[], bool] | None,
+    ) -> ExternalImport:
+        try:
+            imdb_file = parse_imdb_csv(path, content)
+        except ExternalImportError as exc:
+            raise TransferError(str(exc)) from None
+        if not imdb_file.rows:
+            raise TransferError("IMDb dosyasında içe aktarılabilir satır yok")
+        factory = self._imdb_resolver_factory
+        resolver = factory(self._sessions()) if factory is not None else None
+        if resolver is None:
+            raise TransferError(
+                "IMDb dosyası için TMDb bağlantısı gerekli. Önce TMDb tokenını ekle."
+            )
+        try:
+            matches = resolver.resolve(
+                imdb_file.rows, progress=progress, cancelled=cancelled
+            )
+            result = imdb_to_export(imdb_file, matches, options)
+        except ImdbCancelled:
+            raise TransferCancelled("IMDb eşleştirmesi durduruldu") from None
+        except ExternalImportError as exc:
+            raise TransferError(str(exc)) from None
+        except ValidationError as exc:
+            raise TransferError(_validation_message(exc)) from None
+        finally:
+            resolver.close()
+        return replace(
+            result.external,
+            details={
+                "imdb_kind": result.kind,
+                "unmatched": len(result.unmatched),
+                "unmatched_titles": result.unmatched[:MAX_UNMATCHED_TITLES],
+                "suggested_list_name": result.suggested_list_name,
+                "rows": len(imdb_file.rows) + imdb_file.skipped,
+            },
+        )
+
+    def parse_import(
+        self,
+        path: Path,
+        *,
+        imdb_options: ImdbOptions | None = None,
+        progress: Callable[[int, int], None] | None = None,
+        cancelled: Callable[[], bool] | None = None,
+    ) -> ExternalImport:
+        """Detect İzlek/Trakt JSON, Letterboxd or IMDb CSV and normalize."""
         content = self._read_bytes(path)
         suffix = path.suffix.casefold()
+        if suffix in _CSV_SUFFIXES and looks_like_imdb_csv(content):
+            return self._parse_imdb(path, content, imdb_options, progress, cancelled)
         if suffix in _CSV_SUFFIXES:
             try:
                 return letterboxd_to_export(path, content)
@@ -582,18 +684,41 @@ class TransferService:
             "tag_items": sum(len(item.items) for item in document.tags),
         }
 
-    def preview_file(self, path: Path) -> dict[str, int | str]:
-        parsed = self.parse_import(path)
-        _, metadata_skipped = prepare_document_for_import(parsed.document)
-        return self.summary(
-            parsed.document,
-            source=parsed.source,
-            skipped=parsed.skipped,
-            metadata_skipped=metadata_skipped,
+    def preview_file(
+        self,
+        path: Path,
+        *,
+        imdb_options: ImdbOptions | None = None,
+        progress: Callable[[int, int], None] | None = None,
+        cancelled: Callable[[], bool] | None = None,
+    ) -> dict[str, Any]:
+        parsed = self.parse_import(
+            path, imdb_options=imdb_options, progress=progress, cancelled=cancelled
         )
+        _, metadata_skipped = prepare_document_for_import(parsed.document)
+        summary: dict[str, Any] = dict(
+            self.summary(
+                parsed.document,
+                source=parsed.source,
+                skipped=parsed.skipped,
+                metadata_skipped=metadata_skipped,
+            )
+        )
+        if parsed.details:
+            summary.update(parsed.details)
+        return summary
 
-    def import_file(self, path: Path) -> dict[str, int]:
-        parsed = self.parse_import(path)
+    def import_file(
+        self,
+        path: Path,
+        *,
+        imdb_options: ImdbOptions | None = None,
+        progress: Callable[[int, int], None] | None = None,
+        cancelled: Callable[[], bool] | None = None,
+    ) -> dict[str, int]:
+        parsed = self.parse_import(
+            path, imdb_options=imdb_options, progress=progress, cancelled=cancelled
+        )
         document, metadata_skipped = prepare_document_for_import(parsed.document)
         report = {
             "media_created": 0,
@@ -613,14 +738,29 @@ class TransferService:
         }
         with self._sessions().begin() as session:
             session.connection().exec_driver_sql("BEGIN IMMEDIATE")
-            self._import_document(session, document, report)
+            self._import_document(
+                session, document, report, upgrade_only=parsed.source == "imdb"
+            )
         # Absolute age may still leave edge cases; prune never resurrects fields.
         MetadataRetentionService(self._sessions()).prune()
+        if parsed.source == "imdb":
+            report["imdb_titles"] = len(document.media)
+            report["imdb_unmatched"] = int((parsed.details or {}).get("unmatched", 0))
         return report
 
     def _import_document(
-        self, session: Session, document: IzlekExport, report: dict[str, int]
+        self,
+        session: Session,
+        document: IzlekExport,
+        report: dict[str, int],
+        *,
+        upgrade_only: bool = False,
     ) -> None:
+        """Merge ``document``; ``upgrade_only`` never lowers a local status.
+
+        Upgrade-only merges (IMDb) also never clear a local rating or note: an
+        IMDb watchlist row must not turn a watched film back into planned.
+        """
         media_repo = MediaRepository(session)
         season_repo = SeasonRepository(session)
         episode_repo = EpisodeRepository(session)
@@ -737,6 +877,10 @@ class TransferService:
             missing_state = state is None
             if state is None:
                 state = user_repo.set_favorite(media.id, False)
+            if upgrade_only and not missing_state:
+                _upgrade_tracking(state, record)
+                report["tracking_merged"] += 1
+                continue
             if missing_state or _prefer_imported(record.updated_at, state.updated_at):
                 state.status = TrackingStatus(record.status) if record.status else None
                 state.status_is_manual = record.status_is_manual and bool(record.status)

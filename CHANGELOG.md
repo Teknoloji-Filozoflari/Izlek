@@ -7,6 +7,17 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **IMDb'den içe aktarma** (Ayarlar → Veriler → İçe aktar): IMDb'nin
+  puanlar, izleme listesi ve liste CSV dosyaları okunur. Her IMDb kimliği
+  TMDb'de bir kez eşleştirilir (ilerleme çubuğu ve Vazgeç ile); eşleşmeler
+  yerel önbellekte tutulur, yeniden denemede baştan sorulmaz. Puan verdiğin
+  film ve diziler İzledim olur, IMDb puanın kişisel puanın olur, puan
+  verdiğin bölümler izlendi işaretlenir. İzleme listesi İzlenecek olur; başka
+  bir liste İzlenecekler'e ya da adını seçtiğin yeni bir listeye eklenir.
+  IMDb içe aktarma hiçbir durumu geri almaz (izlediğin bir film İzlenecek'e
+  dönmez) ve kendi puanını ya da notunu silmez. Eşleşmeyen satırlar
+  listelenir ve kopyalanabilir; oyun, podcast ve müzik videosu satırları
+  atlanır. TMDb tokenı gerekir.
 - **Otomatik yedek** (Ayarlar → Otomatik yedek, varsayılan açık): kütüphane
   her gün ya da haftada bir kendiliğinden İzlek JSON dosyasına yedeklenir;
   uygulama açıldıktan kısa süre sonra ve açık kaldıkça saatte bir bakılır.
