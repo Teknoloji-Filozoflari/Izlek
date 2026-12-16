@@ -5,6 +5,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-16
+
 ### Added
 
 - **macOS paketi**: Apple Silicon ve Intel için sürükle-bırak `.dmg`
@@ -85,6 +87,9 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   Ödüller sayfası bu durumda Ayarlar'a giden bir düğme gösterir.
 - `scripts/build_awards_snapshot.py`: aynı indirmeyi komut satırından yapar
   (paketteki dosyayı yenilemek için).
+- `scripts/install_user.py`: kaynaktan kullanıcı kurulumu ve güncellemesi için
+  sistem paketlerinden yalıtılmış sanal ortam kurar, `pip check` ve ekransız
+  açılış denemesi geçmeden etkin kurulumu değiştirmez.
 
 ### Changed
 
@@ -102,13 +107,10 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   kapanmıyor: hata pencere/bildirimle gösteriliyor ve
   `izlek/logs/startup-error.log` dosyasına yazılıyor.
 
-### Added
-
-- `scripts/install_user.py`: kaynaktan kullanıcı kurulumu ve güncellemesi için
-  sistem paketlerinden yalıtılmış sanal ortam kurar, `pip check` ve ekransız
-  açılış denemesi geçmeden etkin kurulumu değiştirmez.
-
 ## [1.1.1] - 2026-12-06
+
+1.1.1 ayrı bir GitHub sürümü olarak yayımlanmadı; değişiklikleri 1.2.0
+paketlerinde yer alır.
 
 ### Added
 
@@ -278,6 +280,7 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
+[1.2.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0
 [1.0.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.0.0

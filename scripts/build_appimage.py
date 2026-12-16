@@ -27,7 +27,7 @@ def _version() -> str:
     try:
         return version("izlek")
     except PackageNotFoundError:
-        return "1.1.1"
+        return "1.2.0"
 
 
 def _tree_files(root: Path) -> set[Path]:
