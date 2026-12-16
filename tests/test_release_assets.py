@@ -1,6 +1,7 @@
 """Release asset naming, bundle trimming and macOS packaging checks."""
 
 import runpy
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -102,6 +103,8 @@ def test_prepare_release_renames_sums_and_writes_notes(tmp_path):
     tag = f"v{version}"
     if not (PROJECT_ROOT / f"docs/release-notes/{tag}.md").is_file():
         pytest.skip("sürüm notu yok")
+    if shutil.which("git") is None or not (PROJECT_ROOT / ".git").exists():
+        pytest.skip("kaynak arşivi için git deposu gerekir")
     built = tmp_path / "built"
     built.mkdir()
     _fake_builds(built, version)

@@ -35,6 +35,7 @@ def test_pyinstaller_spec_resolves_entrypoint_and_resources(monkeypatch):
         "PYZ": lambda *args, **kwargs: None,
         "EXE": lambda *args, **kwargs: None,
         "COLLECT": lambda *args, **kwargs: None,
+        "BUNDLE": lambda *args, **kwargs: None,
     })
     assert captured["scripts"] == [str(PROJECT_ROOT / "src/izlek/__main__.py")]
     assert all(Path(source).exists() for source, _ in captured["datas"])
