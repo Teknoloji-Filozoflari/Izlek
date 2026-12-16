@@ -19,13 +19,19 @@ jobs:
   deb:
     uses: ./.github/workflows/deb.yml
 
+  rpm:
+    uses: ./.github/workflows/rpm.yml
+
   windows:
     uses: ./.github/workflows/windows.yml
 
+  macos:
+    uses: ./.github/workflows/macos.yml
+
   publish:
-    needs: [appimage, deb, windows]
+    needs: [appimage, deb, rpm, windows, macos]
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,50 +40,28 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           pattern: izlek-*
-          path: release-assets
+          path: built
           merge-multiple: true
-      - name: Validate tag and prepare source archive
-        shell: bash
-        run: |
-          set -euo pipefail
-          version=${GITHUB_REF_NAME#v}
-          project_version=$(python3 - <<'PY'
-          import tomllib
-          from pathlib import Path
-
-          data = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
-          print(data["project"]["version"])
-          PY
-          )
-          test "$version" = "$project_version"
-          test -f "docs/release-notes/${GITHUB_REF_NAME}.md"
-          git archive \
-            --format=tar.gz \
-            --prefix="izlek-${version}/" \
-            --output="release-assets/Izlek-${version}-source.tar.gz" \
-            "$GITHUB_REF_NAME"
-          sha256sum "release-assets/Izlek-${version}-source.tar.gz" \
-            > "release-assets/Izlek-${version}-source.tar.gz.sha256"
-          test -f "release-assets/Izlek-${version}-x86_64.AppImage"
-          test -f "release-assets/izlek_${version}_amd64.deb"
-          test -f "release-assets/Izlek-${version}-windows-x64-setup.exe"
-          (cd release-assets && sha256sum --check "Izlek-${version}-windows-x64-setup.exe.sha256")
-          find release-assets -maxdepth 1 -type f -print
+      - name: Validate tag and prepare release assets
+        run: >-
+          python3 scripts/prepare_release.py
+          --tag "$GITHUB_REF_NAME" --built built --out release-assets
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          notes="docs/release-notes/${GITHUB_REF_NAME}.md"
+          notes=release-assets/RELEASE_NOTES.md
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release edit "$GITHUB_REF_NAME" \
               --title "İzlek $GITHUB_REF_NAME" \
               --notes-file "$notes"
-            gh release upload "$GITHUB_REF_NAME" --clobber release-assets/*
+            gh release upload "$GITHUB_REF_NAME" --clobber release-assets/upload/*
           else
             gh release create "$GITHUB_REF_NAME" \
               --title "İzlek $GITHUB_REF_NAME" \
               --notes-file "$notes" \
-              release-assets/*
+              --latest \
+              release-assets/upload/*
           fi

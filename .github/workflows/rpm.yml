@@ -2,9 +2,10 @@ name: RPM package
 
 on:
   workflow_dispatch:
+  workflow_call:
 
 concurrency:
-  group: package-${{ github.workflow }}-${{ github.ref }}
+  group: rpm-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

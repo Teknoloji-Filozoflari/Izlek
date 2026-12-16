@@ -57,10 +57,9 @@ def test_release_version_and_artifact_names_are_consistent():
     release = (PROJECT_ROOT / ".github/workflows/release.yml").read_text(
         encoding="utf-8"
     )
-    assert "Izlek-${version}-x86_64.AppImage" in release
-    assert "izlek_${version}_amd64.deb" in release
-    assert "Izlek-${version}-source.tar.gz" in release
-    assert 'docs/release-notes/${GITHUB_REF_NAME}.md' in release
+    for job in ("appimage", "deb", "rpm", "windows", "macos"):
+        assert f"uses: ./.github/workflows/{job}.yml" in release
+    assert "scripts/prepare_release.py" in release
 
 
 def test_appimage_environment_does_not_change_xdg_storage(tmp_path, monkeypatch):
