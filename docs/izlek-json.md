@@ -47,6 +47,12 @@ kurallarına uygular:
 - **Letterboxd CSV:** dışa/içe aktarma sütunları. Çevrimdışı çalıştığı için
   `tmdbID` / `tmdb_id` sütunu zorunludur; Letterboxd yıldız puanı 1–10 kişisel
   puana çevrilir.
+- **IMDb CSV:** puanlar (`ratings.csv`), izleme listesi (`WATCHLIST.csv`) ve
+  liste dışa aktarımları. `Const` sütunundaki `tt` kimlikleri TMDb `/find` ile
+  eşleştirilir (TMDb tokenı gerekir). Puanlar İzledim + kişisel puan, izleme
+  listesi İzlenecek olur; diğer listeler İzlenecek'e veya seçilen yeni bir
+  listeye eklenir. IMDb belgesi yalnız yükselten birleştirmeyle uygulanır:
+  mevcut durum geri gitmez, yerel puan ve not silinmez.
 
 ## Import ve birleştirme
 
