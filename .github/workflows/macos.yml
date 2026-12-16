@@ -3,6 +3,12 @@ name: macOS DMG
 on:
   workflow_dispatch:
   workflow_call:
+  push:
+    branches: ["**"]
+    paths:
+      - "scripts/build_macos.py"
+      - "packaging/izlek.spec"
+      - ".github/workflows/macos.yml"
   pull_request:
     paths:
       - "scripts/build_macos.py"
