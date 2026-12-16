@@ -174,6 +174,13 @@ def test_controller_range_and_planned_toggle_and_missing_token():
         controller.close()
 
 
+def _next_frame(window):
+    swapped = []
+    window.frameSwapped.connect(lambda: swapped.append(True))
+    window.update()
+    assert _wait_for(lambda: swapped, 2000)
+
+
 def test_upcoming_page_in_the_shell(monkeypatch, tmp_path):
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     warnings = []
@@ -218,8 +225,17 @@ def test_upcoming_page_in_the_shell(monkeypatch, tmp_path):
         opened = []
         page = stack.property("currentItem")
         page.tvSelected.connect(opened.append)
-        assert _wait_for(lambda: _items(window, "upcomingOpenShow"), 2000)
-        button = _items(window, "upcomingOpenShow")[0]
+        # Coming back starts a new load, and each result or poster rebuilds the
+        # cards. Click only once that work is over and a frame has laid them out.
+        assert _wait_for(
+            lambda: not controller.busy and not controller._image_futures, 3000
+        )
+        _next_frame(window)
+        buttons = [
+            item for item in _items(window, "upcomingOpenShow") if item.isVisible()
+        ]
+        assert buttons
+        button = buttons[0]
         point = button.mapToScene(QPointF(button.width() / 2, button.height() / 2))
         QTest.mouseClick(
             window,
