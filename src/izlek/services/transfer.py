@@ -315,6 +315,26 @@ def _upgrade_tracking(state: Any, record: Any) -> None:
         state.added_at = min(state.added_at, imported_added)
 
 
+def write_private_file(target: Path, content: str) -> None:
+    """Replace ``target`` atomically with owner-only (0600) permissions."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary: Path | None = None
+    try:
+        descriptor, name = tempfile.mkstemp(
+            prefix=f".{target.name}.", dir=target.parent
+        )
+        temporary = Path(name)
+        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary.chmod(0o600)
+        os.replace(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 class TransferService:
     """Export and merge portable user data using one local transaction."""
 
@@ -521,26 +541,11 @@ class TransferService:
     def export_file(self, path: Path) -> dict[str, int | str]:
         document = self.build_export()
         target = path.with_suffix(".json") if not path.suffix else path
-        target.parent.mkdir(parents=True, exist_ok=True)
         content = (
             json.dumps(document.model_dump(mode="json"), ensure_ascii=False, indent=2)
             + "\n"
         )
-        temporary: Path | None = None
-        try:
-            descriptor, name = tempfile.mkstemp(
-                prefix=f".{target.name}.", dir=target.parent
-            )
-            temporary = Path(name)
-            with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
-                stream.write(content)
-                stream.flush()
-                os.fsync(stream.fileno())
-            temporary.chmod(0o600)
-            os.replace(temporary, target)
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
+        write_private_file(target, content)
         return {**self.summary(document), "bytes": len(content.encode("utf-8"))}
 
     def _read_bytes(self, path: Path) -> bytes:

@@ -14,6 +14,7 @@ Rectangle {
     property var transferModelController
     property var metadataModelController
     property var awardsModelController
+    property var backupModelController
     property bool editingToken: false
     property int regionComboIndex: 0
     color: Tokens.Theme.background
@@ -490,6 +491,158 @@ Rectangle {
                 }
             }
 
+            Card { objectName: "backupSettingsCard"; title: page.tr("backup.title"); visible: !!page.backupModelController
+                id: backupCard
+                readonly property var backup: page.backupModelController
+                property string restoreUrl: ""
+                property string restoreWhen: ""
+                RowLayout {
+                    Layout.fillWidth: true
+                    Label { Layout.fillWidth: true; text: page.tr("backup.help"); color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
+                    Switch {
+                        objectName: "backupEnabledSwitch"
+                        checked: !!backupCard.backup && backupCard.backup.enabled
+                        onToggled: backupCard.backup.setEnabled(checked)
+                        Accessible.name: page.tr("backup.title")
+                    }
+                }
+                Label {
+                    objectName: "backupStatus"
+                    Layout.fillWidth: true
+                    text: backupCard.backup ? backupCard.backup.statusText : ""
+                    color: backupCard.backup && backupCard.backup.enabled ? Tokens.Theme.textPrimary : Tokens.Theme.textMuted
+                    wrapMode: Text.WordWrap
+                }
+                ColumnLayout {
+                    objectName: "backupOptions"
+                    visible: !!backupCard.backup && backupCard.backup.enabled
+                    Layout.fillWidth: true
+                    spacing: Tokens.Theme.spaceSm
+                    Label { text: page.tr("backup.how_often"); color: Tokens.Theme.textSecondary }
+                    SegmentedControl {
+                        objectName: "backupIntervalControl"
+                        options: [page.tr("backup.daily"), page.tr("backup.weekly")]
+                        currentIndex: backupCard.backup && backupCard.backup.interval === "weekly" ? 1 : 0
+                        onSelected: index => backupCard.backup.setInterval(index === 1 ? "weekly" : "daily")
+                    }
+                    Label { text: page.tr("backup.how_many"); color: Tokens.Theme.textSecondary }
+                    SegmentedControl {
+                        objectName: "backupKeepControl"
+                        readonly property var choices: backupCard.backup ? backupCard.backup.keepChoices : []
+                        options: choices.map(count => page.tr("backup.keep_last").replace("{count}", count))
+                        currentIndex: backupCard.backup ? choices.indexOf(backupCard.backup.keep) : -1
+                        onSelected: index => backupCard.backup.setKeep(choices[index])
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        text: page.tr("backup.keep_hint").replace("{count}", backupCard.backup ? backupCard.backup.keep : 0)
+                        color: Tokens.Theme.textMuted
+                        wrapMode: Text.WordWrap
+                    }
+                    Label { text: page.tr("backup.folder"); color: Tokens.Theme.textSecondary }
+                    Label {
+                        objectName: "backupFolderLabel"
+                        Layout.fillWidth: true
+                        text: backupCard.backup ? backupCard.backup.folder : ""
+                        color: Tokens.Theme.textPrimary
+                        elide: Text.ElideMiddle
+                    }
+                    RowLayout {
+                        IzlekButton { objectName: "changeBackupFolderButton"; text: page.tr("backup.change_folder"); variant: "secondary"; onClicked: backupFolderDialog.open() }
+                        IzlekButton { objectName: "openBackupFolderButton"; text: page.tr("backup.open_folder"); variant: "secondary"; onClicked: backupCard.backup.openFolder() }
+                        IzlekButton { objectName: "defaultBackupFolderButton"; visible: !!backupCard.backup && backupCard.backup.customFolder; text: page.tr("backup.default_folder"); variant: "secondary"; onClicked: backupCard.backup.useDefaultFolder() }
+                    }
+                    Label { Layout.fillWidth: true; text: page.tr("backup.cloud_hint"); color: Tokens.Theme.textMuted; wrapMode: Text.WordWrap }
+                }
+                RowLayout {
+                    Layout.fillWidth: true
+                    Label { Layout.fillWidth: true; text: page.tr("backup.list_title"); color: Tokens.Theme.textPrimary }
+                    IzlekButton {
+                        objectName: "backupNowButton"
+                        text: page.tr("backup.now")
+                        enabled: !!backupCard.backup && !backupCard.backup.busy
+                        onClicked: backupCard.backup.backupNow()
+                    }
+                }
+                Label { visible: !!backupCard.backup && backupCard.backup.busy; text: page.tr("common.working"); color: Tokens.Theme.textMuted }
+                Label {
+                    objectName: "backupFeedback"
+                    visible: !!backupCard.backup && backupCard.backup.feedback.length > 0
+                    Layout.fillWidth: true
+                    text: backupCard.backup ? backupCard.backup.feedback : ""
+                    color: backupCard.backup && backupCard.backup.feedbackKind === "danger" ? Tokens.Theme.danger : Tokens.Theme.success
+                    wrapMode: Text.WordWrap
+                }
+                Label {
+                    objectName: "backupEmpty"
+                    visible: !!backupCard.backup && backupCard.backup.backups.length === 0
+                    Layout.fillWidth: true
+                    text: page.tr("backup.empty")
+                    color: Tokens.Theme.textMuted
+                    wrapMode: Text.WordWrap
+                }
+                Repeater {
+                    objectName: "backupList"
+                    model: backupCard.backup ? backupCard.backup.backups : []
+                    delegate: RowLayout {
+                        required property var modelData
+                        Layout.fillWidth: true
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+                            RowLayout {
+                                Label { text: modelData.when; color: Tokens.Theme.textPrimary }
+                                Label { visible: modelData.tag.length > 0; text: modelData.tag; color: Tokens.Theme.warning }
+                            }
+                            Label { Layout.fillWidth: true; text: modelData.detail; color: Tokens.Theme.textMuted; elide: Text.ElideRight }
+                        }
+                        IzlekButton {
+                            text: page.tr("backup.restore")
+                            variant: "secondary"
+                            Accessible.name: text + " " + modelData.when
+                            onClicked: {
+                                backupCard.restoreUrl = modelData.url
+                                backupCard.restoreWhen = modelData.when
+                            }
+                        }
+                    }
+                }
+                Rectangle {
+                    objectName: "backupRestoreConfirm"
+                    visible: backupCard.restoreUrl.length > 0
+                    Layout.fillWidth: true
+                    implicitHeight: restoreColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
+                    color: Tokens.Theme.surfaceElevated
+                    radius: Tokens.Theme.radiusMd
+                    border.color: Tokens.Theme.border
+                    ColumnLayout {
+                        id: restoreColumn
+                        anchors.fill: parent
+                        anchors.margins: Tokens.Theme.spaceMd
+                        Label { Layout.fillWidth: true; text: page.tr("backup.restore_title").replace("{when}", backupCard.restoreWhen); color: Tokens.Theme.textPrimary; wrapMode: Text.WordWrap }
+                        Label { Layout.fillWidth: true; text: page.tr("backup.restore_help"); color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
+                        RowLayout {
+                            IzlekButton {
+                                objectName: "backupShowSummaryButton"
+                                text: page.tr("backup.show_summary")
+                                onClicked: {
+                                    backupCard.backup.restore(backupCard.restoreUrl)
+                                    backupCard.restoreUrl = ""
+                                }
+                            }
+                            IzlekButton { text: page.tr("common.cancel"); variant: "secondary"; onClicked: backupCard.restoreUrl = "" }
+                        }
+                    }
+                }
+                Label {
+                    objectName: "backupRules"
+                    Layout.fillWidth: true
+                    text: page.tr("backup.rules")
+                    color: Tokens.Theme.textMuted
+                    wrapMode: Text.WordWrap
+                }
+            }
+
             Card { objectName: "awardsSettingsCard"; title: page.tr("awards.update.title"); visible: !!page.awardsModelController
                 Label { Layout.fillWidth: true; text: page.tr("awards.update.help"); color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
                 Label {
@@ -607,6 +760,12 @@ Rectangle {
         nameFilters: [page.tr("settings.filter_izlek_json")]
         defaultSuffix: "json"
         onAccepted: page.transferModelController.exportTo(selectedFile.toString())
+    }
+    FolderDialog {
+        id: backupFolderDialog
+        objectName: "backupFolderDialog"
+        title: page.tr("backup.change_folder")
+        onAccepted: page.backupModelController.setFolder(selectedFolder.toString())
     }
     FileDialog {
         id: importDialog

@@ -52,6 +52,7 @@ yayımlanan paketler aynı sürümü işaret eder.
 | **Açık / koyu tema** | Ayarlar’dan tema seçimi; ışık token’larıyla tutarlı arayüz. |
 | **İzleme kronolojisi** | `watched_at` ve yeniden izleme sayacı; film aktivitesi, son 12 ay grafiği ve son izlemeler günlüğü. |
 | **İçe aktarma** | Trakt, Letterboxd ve IMDb (puanlar, izleme listesi, listeler) içe aktarma; JSON yedek şema v4. |
+| **Otomatik yedek** | Günlük ya da haftalık JSON yedek, son 5/10/30 kopya, içe aktarmadan önce ayrı yedek ve tek tıkla geri yükleme. |
 | **Windows EXE** | Tag yayınıyla birlikte x64 kurulum paketi release’e eklenir. |
 
 Ayrıntılı kayıt: [CHANGELOG](CHANGELOG.md) · [sürüm notları](docs/release-notes/v1.1.1.md).
