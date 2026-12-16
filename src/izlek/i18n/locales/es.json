@@ -18,7 +18,8 @@
     "settings": "Ajustes",
     "awards": "Premios",
     "expand": "Expandir menú",
-    "collapse": "Contraer menú"
+    "collapse": "Contraer menú",
+    "upcoming": "Próximos"
   },
   "page": {
     "home": "Inicio",
@@ -31,7 +32,8 @@
     "tv_detail": "Detalle de serie",
     "media_detail": "Detalle de medio",
     "discover": "Inicio · Descubrir",
-    "awards": "Premios"
+    "awards": "Premios",
+    "upcoming": "Próximos episodios"
   },
   "common": {
     "back": "← Atrás",
@@ -470,5 +472,45 @@
       "failed_write": "No se pudieron guardar los datos de premios. Se conservan los datos anteriores."
     },
     "go_settings": "Ir a Ajustes"
+  },
+  "upcoming": {
+    "subtitle": "Los siguientes episodios de las series que sigues, por día.",
+    "refresh": "Actualizar",
+    "refreshing": "Actualizando desde TMDb…",
+    "checked": "Última actualización: {date}, {time}",
+    "never_checked": "Aún no actualizado",
+    "range": "{days} días",
+    "include_planned": "Mostrar también series que no he empezado",
+    "summary_episodes": "Episodios en este periodo",
+    "summary_shows": "Series",
+    "summary_next": "Siguiente",
+    "today": "Hoy",
+    "tomorrow": "Mañana",
+    "in_days": "en {count} días",
+    "date": "{day} de {month}",
+    "episode_line": "Temporada {season}, episodio {episode}",
+    "open_show": "Ver serie",
+    "announced_title": "Continuará, sin fecha aún",
+    "season_coming": "Se espera la temporada {season}",
+    "more_coming": "Se esperan episodios nuevos",
+    "empty_title": "No hay episodios nuevos en este periodo",
+    "empty_detail": "Cuando una serie que ves tenga fecha para un episodio nuevo, aparecerá aquí.",
+    "note": "Las fechas vienen de TMDb y se actualizan una vez al día. La hora de emisión puede variar según el país.",
+    "token_invalid": "El token de TMDb no es válido. Añade uno nuevo en Ajustes.",
+    "weekday": {
+      "0": "Lunes",
+      "1": "Martes",
+      "2": "Miércoles",
+      "3": "Jueves",
+      "4": "Viernes",
+      "5": "Sábado",
+      "6": "Domingo"
+    },
+    "badge": {
+      "premiere": "Empieza la temporada {season}",
+      "finale": "Final de temporada",
+      "behind": "{count} episodios atrasados",
+      "not_started": "Sin empezar"
+    }
   }
 }

@@ -7,6 +7,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Yaklaşan Bölümler** sayfası (kenar çubuğunda Diziler'in altında,
+  `Ctrl+7`): takip ettiğin dizilerin önümüzdeki 7, 30 veya 90 gün içindeki
+  bölümleri güne göre (Bugün, Yarın, gün adı) gruplanır. Kartta sezon ve
+  bölüm, izleme platformu ve "sezon başlıyor", "sezon finali", "N bölüm
+  geridesin" işaretleri görünür. İstersen başlamadığın diziler de eklenir.
+  Tarihi henüz belli olmayan, devam eden diziler ayrıca listelenir. Veri
+  TMDb'den günde bir kez arka planda yenilenir; çevrimdışıyken kayıtlı
+  tarihler gösterilir.
 - **Ödüller** sayfası (kenar çubuğunda Anasayfa'nın altında, `Ctrl+6`):
   Oscar, Altın Küre, Emmy, BAFTA, Cannes, Berlin, Venedik, Altın Portakal ve
   dünyanın öbür önemli film/dizi ödülleri. Ödül seçici bölgelere göre

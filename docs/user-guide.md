@@ -59,6 +59,12 @@ Film ve dizi detaylarındaki **Nerede İzlenir** bölümü Ayarlar'daki izleme b
 
 İlk izlenen bölüm otomatik olarak `WATCHING`, bütün bilinen yayınlanmış bölümler izlendiğinde durum `WATCHED` olur. Manuel status seçimi korunur; sonradan gelen yeni bölüm `WATCHED` durumunu sessizce değiştirmez. Ayrıntılar [durum otomasyonu kurallarında](status-automation.md).
 
+## Yaklaşan bölümler
+
+Kenar çubuğundaki **Yaklaşanlar** (`Ctrl+7`) takip ettiğin dizilerin (İzleniyor ve İzlendi; istersen İzlenecek de) önümüzdeki 7, 30 veya 90 gündeki bölümlerini güne göre gösterir. Kartta sezon ve bölüm, ilk platform (Ayarlar'daki izleme bölgesine göre) ve işaretler bulunur: sezonun ilk bölümü, sezon finali, yayınlanmış ama izlemediğin bölüm sayısı ve başlamadığın dizi. Tarihi henüz belli olmayan devam eden diziler **Devamı gelecek** altında listelenir; Ended veya Canceled durumundaki diziler sorgulanmaz.
+
+Sayfa önce yerel veritabanındaki tarihleri gösterir. Bir dizinin son kontrolü 24 saatten eskiyse TMDb'den dizinin sıradaki bölümü ve o sezonun bölüm listesi arka planda alınır; **Yenile** bunu beklemeden yapar. Kontrol bilgisi dizinin metadata'sındaki `upcoming` alanında tutulur ve detay sayfasının 24 saatlik yenileme zamanını değiştirmez. Çevrimdışıyken kayıtlı tarihler gösterilmeye devam eder.
+
 ## Favoriler
 
 Film ve dizi favorileri SQLite içindeki `user_media.favorite` alanından okunur. Detay sayfalarında ve kütüphane kartlarında kalp düğmesi kullanılır. İstatistikler sayfasında Favorilerim bölümü bulunmaz. Favori ekleme ve çıkarma takip durumunu değiştirmez; durum olmadan da favori tutulabilir.

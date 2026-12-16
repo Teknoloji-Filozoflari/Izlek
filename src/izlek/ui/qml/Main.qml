@@ -23,7 +23,7 @@ ApplicationWindow {
     // New pages go at the end so existing indexes and shortcuts stay stable.
     readonly property var pageComponents: [
         discoverPage, moviesPage, showsPage, listsPage, homePage, settingsPage,
-        awardsPage
+        awardsPage, upcomingPage
     ]
 
     function applyThemeMode() {
@@ -45,6 +45,8 @@ ApplicationWindow {
             continueController.cancelPending()
         } else if (index === 6)
             awardsController.cancelPending()
+        else if (index === 7)
+            upcomingController.cancelPending()
     }
 
     function isMovieDetail(item) {
@@ -130,6 +132,7 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+4"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(3) }
     Shortcut { sequence: "Ctrl+5"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(4) }
     Shortcut { sequence: "Ctrl+6"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(6) }
+    Shortcut { sequence: "Ctrl+7"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(7) }
     Shortcut { sequence: "Ctrl+,"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(5) }
     Shortcut {
         sequence: "Escape"
@@ -246,6 +249,17 @@ ApplicationWindow {
                     onActivated: window.navigate(2)
                 }
                 NavItem {
+                    objectName: "navUpcoming"
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
+                    label: (i18n.revision, i18n.t("nav.upcoming"))
+                    iconSource: Qt.resolvedUrl("../../resources/icons/calendar.svg")
+                    selected: window.currentIndex === 7
+                    compact: window.compactSidebar
+                    onActivated: window.navigate(7)
+                }
+                NavItem {
                     objectName: "navLists"
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
@@ -358,6 +372,15 @@ ApplicationWindow {
                 window.openMediaDetail(kind, itemId)
             }
             onSettingsRequested: window.navigate(5)
+        }
+    }
+    Component {
+        id: upcomingPage
+        UpcomingPage {
+            controller: upcomingController
+            onTvSelected: function(itemId) {
+                window.openMediaDetail("tv", itemId)
+            }
         }
     }
     Component {

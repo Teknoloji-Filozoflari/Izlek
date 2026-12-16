@@ -28,7 +28,13 @@ from izlek.services.movie_detail import _trailer_url, with_overview_fallback
 from izlek.services.provider_presentation import present_providers
 from izlek.services.tv_status import TvProgress, automatic_status
 from izlek.tmdb.client import NetworkError, TmdbClient, TMDbError
-from izlek.tmdb.models import MovieCredits, MovieVideos, TvDetail, TvSearchResults
+from izlek.tmdb.models import (
+    MovieCredits,
+    MovieVideos,
+    SeasonDetail,
+    TvDetail,
+    TvSearchResults,
+)
 
 _OPTIONAL = (
     ("credits", "tv_credits"),
@@ -52,6 +58,36 @@ def _date(value: str | None) -> date | None:
         return date.fromisoformat(value) if value else None
     except ValueError:
         return None
+
+
+def store_season_detail(
+    session: Session, media_id: int, season_number: int, detail: SeasonDetail
+) -> None:
+    """Save one fetched season and its episodes under a local TV record."""
+    season = SeasonRepository(session).upsert(
+        media_id,
+        season_number,
+        tmdb_season_id=detail.id,
+        name=detail.name,
+        overview=detail.overview,
+        poster_path=detail.poster_path,
+        air_date=_date(detail.air_date),
+        last_synced_at=utc_now(),
+    )
+    episodes = EpisodeRepository(session)
+    synced_at = utc_now()
+    for episode in detail.episodes:
+        episodes.upsert(
+            season.id,
+            episode.episode_number,
+            tmdb_episode_id=episode.id,
+            name=episode.original_name or episode.name,
+            overview=episode.overview,
+            air_date=_date(episode.air_date),
+            runtime=episode.runtime,
+            still_path=episode.still_path,
+            last_synced_at=synced_at,
+        )
 
 
 class TvDetailService:
@@ -489,30 +525,7 @@ class TvDetailService:
         with self._sessions().begin() as session:
             media = MediaRepository(session).get_by_tmdb(tv_id, MediaType.TV)
             assert media is not None
-            season = SeasonRepository(session).upsert(
-                media.id,
-                season_number,
-                tmdb_season_id=detail.id,
-                name=detail.name,
-                overview=detail.overview,
-                poster_path=detail.poster_path,
-                air_date=_date(detail.air_date),
-                last_synced_at=utc_now(),
-            )
-            episodes = EpisodeRepository(session)
-            synced_at = utc_now()
-            for episode in detail.episodes:
-                episodes.upsert(
-                    season.id,
-                    episode.episode_number,
-                    tmdb_episode_id=episode.id,
-                    name=episode.original_name or episode.name,
-                    overview=episode.overview,
-                    air_date=_date(episode.air_date),
-                    runtime=episode.runtime,
-                    still_path=episode.still_path,
-                    last_synced_at=synced_at,
-                )
+            store_season_detail(session, media.id, season_number, detail)
         return self.cached_season(tv_id, season_number) or []
 
     def season_needs_refresh(
