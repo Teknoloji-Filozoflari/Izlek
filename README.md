@@ -51,7 +51,7 @@ yayımlanan paketler aynı sürümü işaret eder.
 | **Akıllı listeler ve etiketler** | İzlenmemiş favoriler, favoriler, izleniyor, izlenecek, yüksek puanlı; kullanıcı etiketleri sanal liste olarak görünür. |
 | **Açık / koyu tema** | Ayarlar’dan tema seçimi; ışık token’larıyla tutarlı arayüz. |
 | **İzleme kronolojisi** | `watched_at` ve yeniden izleme sayacı; film aktivitesi, son 12 ay grafiği ve son izlemeler günlüğü. |
-| **İçe aktarma** | Trakt ve Letterboxd içe aktarma; JSON yedek şema v4. |
+| **İçe aktarma** | Trakt, Letterboxd ve IMDb (puanlar, izleme listesi, listeler) içe aktarma; JSON yedek şema v4. |
 | **Windows EXE** | Tag yayınıyla birlikte x64 kurulum paketi release’e eklenir. |
 
 Ayrıntılı kayıt: [CHANGELOG](CHANGELOG.md) · [sürüm notları](docs/release-notes/v1.1.1.md).
@@ -141,7 +141,7 @@ ayrıca hesap gerekmez.
 | **Yılın özeti** | Yılın saatleri, en çok izlenen dizi ve filmler, oyuncu, yönetmen ve rekorlar; kaydedilebilir paylaşım kartı. |
 | **Tema ve dil** | Koyu/açık tema; çok dilli arayüz. |
 | **Çevrimdışı** | Kayıtlı kütüphane; afiş ve arka planlar yerelde korunabilir. |
-| **Veri aktarımı** | JSON dışa/içe aktarma; Trakt / Letterboxd içe aktarma. |
+| **Veri aktarımı** | JSON dışa/içe aktarma; Trakt / Letterboxd / IMDb içe aktarma. |
 
 Normal arama kayıtlı ve izlenmiş yapımları gizler; önerilerde İzlendi
 gösterilmez. Ayrıntılar: [kullanım rehberi](docs/user-guide.md).

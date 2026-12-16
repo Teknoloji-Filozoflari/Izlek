@@ -30,6 +30,8 @@ class ExternalImport:
     document: IzlekExport
     source: str
     skipped: int = 0
+    # Extra preview facts for some sources (IMDb: file kind, unmatched titles).
+    details: Mapping[str, Any] | None = None
 
 
 def _now() -> datetime:

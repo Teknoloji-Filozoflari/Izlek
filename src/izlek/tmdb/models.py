@@ -278,3 +278,37 @@ class SeasonDetail(ApiModel):
     poster_path: str | None = None
     air_date: str | None = None
     episodes: list[Episode]
+
+
+class FindMovie(ApiModel):
+    """A movie row from ``/find`` (only the fields used by imports)."""
+
+    id: int
+    title: str = ""
+    release_date: str | None = None
+
+
+class FindTv(ApiModel):
+    """A TV show row from ``/find``."""
+
+    id: int
+    name: str = ""
+    first_air_date: str | None = None
+
+
+class FindEpisode(ApiModel):
+    """A TV episode row from ``/find``; ``show_id`` is the parent series."""
+
+    id: int
+    show_id: int
+    season_number: int
+    episode_number: int
+    name: str = ""
+
+
+class FindResults(ApiModel):
+    """TMDb ``/find/{external_id}`` response for an IMDb id."""
+
+    movie_results: list[FindMovie] = []
+    tv_results: list[FindTv] = []
+    tv_episode_results: list[FindEpisode] = []
