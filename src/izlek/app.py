@@ -15,6 +15,7 @@ from izlek.db.engine import initialize_database
 from izlek.metadata.registry import MetadataClientRegistry
 from izlek.metadata.settings import MetadataSettings
 from izlek.ui.controllers.awards_controller import AwardsController
+from izlek.ui.controllers.backup_controller import BackupController
 from izlek.ui.controllers.cache_controller import CacheController
 from izlek.ui.controllers.continue_watching_controller import ContinueWatchingController
 from izlek.ui.controllers.custom_lists_controller import CustomListsController
@@ -60,6 +61,7 @@ def create_application(
     discover_controller: DiscoverController | None = None,
     statistics_controller: StatisticsController | None = None,
     transfer_controller: TransferController | None = None,
+    backup_controller: BackupController | None = None,
     cache_controller: CacheController | None = None,
     quick_library_controller: QuickLibraryController | None = None,
     personal_media_controller: PersonalMediaController | None = None,
@@ -207,6 +209,18 @@ def create_application(
         transfer.dataImported.connect(shows.refresh)
         transfer.dataImported.connect(search.refresh_visibility)
         application.aboutToQuit.connect(transfer.close)
+        backup = backup_controller or BackupController(
+            settings=settings, start_timers=not gallery, parent=engine
+        )
+        if backup.parent() is None:
+            backup.setParent(engine)
+        engine.rootContext().setContextProperty("backupController", backup)
+        if not gallery:
+            transfer.set_before_import(backup.backup_before_import)
+        transfer.dataImported.connect(backup.refresh)
+        backup.restoreRequested.connect(transfer.previewImport)
+        locale.localeChanged.connect(backup.refresh)
+        application.aboutToQuit.connect(backup.close)
         cache = cache_controller or CacheController(parent=engine)
         if cache.parent() is None:
             cache.setParent(engine)

@@ -7,6 +7,16 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Otomatik yedek** (Ayarlar → Otomatik yedek, varsayılan açık): kütüphane
+  her gün ya da haftada bir kendiliğinden İzlek JSON dosyasına yedeklenir;
+  uygulama açıldıktan kısa süre sonra ve açık kaldıkça saatte bir bakılır.
+  Son 5, 10 (varsayılan) ya da 30 yedek tutulur. Klasör varsayılan olarak
+  veri dizinindeki `yedekler`; değiştirilebilir ve açılabilir. Kütüphane
+  değişmediyse yeni dosya yazılmaz, son yedeğin tarihi güncellenir. Her
+  içe aktarmadan hemen önce ayrı bir yedek alınır (sayıya dahil değil, en
+  yeni 3'ü tutulur); yedek alınamazsa içe aktarma yapılmaz. **Şimdi yedekle**
+  ve son yedekler listesinden **Geri yükle** (önce özet, sonra birleştirme)
+  eklendi. Yalnız İzlek'in yazdığı `izlek-yedek-*.json` dosyaları silinir.
 - **Kişiler** sayfası (kenar çubuğunda, `Ctrl+9`): sevdiğin oyuncu ve
   yönetmenleri takip et. Kartta kaç yapımını izlediğin ve sıradaki ya da
   yeni çıkan yapımı görünür; **Takip ettiklerinden yeni** şeridi yaklaşan ve

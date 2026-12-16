@@ -464,6 +464,7 @@ ApplicationWindow {
             transferModelController: transferController
             metadataModelController: metadataSettingsController
             awardsModelController: awardsController
+            backupModelController: backupController
         }
     }
     Component {
