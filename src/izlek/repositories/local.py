@@ -8,6 +8,7 @@ from izlek.db.models import (
     CustomListItem,
     Episode,
     EpisodeProgress,
+    FollowedPerson,
     MediaItem,
     MediaTag,
     MediaType,
@@ -352,6 +353,13 @@ class TransferRepository:
         return list(
             self.session.scalars(
                 select(MediaTag).order_by(MediaTag.tag_id, MediaTag.media_id)
+            )
+        )
+
+    def followed_people(self) -> list[FollowedPerson]:
+        return list(
+            self.session.scalars(
+                select(FollowedPerson).order_by(FollowedPerson.tmdb_id)
             )
         )
 

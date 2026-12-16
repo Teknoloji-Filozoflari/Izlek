@@ -156,6 +156,7 @@ def test_export_import_round_trip_preserves_equivalent_user_state(tmp_path):
             "favorites",
             "lists",
             "tags",
+            "followed_people",
         }
         assert payload["schema_version"] == 5
         assert "export-edilmemeli" not in raw
@@ -178,6 +179,7 @@ def test_export_import_round_trip_preserves_equivalent_user_state(tmp_path):
             "tags_created": 0,
             "tags_merged": 0,
             "tag_items_added": 0,
+            "people_followed": 0,
             "skipped": 0,
             "metadata_skipped": 0,
         }
@@ -507,6 +509,48 @@ def test_universe_flag_round_trips_and_merges(tmp_path):
             rows = session.scalars(select(CustomList).order_by(CustomList.name)).all()
             assert {row.name: row.is_universe for row in rows}["Benim evrenim"] is True
             assert [row.name for row in rows if row.is_universe] == ["Benim evrenim"]
+    finally:
+        source.close()
+        target.close()
+        source_engine.dispose()
+        target_engine.dispose()
+
+
+def test_followed_people_round_trip_without_credits(tmp_path):
+    from izlek.db.models import FollowedPerson
+
+    source_engine = initialize_database(tmp_path / "source.sqlite3")
+    target_engine = initialize_database(tmp_path / "target.sqlite3")
+    source_factory = create_session_factory(source_engine)
+    target_factory = create_session_factory(target_engine)
+    with source_factory.begin() as session:
+        session.add(FollowedPerson(
+            tmdb_id=137427, name="Denis Villeneuve", role="director",
+            profile_path="/dv.jpg",
+            credits={"language": "tr-TR", "works": [{"kind": "movie", "id": 1}]},
+        ))
+        session.add(FollowedPerson(tmdb_id=7, name="Florence Pugh", role="actor"))
+    with target_factory.begin() as session:
+        session.add(FollowedPerson(tmdb_id=7, name="Florence Pugh", role="actor"))
+    source = TransferService(source_factory)
+    target = TransferService(target_factory)
+    export_path = tmp_path / "people.json"
+    try:
+        source.export_file(export_path)
+        payload = json.loads(export_path.read_text(encoding="utf-8"))
+        people = {row["tmdb_id"]: row for row in payload["followed_people"]}
+        assert people[137427]["role"] == "director"
+        assert "credits" not in people[137427]
+
+        assert target.import_file(export_path)["people_followed"] == 1
+        assert target.import_file(export_path)["people_followed"] == 0
+        with target_factory() as session:
+            imported = session.get(FollowedPerson, 137427)
+            assert imported.profile_path == "/dv.jpg"
+            assert imported.credits is None
+            assert session.scalar(
+                select(func.count()).select_from(FollowedPerson)
+            ) == 2
     finally:
         source.close()
         target.close()

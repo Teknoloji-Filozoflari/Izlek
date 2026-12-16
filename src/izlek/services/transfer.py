@@ -15,7 +15,13 @@ from sqlalchemy import Engine
 from sqlalchemy.orm import Session, sessionmaker
 
 from izlek.db.engine import create_session_factory, initialize_database
-from izlek.db.models import MediaTag, MediaType, TrackingStatus
+from izlek.db.models import (
+    FollowedPerson,
+    MediaTag,
+    MediaType,
+    TrackingStatus,
+    utc_now,
+)
 from izlek.repositories.local import (
     CustomListRepository,
     EpisodeRepository,
@@ -296,6 +302,7 @@ class TransferService:
             list_item_rows = records.list_items()
             tag_rows = records.tags()
             tag_item_rows = records.tag_items()
+            people_rows = records.followed_people()
 
             media_by_id = {item.id: item for item in media_rows}
             seasons_by_id = {item.id: item for item in season_rows}
@@ -436,6 +443,16 @@ class TransferService:
                 }
                 for tag in tag_rows
             ]
+            followed_people = [
+                {
+                    "tmdb_id": person.tmdb_id,
+                    "name": person.name,
+                    "role": person.role,
+                    "profile_path": person.profile_path,
+                    "followed_at": _aware(person.followed_at),
+                }
+                for person in people_rows
+            ]
 
         return IzlekExport.model_validate(
             {
@@ -448,6 +465,7 @@ class TransferService:
                 "favorites": favorites,
                 "lists": lists,
                 "tags": tags,
+                "followed_people": followed_people,
             }
         )
 
@@ -584,6 +602,7 @@ class TransferService:
             "tags_created": 0,
             "tags_merged": 0,
             "tag_items_added": 0,
+            "people_followed": 0,
             "skipped": parsed.skipped,
             "metadata_skipped": metadata_skipped,
         }
@@ -823,6 +842,19 @@ class TransferService:
                 link = tag_repo.attach(tag.id, media.id)
                 link.added_at = _naive(member_data.added_at) or link.added_at
                 report["tag_items_added"] += 1
+
+        for record in document.followed_people:
+            # Credits are not exported; the People page fetches them again.
+            if session.get(FollowedPerson, record.tmdb_id) is not None:
+                continue
+            session.add(FollowedPerson(
+                tmdb_id=record.tmdb_id,
+                name=record.name,
+                role=record.role,
+                profile_path=record.profile_path,
+                followed_at=_naive(record.followed_at) or utc_now(),
+            ))
+            report["people_followed"] += 1
 
         session.flush()
 

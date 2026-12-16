@@ -19,6 +19,7 @@
     "awards": "Baýraklar",
     "expand": "Menýuny giňelt",
     "collapse": "Menýuny daralt",
+    "people": "Adamlar",
     "series": "Seriýalar",
     "upcoming": "Ýakyndakylar"
   },
@@ -479,6 +480,61 @@
       "failed_write": "Baýrak maglumatyny ýazdyryp bolmady. Öňki maglumat saklanýar."
     },
     "go_settings": "Sazlamalara geç"
+  },
+  "people": {
+    "title": "Adamlar",
+    "subtitle": "Yzarlaýan aktýorlaryňyzyň we režissýorlaryňyzyň täze we görmedik işleri.",
+    "tab": {
+      "following": "Yzarlaýanlarym",
+      "suggested": "Saňa teklipler"
+    },
+    "refreshing": "TMDb-den täzelenýär…",
+    "date": "{day} {month} {year}",
+    "soon": "Senesi belli däl",
+    "role": {
+      "actor": "Aktýor",
+      "director": "Režissýor"
+    },
+    "kind": {
+      "movie": "Film",
+      "tv": "Serial"
+    },
+    "progress": "{watched}/{total} göräldi",
+    "line": {
+      "coming": "Täze: {title}, {date}",
+      "next": "Görmediň: {title}",
+      "all_watched": "Hemmesini gördüň",
+      "loading": "Işleri ýüklenýär…",
+      "nothing": "Heniz iş tapylmady"
+    },
+    "row_coming": "{date} çykýar",
+    "news_title": "Yzarlaýanlaryňdan täze",
+    "news_coming": "{date} çykýar",
+    "news_out": "{date} çykdy",
+    "suggest_reason": "Gören {count} işiňde bar: {titles}",
+    "suggest_hint": "Görenleriňden saýlandy. Diňe jikme-jigini açan işleriň hasaba alynýar.",
+    "follow": "Yzarla",
+    "following": "Yzarlanýar",
+    "unfollow": "Yzarlamagy bes et",
+    "follow_a11y": "{name} yzarla",
+    "unfollow_a11y": "{name} yzarlamagy bes et",
+    "add": "+ Görüljek",
+    "added": "Sanawyňda",
+    "mark": "Gördüm",
+    "marked": "Göräldi",
+    "mark_a11y": "{title} görüldi diýip belle",
+    "unmark_a11y": "{title} görüldi bellik aýyr",
+    "filter": {
+      "all": "Hemmesi",
+      "unwatched": "Görmediklerim",
+      "upcoming": "Ýakynda"
+    },
+    "empty_title": "Heniz hiç kimi yzarlaňok",
+    "empty_body": "Filmiň sahypasynda režissýoryň ýanyndaky ýa-da Açyş bölümindäki adam gözlegindäki Yzarla düwmesi bilen başla.",
+    "empty_suggested": "Teklip üçin iň az 3 işde duş gelen biri gerek. Birnäçe işiň jikme-jigini açanyňda bu ýer dolar.",
+    "empty_filter": "Bu süzgüçde iş ýok.",
+    "token_invalid": "TMDb açary nädogry. Sazlamalardan täze açar girizip bilersiň.",
+    "directors": "Režissýor"
   },
   "franchises": {
     "title": "Seriýalar we älemler",

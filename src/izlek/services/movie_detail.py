@@ -248,6 +248,7 @@ class MovieDetailService:
                     "collectionName": "",
                     "cast": [],
                     "directors": [],
+                    "directorPeople": [],
                     "companies": [],
                     "countries": [],
                     "providers": {},
@@ -381,10 +382,16 @@ class MovieDetailService:
         cast = sorted(
             credits.get("cast", []), key=lambda member: member.get("order", 0)
         )
-        directors = [
-            member["name"] for member in credits.get("crew", [])
+        director_people = [
+            {
+                "id": member.get("id", 0),
+                "name": member["name"],
+                "profilePath": member.get("profile_path") or "",
+            }
+            for member in credits.get("crew", [])
             if member.get("job") == "Director"
         ]
+        directors = [member["name"] for member in director_people]
         collection = detail.belongs_to_collection
         return {
             "id": detail.id,
@@ -410,6 +417,7 @@ class MovieDetailService:
                 for member in cast[:12]
             ],
             "directors": directors,
+            "directorPeople": director_people,
             "companies": [company.name for company in detail.production_companies],
             "countries": [country.name for country in detail.production_countries],
             "providers": groups,

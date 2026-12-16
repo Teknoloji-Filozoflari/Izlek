@@ -17,7 +17,14 @@ class DirectorSearchService:
         people = sorted(
             people, key=lambda person: person.known_for_department != department
         )
-        return [{"id": person.id, "name": person.name} for person in people]
+        return [
+            {
+                "id": person.id,
+                "name": person.name,
+                "profilePath": person.profile_path or "",
+            }
+            for person in people
+        ]
 
     def works(
         self, person_id: int, kind: str, role: str = "director"

@@ -145,6 +145,22 @@ Liste satırlarında **İzlendi**, **İzleniyor**, **İzlenecek** veya
 kayıtlar İzlenmedi olarak gösterilir. Durumu detay ekranında değiştirdikten
 sonra listene döndüğünde etiket güncellenir.
 
+## Kişiler
+
+Kenar çubuğundaki **Kişiler** (`Ctrl+9`) takip ettiğin oyuncu ve yönetmenleri
+toplar. Takip etmek için oyuncu ya da yönetmen sonuçlarındaki, veya film
+detayında yönetmenin yanındaki **Takip et** düğmesine bas.
+
+- Her kartta kaç yapımını izlediğin ve sıradaki izlenmemiş ya da yaklaşan
+  yapımı yazar.
+- **Takip ettiklerinden yeni** şeridi, son 90 günde çıkan ve yaklaşan
+  yapımları gösterir; **+ İzlenecek** ile listene ekleyebilirsin.
+- Kişiye tıklayınca filmografisi açılır. **Tümü / İzlemediklerim / Yakında**
+  süzgeçleri arasında geç; filmleri **İzledim** ile işaretle.
+- **Önerilenler** sekmesi, izlediğin yapımlarda en az üç kez geçen kişileri
+  önerir. Bu sayım yalnızca detayı bir kez açılmış yapımlara bakar.
+- Filmografiler üç günde bir veya dil değişince TMDb'den yenilenir.
+  Takip listesi JSON yedeğine dahildir.
 ## Seriler ve evrenler
 
 Sol menüdeki **Seriler** sayfası (`Ctrl+8`) iki sekmeden oluşur.

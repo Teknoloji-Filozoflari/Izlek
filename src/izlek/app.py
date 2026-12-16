@@ -25,6 +25,7 @@ from izlek.ui.controllers.locale_controller import LocaleController
 from izlek.ui.controllers.metadata_settings_controller import MetadataSettingsController
 from izlek.ui.controllers.movie_detail_controller import MovieDetailController
 from izlek.ui.controllers.movie_library_controller import MovieLibraryController
+from izlek.ui.controllers.people_controller import PeopleController
 from izlek.ui.controllers.personal_media_controller import PersonalMediaController
 from izlek.ui.controllers.quick_library_controller import QuickLibraryController
 from izlek.ui.controllers.search_controller import SearchController
@@ -70,6 +71,7 @@ def create_application(
     awards_controller: AwardsController | None = None,
     franchises_controller: FranchisesController | None = None,
     upcoming_controller: UpcomingController | None = None,
+    people_controller: PeopleController | None = None,
     sidebar_controller: SidebarController | None = None,
     year_review_controller: YearReviewController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
@@ -318,6 +320,27 @@ def create_application(
         locale.localeChanged.connect(year_review.refresh_locale)
         transfer.dataImported.connect(year_review.refresh)
         application.aboutToQuit.connect(year_review.close)
+        people = people_controller or PeopleController(parent=engine)
+        if people.parent() is None:
+            people.setParent(engine)
+        engine.rootContext().setContextProperty("peopleController", people)
+        controller.tokenSaved.connect(people.refresh_token)
+        locale.localeChanged.connect(people.refresh_locale)
+        # Library changes only change watched marks: read local data again.
+        transfer.dataImported.connect(people.reload)
+        quick_library.libraryAdded.connect(people.reload)
+        continuing.progressSaved.connect(people.reload)
+        for source in (library, shows, movie, tv):
+            source.libraryChanged.connect(people.reload)
+        people.libraryChanged.connect(search.refresh_visibility)
+        people.libraryChanged.connect(quick_library.refresh)
+        people.libraryChanged.connect(cache.refresh)
+        people.libraryChanged.connect(awards.refresh)
+        for local_controller in (
+            library, shows, statistics, custom_lists, favorites, continuing,
+        ):
+            people.libraryChanged.connect(local_controller.refresh)
+        application.aboutToQuit.connect(people.close)
         engine.rootContext().setContextProperty("appVersion", __version__)
     qml_file = _GALLERY_QML if gallery else _MAIN_QML
     engine.load(QUrl.fromLocalFile(str(qml_file)))

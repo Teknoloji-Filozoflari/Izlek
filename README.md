@@ -128,6 +128,7 @@ ayrıca hesap gerekmez.
 | **Kaldığın bölüm** | Bölümleri işaretle, sezon ilerlemesini gör; Devam Et kartlarından sürdür. |
 | **Keşfet ve ara** | Popüler içerikleri filtrele; film, dizi, oyuncu veya yönetmen ara (`Ctrl+K`). |
 | **Oyuncu / yönetmen** | Yapımlara git; Yeni keşifler veya Tüm yapımları arasında geç. |
+| **Kişileri takip et** | Oyuncu ve yönetmenleri takip et; kaçını izlediğini, yeni ve yaklaşan yapımlarını Kişiler sayfasında gör (`Ctrl+9`). |
 | **Detay ve sağlayıcılar** | Fragman, öneriler ve bölgesel izleme seçenekleri (gruplu). |
 | **Özel + akıllı listeler** | Afişli çoklu ekleme, sürükleyerek sıra; akıllı listeler ve etiketler. |
 | **Seriler ve evrenler** | Kütüphanendeki filmlerin serilerinde kaç tanesini izlediğini ve sıradakini gör; MCU, Orta Dünya ve Büyücülük Dünyası çıkış veya hikâye sırasıyla; kendi evrenini listeden kur (`Ctrl+8`). |

@@ -7,6 +7,16 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Kişiler** sayfası (kenar çubuğunda, `Ctrl+9`): sevdiğin oyuncu ve
+  yönetmenleri takip et. Kartta kaç yapımını izlediğin ve sıradaki ya da
+  yeni çıkan yapımı görünür; **Takip ettiklerinden yeni** şeridi yaklaşan ve
+  son 90 günde çıkan yapımları toplar. Kişiye tıklayınca filmografisi
+  Tümü / İzlemediklerim / Yakında süzgeçleriyle açılır; filmler buradan
+  izlendi işaretlenir, her yapım İzlenecek listesine eklenir.
+- **Takip et** düğmesi oyuncu/yönetmen sonuçlarında ve film detayındaki
+  yönetmenin yanında. Önerilenler sekmesi izlediklerinde en az üç kez geçen
+  kişileri önerir. Takip listesi JSON yedeğine yazılır ve geri yüklenir.
+
 - **Seriler ve evrenler** sayfası (`Ctrl+8`): kütüphanendeki filmlerin
   TMDb serileri kendiliğinden toplanır; her kartta kaç tanesini izlediğin,
   sıradaki film ve yaklaşan parçalar görünür. **Evrenler** sekmesinde MCU,

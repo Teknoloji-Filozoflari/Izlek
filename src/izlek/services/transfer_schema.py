@@ -170,6 +170,14 @@ class TagExport(TransferModel):
         return value
 
 
+class FollowedPersonExport(TransferModel):
+    tmdb_id: int = Field(gt=0, le=_SQLITE_MAX_INT)
+    name: str = Field(min_length=1, max_length=300)
+    role: Literal["actor", "director"]
+    profile_path: str | None = Field(default=None, max_length=500)
+    followed_at: datetime
+
+
 class IzlekExport(TransferModel):
     schema_version: Literal[SCHEMA_VERSION]
     exported_at: datetime
@@ -180,6 +188,7 @@ class IzlekExport(TransferModel):
     favorites: list[MediaRef]
     lists: list[CustomListExport]
     tags: list[TagExport] = Field(default_factory=list)
+    followed_people: list[FollowedPersonExport] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_references(self) -> Self:

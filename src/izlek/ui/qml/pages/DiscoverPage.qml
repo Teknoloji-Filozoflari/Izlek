@@ -15,6 +15,8 @@ Rectangle {
     property bool restoringPerson: false
     readonly property bool personMode: searchMode !== "title"
     readonly property bool directorMode: searchMode === "director"
+    // Follow buttons need the People page's controller; galleries may run without it.
+    property var followController: typeof peopleController !== "undefined" ? peopleController : null
     readonly property bool choosingPerson: personMode && !searchModelController.selectedPerson.id
     readonly property bool searching: personMode || searchInput.text.trim().length > 0
     readonly property var displayedItems: searching
@@ -77,13 +79,17 @@ Rectangle {
     }
 
     function showActor(personId, name, kind) {
+        showPerson(personId, name, kind, "actor")
+    }
+
+    function showPerson(personId, name, kind, role) {
         restoringPerson = true
-        searchMode = "actor"
+        searchMode = role === "director" ? "director" : "actor"
         mediaSelector.currentIndex = kind === "tv" ? 1 : 0
         searchInput.text = name
         restoringPerson = false
         searchDebounce.stop()
-        searchModelController.openActor(personId, name, kind)
+        searchModelController.openPerson(personId, name, kind, searchMode)
     }
 
     function focusSearch() { searchInput.forceActiveFocus() }
@@ -318,6 +324,23 @@ Rectangle {
                         text: (page.searchModelController.selectedPerson.name || "") + (page.directorMode ? " · Yönetmen" : " · Oyuncu")
                         color: Tokens.Theme.textPrimary
                         elide: Text.ElideRight
+                    }
+                    IzlekButton {
+                        id: followPersonButton
+                        objectName: "followPersonButton"
+                        readonly property var person: page.searchModelController.selectedPerson
+                        readonly property bool following: !!page.followController
+                            && (page.followController.followedIds || []).indexOf(person.id || 0) >= 0
+                        visible: !!page.followController && !!person.id
+                        text: following ? "✓ " + (i18n.revision, i18n.t("people.following"))
+                                        : (i18n.revision, i18n.t("people.follow"))
+                        variant: following ? "secondary" : "primary"
+                        Accessible.name: following ? i18n.tf("people.unfollow_a11y", person.name || "")
+                                                   : i18n.tf("people.follow_a11y", person.name || "")
+                        onClicked: following ? page.followController.unfollow(person.id)
+                                             : page.followController.follow(person.id, person.name,
+                                                                       page.directorMode ? "director" : "actor",
+                                                                       person.profilePath || "")
                     }
                     IzlekButton {
                         objectName: "changeDirectorButton"
