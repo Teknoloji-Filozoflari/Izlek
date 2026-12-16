@@ -228,3 +228,24 @@ Import öncesinde dosya doğrulanır ve medya/liste özeti gösterilir. Aynı TM
 ## Meta veri kaynakları ve izleme bölgesi
 
 **Ayarlar → İzleme bölgesi** Nerede İzlenir verisinin ülke kodunu seçer (varsayılan Türkiye). **Ayarlar → Meta veri kaynakları** TMDb'yi varsayılan katalog olarak tutar; Trakt, TVmaze ve OMDb isteğe bağlıdır. Her kaynakta yalnız uygulamanın ihtiyaç duyduğu yetenekler (arama, keşfet, detay, sezon, kişi, görsel, fragman, sağlayıcı, başlık zenginleştirme) açılıp kapatılabilir. OMDb yalnızca kişisel / ticari olmayan kullanım onayıyla etkinleştirilir. Ayrıntılar [METADATA_SOURCES.md](METADATA_SOURCES.md) belgesindedir.
+
+## Verilerin nerede?
+
+| Veri | Varsayılan konum (Linux, macOS) |
+| --- | --- |
+| Kütüphane, listeler, ilerleme, puan/not, etiketler, sıralar | `~/.local/share/izlek/izlek.sqlite3` |
+| Pencere / tema ayarları | `~/.config/izlek/window.ini` |
+| Meta veri kaynağı ayarları | `~/.config/izlek/metadata-sources.json` |
+| İndirilen görseller | `~/.cache/izlek/images` |
+| Loglar | `~/.local/state/izlek/logs` |
+
+`XDG_*` değişkenleri tanımlıysa ilgili dizinler kullanılır. Snap yolları
+[Snap rehberinde](../snap/README.md). Windows'ta ayarlar `%APPDATA%\izlek`,
+veri `%LOCALAPPDATA%\izlek` altındadır; EXE kaldırma kişisel klasörleri
+silmez.
+
+Token önce sistem anahtarlığında tutulur; yoksa `~/.config/izlek/tmdb-token`
+dosyasına yalnız kullanıcıya açık izinlerle yazılır. Token veritabanına,
+loglara ve JSON dışa aktarmaya girmez. Kişisel takip verisi bir İzlek
+sunucusuna gönderilmez; arama ve meta veri istekleri seçili sağlayıcılara
+gider.
