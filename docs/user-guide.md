@@ -145,6 +145,26 @@ Liste satırlarında **İzlendi**, **İzleniyor**, **İzlenecek** veya
 kayıtlar İzlenmedi olarak gösterilir. Durumu detay ekranında değiştirdikten
 sonra listene döndüğünde etiket güncellenir.
 
+## Yılın özeti
+
+**İstatistikler** sayfasının üstündeki "2026 özetin hazır" kartında **Özeti
+aç** düğmesi yılın özetini açar. Ocak ayı boyunca kart bir önceki yılı
+gösterir. Sayfanın üstünden kayıtlı başka bir yılı seçebilirsin.
+
+Özet yalnızca bilgisayarındaki kayıtlardan hesaplanır: izleme tarihi o yıla
+düşen filmler ve bölümler sayılır. Tarihleri bilgisayarının saat dilimine
+göre gruplanır. Süresi bilinmeyen yapımlar saatlere eklenmez; izleme tarihi
+olmayan kayıtlar hiç sayılmaz. İkisi de sayfanın altında yazılır. En çok
+izlenen oyuncu ve yönetmen, detayını en az bir kez açtığın yapımların
+oyuncu bilgisinden gelir ve en az iki yapımda görünen kişi gösterilir;
+yönetmen yalnızca filmlerden sayılır.
+
+**Paylaşım kartı** düğmesi yılın kartını gösterir. Kart dikey (4:5,
+1080×1350) ya da hikâye (9:16, 1080×1920) boyutunda olabilir. **Resim olarak
+kaydet** kartı Resimler klasörüne `izlek-2026.png` adıyla yazar (aynı adda
+dosya varsa sonuna sayı eklenir). **Panoya kopyala** kartı panoya koyar.
+Kart hiçbir yere kendiliğinden gönderilmez.
+
 ## İçe ve dışa aktarma
 
 **Ayarlar → Görünüm** bölümünden koyu veya açık temayı seçebilirsin; tercih

@@ -99,6 +99,12 @@ ApplicationWindow {
         contentStack.currentItem.showActor(personId, name, kind)
     }
 
+    function openYearReview() {
+        if (contentStack.currentItem && contentStack.currentItem.objectName === "yearReviewPage")
+            return
+        contentStack.push(yearReviewPage, {}, StackView.Immediate)
+    }
+
     function goBack() {
         if (globalSearch.visible) {
             globalSearch.close()
@@ -323,6 +329,16 @@ ApplicationWindow {
         id: homePage
         HomePage {
             statisticsModelController: statisticsController
+            yearModelController: yearReviewController
+            onYearReviewRequested: window.openYearReview()
+        }
+    }
+    Component {
+        id: yearReviewPage
+        YearReviewPage {
+            objectName: "yearReviewPage"
+            controller: yearReviewController
+            onBackRequested: window.goBack()
         }
     }
     Component {

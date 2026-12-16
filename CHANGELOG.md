@@ -7,6 +7,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ### Added
 
+- **Yılın özeti** (İstatistikler'in üstündeki "2026 özetin hazır" kartından
+  açılır): seçilen yılın toplam saati, film, bölüm ve dizi sayıları, ay ay
+  grafik, en çok izlenen diziler, en yüksek puanlı filmler, yılın ilk ve son
+  filmi, türler, en çok izlenen oyuncu ve yönetmen ile en uzun maraton, üst
+  üste izlenen günler ve farklı diller. Her şey yerel veriden hesaplanır;
+  izleme tarihi olmayan kayıtlar sayılmaz ve bu açıkça yazılır. **Paylaşım
+  kartı** dikey (4:5) veya hikâye (9:16) boyutunda PNG olarak Resimler
+  klasörüne kaydedilir ya da panoya kopyalanır; hiçbir yere gönderilmez.
 - **Yaklaşan Bölümler** sayfası (kenar çubuğunda Diziler'in altında,
   `Ctrl+7`): takip ettiğin dizilerin önümüzdeki 7, 30 veya 90 gün içindeki
   bölümleri güne göre (Bugün, Yarın, gün adı) gruplanır. Kartta sezon ve
