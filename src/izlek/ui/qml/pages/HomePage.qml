@@ -8,9 +8,13 @@ Rectangle {
     id: page
     property string pageTitle: (i18n.revision, i18n.t("page.statistics"))
     property var statisticsModelController
+    property var yearModelController
+    signal yearReviewRequested()
     color: Tokens.Theme.background
     function refreshDashboard() {
         statisticsModelController.refresh()
+        if (yearModelController)
+            yearModelController.refresh()
     }
     Component.onCompleted: refreshDashboard()
     onVisibleChanged: { if (visible) refreshDashboard() }
@@ -23,6 +27,38 @@ Rectangle {
             width: parent.width
             spacing: Tokens.Theme.spaceLg
             Label { text: page.pageTitle; color: Tokens.Theme.textPrimary; font.pixelSize: Tokens.Theme.textHeading; font.weight: Tokens.Theme.weightDemiBold }
+            Rectangle {
+                id: yearBanner
+                objectName: "yearReviewBanner"
+                readonly property var banner: page.yearModelController ? page.yearModelController.banner : ({})
+                visible: !!banner.visible
+                Layout.fillWidth: true
+                implicitHeight: bannerRow.implicitHeight + 2 * Tokens.Theme.spaceMd
+                radius: Tokens.Theme.radiusMd
+                border.color: Tokens.Theme.accent
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: Tokens.Theme.accentSurface }
+                    GradientStop { position: 1; color: Tokens.Theme.surfaceElevated }
+                }
+                RowLayout {
+                    id: bannerRow
+                    anchors.fill: parent
+                    anchors.margins: Tokens.Theme.spaceMd
+                    spacing: Tokens.Theme.spaceMd
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 2
+                        Label { Layout.fillWidth: true; text: yearBanner.banner.title || ""; color: Tokens.Theme.textPrimary; font.pixelSize: Tokens.Theme.textBody + 2; font.weight: Tokens.Theme.weightDemiBold; elide: Text.ElideRight }
+                        Label { Layout.fillWidth: true; text: yearBanner.banner.detail || ""; color: Tokens.Theme.textSecondary; elide: Text.ElideRight }
+                    }
+                    IzlekButton {
+                        objectName: "yearReviewOpen"
+                        text: (i18n.revision, i18n.t("year_review.banner_open"))
+                        onClicked: page.yearReviewRequested()
+                    }
+                }
+            }
             BusyIndicator { visible: statisticsModelController.busy; running: visible }
             Label { visible: !!statisticsModelController.error; text: statisticsModelController.error; color: Tokens.Theme.textSecondary }
             StatisticsPanel {

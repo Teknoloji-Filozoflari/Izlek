@@ -215,7 +215,7 @@ def test_series_page_in_the_shell(monkeypatch, tmp_path):
         )
         QTest.keyClick(window, Qt.Key.Key_8, Qt.KeyboardModifier.ControlModifier)
         application.processEvents()
-        assert window.property("currentIndex") == 7
+        assert window.property("currentIndex") == 8
         assert _wait_for(lambda: len(_items(window, "seriesGrid")) == 1, 2000)
         grid = _items(window, "seriesGrid")[0]
         assert _wait_for(lambda: len(grid.childItems()) >= 2, 3000)
