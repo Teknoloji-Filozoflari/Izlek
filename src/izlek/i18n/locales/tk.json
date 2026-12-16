@@ -19,6 +19,7 @@
     "awards": "Baýraklar",
     "expand": "Menýuny giňelt",
     "collapse": "Menýuny daralt",
+    "series": "Seriýalar",
     "upcoming": "Ýakyndakylar"
   },
   "page": {
@@ -296,7 +297,12 @@
     "saved": "Ýatda saklandy.",
     "add_collection_list": "Add series / collection to list",
     "collection_added": "Added {added}/{total} movies to «{name}».",
-    "collection_failed": "Could not add the collection to a list."
+    "collection_failed": "Could not add the collection to a list.",
+    "series_line": "{name} · {total} eserden {watched} sanysyna seretdiň",
+    "series_next": "Indiki: {title}",
+    "series_coming": "Indiki: {title}, {date} çykýar",
+    "series_done": "Seriýanyň hemmesine seretdiň",
+    "series_open": "Seriýany aç"
   },
   "search": {
     "placeholder": "Film ýa-da serial gözle",
@@ -473,6 +479,72 @@
       "failed_write": "Baýrak maglumatyny ýazdyryp bolmady. Öňki maglumat saklanýar."
     },
     "go_settings": "Sazlamalara geç"
+  },
+  "franchises": {
+    "title": "Seriýalar we älemler",
+    "subtitle": "Film seriýalarynda we uly älemlerde nirede galandygyňy gör.",
+    "tab": {
+      "series": "Seriýalar",
+      "universes": "Älemler"
+    },
+    "filter": {
+      "active": "Dowam edýänler",
+      "new": "Başlamadyklarym",
+      "done": "Gutaranlar",
+      "all": "Hemmesi"
+    },
+    "refresh": "Täzele",
+    "refreshing": "TMDb-den täzelenýär…",
+    "date": "{day} {month} {year}",
+    "universe": {
+      "mcu": "Marvel kino älemi",
+      "middle-earth": "Orta Dünýä",
+      "wizarding-world": "Jadygöýlik dünýäsi"
+    },
+    "all_watched": "Hemmesine seretdiň",
+    "soon": "ýakynda",
+    "new_coming": "Täze film gelýär: {title}, {date}",
+    "coming": "Indiki: {title}, {date} çykýar",
+    "next": "Indiki: {title}",
+    "order": {
+      "release": "Çykyş tertibi",
+      "story": "Waka tertibi"
+    },
+    "custom_note": "Bu seniň öz äleminiň. Tertibini Sanawlar sahypasynda üýtgedip bilersiň.",
+    "story_note": "Waka tertibi takmynydyr; käbir eserler bir döwre düşýär.",
+    "row_coming": "{date} çykýar",
+    "kind": {
+      "movie": "Film",
+      "tv": "Serial"
+    },
+    "token_invalid": "TMDb açary nädogry. Sazlamalarda täze açar girizip bilersiň.",
+    "progress": "{watched}/{total} seredildi",
+    "count": "{count} eser",
+    "pending": "{count} filmiň seriýasy entek belli däl; TMDb-ä birikende doldurylar.",
+    "empty_title": "Entek seriýa ýok",
+    "empty_body": "Kitaphanaňdaky film bir seriýa degişli bolsa, şu ýerde görüner.",
+    "empty_filter": "Bu süzgüçde seriýa ýok.",
+    "hide_watched": "Seredenlerimi gizle",
+    "mark": "Seretdim",
+    "marked": "Seredildi",
+    "mark_a11y": "{title} seredildi diýip belle",
+    "unmark_a11y": "{title} üçin seredildi belligini aýyr",
+    "unresolved": "TMDb-de tapylmady",
+    "open_show": "Seriýaly aç",
+    "build": "+ Öz älemiňi gur",
+    "build_body": "Öz tomaşa tertibiňi sanaw hökmünde gur.",
+    "dialog": {
+      "title": "Öz älemiňi gur",
+      "new": "Täze sanaw",
+      "name": "Älemiň ady",
+      "create": "Döret",
+      "existing": "Bar bolan sanawlar",
+      "existing_hint": "Sanawy älem etseň, sanawdaky tertip tomaşa tertibi bolar.",
+      "make": "Älem et",
+      "unmake": "Älemlerden aýyr",
+      "none": "Entek sanawyň ýok."
+    },
+    "back": "← Yza"
   },
   "year_review": {
     "title": "{year} ýylda İzlek",

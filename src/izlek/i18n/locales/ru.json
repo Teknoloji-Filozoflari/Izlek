@@ -19,6 +19,7 @@
     "awards": "Премии",
     "expand": "Развернуть меню",
     "collapse": "Свернуть меню",
+    "series": "Серии",
     "upcoming": "Скоро"
   },
   "page": {
@@ -296,7 +297,12 @@
     "saved": "Сохранено.",
     "add_collection_list": "Add series / collection to list",
     "collection_added": "Added {added}/{total} movies to «{name}».",
-    "collection_failed": "Could not add the collection to a list."
+    "collection_failed": "Could not add the collection to a list.",
+    "series_line": "{name} · просмотрено {watched} из {total}",
+    "series_next": "Далее: {title}",
+    "series_coming": "Далее: {title}, выходит {date}",
+    "series_done": "Вы посмотрели всю серию",
+    "series_open": "Открыть серию"
   },
   "search": {
     "placeholder": "Поиск фильмов или сериалов",
@@ -473,6 +479,72 @@
       "failed_write": "Не удалось сохранить данные о наградах. Прежние данные сохранены."
     },
     "go_settings": "Открыть настройки"
+  },
+  "franchises": {
+    "title": "Серии и вселенные",
+    "subtitle": "Смотрите, где вы остановились в сериях фильмов и больших вселенных.",
+    "tab": {
+      "series": "Серии",
+      "universes": "Вселенные"
+    },
+    "filter": {
+      "active": "В процессе",
+      "new": "Не начаты",
+      "done": "Завершены",
+      "all": "Все"
+    },
+    "refresh": "Обновить",
+    "refreshing": "Обновление из TMDb…",
+    "date": "{day} {month} {year}",
+    "universe": {
+      "mcu": "Кинематографическая вселенная Marvel",
+      "middle-earth": "Средиземье",
+      "wizarding-world": "Волшебный мир"
+    },
+    "all_watched": "Вы посмотрели всё",
+    "soon": "скоро",
+    "new_coming": "Выходит новый фильм: {title}, {date}",
+    "coming": "Далее: {title}, выходит {date}",
+    "next": "Далее: {title}",
+    "order": {
+      "release": "Порядок выхода",
+      "story": "Порядок сюжета"
+    },
+    "custom_note": "Это ваша собственная вселенная. Порядок можно изменить на странице «Списки».",
+    "story_note": "Порядок сюжета приблизительный: некоторые события происходят одновременно.",
+    "row_coming": "Выходит {date}",
+    "kind": {
+      "movie": "Фильм",
+      "tv": "Сериал"
+    },
+    "token_invalid": "Ключ TMDb недействителен. Новый ключ можно ввести в настройках.",
+    "progress": "Просмотрено {watched}/{total}",
+    "count": "Произведений: {count}",
+    "pending": "Серия фильмов ({count}) пока неизвестна; данные появятся при подключении к TMDb.",
+    "empty_title": "Пока нет серий",
+    "empty_body": "Если фильм из вашей библиотеки входит в серию, она появится здесь.",
+    "empty_filter": "Нет серий с этим фильтром.",
+    "hide_watched": "Скрыть просмотренное",
+    "mark": "Посмотрел",
+    "marked": "Просмотрено",
+    "mark_a11y": "Отметить «{title}» как просмотренное",
+    "unmark_a11y": "Снять отметку о просмотре с «{title}»",
+    "unresolved": "Не найдено в TMDb",
+    "open_show": "Открыть сериал",
+    "build": "+ Создать свою вселенную",
+    "build_body": "Задайте свой порядок просмотра в виде списка.",
+    "dialog": {
+      "title": "Создать свою вселенную",
+      "new": "Новый список",
+      "name": "Название вселенной",
+      "create": "Создать",
+      "existing": "Ваши списки",
+      "existing_hint": "Если сделать список вселенной, его порядок станет порядком просмотра.",
+      "make": "Сделать вселенной",
+      "unmake": "Убрать из вселенных",
+      "none": "У вас пока нет списков."
+    },
+    "back": "← Назад"
   },
   "year_review": {
     "title": "Ваш {year} в İzlek",

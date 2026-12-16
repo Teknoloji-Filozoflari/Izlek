@@ -130,6 +130,7 @@ ayrıca hesap gerekmez.
 | **Oyuncu / yönetmen** | Yapımlara git; Yeni keşifler veya Tüm yapımları arasında geç. |
 | **Detay ve sağlayıcılar** | Fragman, öneriler ve bölgesel izleme seçenekleri (gruplu). |
 | **Özel + akıllı listeler** | Afişli çoklu ekleme, sürükleyerek sıra; akıllı listeler ve etiketler. |
+| **Seriler ve evrenler** | Kütüphanendeki filmlerin serilerinde kaç tanesini izlediğini ve sıradakini gör; MCU, Orta Dünya ve Büyücülük Dünyası çıkış veya hikâye sırasıyla; kendi evrenini listeden kur (`Ctrl+8`). |
 | **Kişisel puan ve not** | 1–10 puan ve 2000 karaktere kadar not; etiket yönetimi. |
 | **Filtre ve toplu işlem** | Tür/yıl/süre/durum/puan süz; kart seçip durum, favori veya liste uygula. |
 | **Öneri tercihleri** | Bir daha önerme ile gizle; Ayarlar’dan geri aç. |

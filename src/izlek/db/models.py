@@ -199,6 +199,9 @@ class CustomList(Base):
         server_default=text("CURRENT_TIMESTAMP"),
         nullable=False,
     )
+    is_universe: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("0"), nullable=False
+    )
 
 
 class CustomListItem(Base):
@@ -252,4 +255,16 @@ class MediaTag(Base):
         default=utc_now,
         server_default=text("CURRENT_TIMESTAMP"),
         nullable=False,
+    )
+
+
+class TmdbCacheEntry(Base):
+    """A cached TMDb response, such as a collection or a title lookup."""
+
+    __tablename__ = "tmdb_cache"
+
+    key: Mapped[str] = mapped_column(String(160), primary_key=True)
+    payload: Mapped[dict | list] = mapped_column(JSON, nullable=False)
+    fetched_at: Mapped[datetime] = mapped_column(
+        DateTime, default=utc_now, nullable=False
     )

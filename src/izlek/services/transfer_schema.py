@@ -140,6 +140,7 @@ class CustomListExport(TransferModel):
     name: str = Field(min_length=1, max_length=200)
     sort_order: int = Field(ge=0, le=_SQLITE_MAX_INT)
     created_at: datetime
+    is_universe: bool = False
     items: list[ListItemExport] = Field(default_factory=list)
 
     @field_validator("name")

@@ -19,6 +19,7 @@
     "awards": "Марапаттар",
     "expand": "Мәзірді жаю",
     "collapse": "Мәзірді жию",
+    "series": "Сериялар",
     "upcoming": "Жақында"
   },
   "page": {
@@ -296,7 +297,12 @@
     "saved": "Сақталды.",
     "add_collection_list": "Add series / collection to list",
     "collection_added": "Added {added}/{total} movies to «{name}».",
-    "collection_failed": "Could not add the collection to a list."
+    "collection_failed": "Could not add the collection to a list.",
+    "series_line": "{name} · {total} туындының {watched}-ін көрдіңіз",
+    "series_next": "Келесі: {title}",
+    "series_coming": "Келесі: {title}, {date} шығады",
+    "series_done": "Серияның барлығын көрдіңіз",
+    "series_open": "Серияны ашу"
   },
   "search": {
     "placeholder": "Фильм немесе сериал іздеу",
@@ -473,6 +479,72 @@
       "failed_write": "Марапат деректерін сақтау мүмкін болмады. Бұрынғы деректер сақталады."
     },
     "go_settings": "Баптауларға өту"
+  },
+  "franchises": {
+    "title": "Сериялар мен әлемдер",
+    "subtitle": "Фильм серияларында және үлкен әлемдерде қай жерде тоқтағаныңызды көріңіз.",
+    "tab": {
+      "series": "Сериялар",
+      "universes": "Әлемдер"
+    },
+    "filter": {
+      "active": "Жалғасуда",
+      "new": "Басталмағандар",
+      "done": "Аяқталғандар",
+      "all": "Барлығы"
+    },
+    "refresh": "Жаңарту",
+    "refreshing": "TMDb-ден жаңартылуда…",
+    "date": "{day} {month} {year}",
+    "universe": {
+      "mcu": "Marvel кинематографиялық әлемі",
+      "middle-earth": "Орта жер",
+      "wizarding-world": "Сиқыршылар әлемі"
+    },
+    "all_watched": "Барлығын көрдіңіз",
+    "soon": "жақында",
+    "new_coming": "Жаңа фильм келеді: {title}, {date}",
+    "coming": "Келесі: {title}, {date} шығады",
+    "next": "Келесі: {title}",
+    "order": {
+      "release": "Шығу реті",
+      "story": "Оқиға реті"
+    },
+    "custom_note": "Бұл сіздің жеке әлеміңіз. Ретін «Тізімдер» бетінде өзгерте аласыз.",
+    "story_note": "Оқиға реті шамамен берілген; кейбір туындылар бір кезеңге сәйкес келеді.",
+    "row_coming": "{date} шығады",
+    "kind": {
+      "movie": "Фильм",
+      "tv": "Сериал"
+    },
+    "token_invalid": "TMDb кілті жарамсыз. Баптауларда жаңа кілт енгізуге болады.",
+    "progress": "{watched}/{total} көрілді",
+    "count": "{count} туынды",
+    "pending": "{count} фильмнің сериясы әлі белгісіз; TMDb-ге қосылғанда толтырылады.",
+    "empty_title": "Әзірге серия жоқ",
+    "empty_body": "Кітапханаңыздағы фильм бір серияға жатса, осында көрінеді.",
+    "empty_filter": "Бұл сүзгіде серия жоқ.",
+    "hide_watched": "Көргендерімді жасыру",
+    "mark": "Көрдім",
+    "marked": "Көрілді",
+    "mark_a11y": "«{title}» көрілді деп белгілеу",
+    "unmark_a11y": "«{title}» үшін көрілді белгісін алу",
+    "unresolved": "TMDb-де табылмады",
+    "open_show": "Сериалды ашу",
+    "build": "+ Өз әлеміңізді құрыңыз",
+    "build_body": "Өз көру ретіңізді тізім ретінде құрыңыз.",
+    "dialog": {
+      "title": "Өз әлеміңізді құрыңыз",
+      "new": "Жаңа тізім",
+      "name": "Әлем атауы",
+      "create": "Құру",
+      "existing": "Бар тізімдер",
+      "existing_hint": "Тізімді әлем етсеңіз, ондағы рет көру ретіне айналады.",
+      "make": "Әлем ету",
+      "unmake": "Әлемдерден алу",
+      "none": "Әзірге тізіміңіз жоқ."
+    },
+    "back": "← Артқа"
   },
   "year_review": {
     "title": "{year} жылы İzlek",

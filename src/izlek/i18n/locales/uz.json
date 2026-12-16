@@ -19,6 +19,7 @@
     "awards": "Mukofotlar",
     "expand": "Menyuni kengaytirish",
     "collapse": "Menyuni yig‘ish",
+    "series": "Turkumlar",
     "upcoming": "Yaqinda"
   },
   "page": {
@@ -296,7 +297,12 @@
     "saved": "Saqlandi.",
     "add_collection_list": "Add series / collection to list",
     "collection_added": "Added {added}/{total} movies to «{name}».",
-    "collection_failed": "Could not add the collection to a list."
+    "collection_failed": "Could not add the collection to a list.",
+    "series_line": "{name} · {total} ta asardan {watched} tasini ko'rdingiz",
+    "series_next": "Keyingisi: {title}",
+    "series_coming": "Keyingisi: {title}, {date} chiqadi",
+    "series_done": "Turkumning hammasini ko'rdingiz",
+    "series_open": "Turkumni ochish"
   },
   "search": {
     "placeholder": "Film yoki serial qidirish",
@@ -473,6 +479,72 @@
       "failed_write": "Mukofot maʼlumotlarini saqlab boʻlmadi. Avvalgi maʼlumot saqlanadi."
     },
     "go_settings": "Sozlamalarga oʻtish"
+  },
+  "franchises": {
+    "title": "Turkumlar va olamlar",
+    "subtitle": "Film turkumlari va katta olamlarda qayerda qolganingizni ko'ring.",
+    "tab": {
+      "series": "Turkumlar",
+      "universes": "Olamlar"
+    },
+    "filter": {
+      "active": "Davom etayotganlar",
+      "new": "Boshlanmaganlar",
+      "done": "Tugaganlar",
+      "all": "Hammasi"
+    },
+    "refresh": "Yangilash",
+    "refreshing": "TMDb'dan yangilanmoqda…",
+    "date": "{day} {month} {year}",
+    "universe": {
+      "mcu": "Marvel kino olami",
+      "middle-earth": "O'rta Yer",
+      "wizarding-world": "Sehrgarlar olami"
+    },
+    "all_watched": "Hammasini ko'rdingiz",
+    "soon": "tez orada",
+    "new_coming": "Yangi film keladi: {title}, {date}",
+    "coming": "Keyingisi: {title}, {date} chiqadi",
+    "next": "Keyingisi: {title}",
+    "order": {
+      "release": "Chiqish tartibi",
+      "story": "Voqealar tartibi"
+    },
+    "custom_note": "Bu sizning olamingiz. Tartibini Ro'yxatlar sahifasida o'zgartirishingiz mumkin.",
+    "story_note": "Voqealar tartibi taxminiy; ba'zi asarlar bir davrga to'g'ri keladi.",
+    "row_coming": "{date} chiqadi",
+    "kind": {
+      "movie": "Film",
+      "tv": "Serial"
+    },
+    "token_invalid": "TMDb kaliti yaroqsiz. Sozlamalarda yangi kalit kiritishingiz mumkin.",
+    "progress": "{watched}/{total} ko'rildi",
+    "count": "{count} ta asar",
+    "pending": "{count} ta filmning turkumi hali noma'lum; TMDb'ga ulanganda to'ldiriladi.",
+    "empty_title": "Hali turkum yo'q",
+    "empty_body": "Kutubxonangizdagi film biror turkumga tegishli bo'lsa, shu yerda ko'rinadi.",
+    "empty_filter": "Bu filtrda turkum yo'q.",
+    "hide_watched": "Ko'rganlarimni yashirish",
+    "mark": "Ko'rdim",
+    "marked": "Ko'rilgan",
+    "mark_a11y": "{title}ni ko'rilgan deb belgilash",
+    "unmark_a11y": "{title} uchun ko'rilgan belgisini olib tashlash",
+    "unresolved": "TMDb'da topilmadi",
+    "open_show": "Serialni ochish",
+    "build": "+ O'z olamingizni yarating",
+    "build_body": "O'z ko'rish tartibingizni ro'yxat sifatida tuzing.",
+    "dialog": {
+      "title": "O'z olamingizni yarating",
+      "new": "Yangi ro'yxat",
+      "name": "Olam nomi",
+      "create": "Yaratish",
+      "existing": "Mavjud ro'yxatlar",
+      "existing_hint": "Ro'yxatni olam qilsangiz, undagi tartib ko'rish tartibiga aylanadi.",
+      "make": "Olam qilish",
+      "unmake": "Olamlardan chiqarish",
+      "none": "Hali ro'yxatingiz yo'q."
+    },
+    "back": "← Orqaga"
   },
   "year_review": {
     "title": "{year}-yilda İzlek",

@@ -19,6 +19,7 @@
     "awards": "Mükafatlar",
     "expand": "Menyunu genişlət",
     "collapse": "Menyunu daralt",
+    "series": "Seriyalar",
     "upcoming": "Yaxınlaşanlar"
   },
   "page": {
@@ -296,7 +297,12 @@
     "saved": "Saxlanıldı.",
     "add_collection_list": "Add series / collection to list",
     "collection_added": "Added {added}/{total} movies to «{name}».",
-    "collection_failed": "Could not add the collection to a list."
+    "collection_failed": "Could not add the collection to a list.",
+    "series_line": "{name} · {total} əsərdən {watched} dənəsinə baxmısan",
+    "series_next": "Növbəti: {title}",
+    "series_coming": "Növbəti: {title}, {date} çıxır",
+    "series_done": "Seriyanın hamısına baxmısan",
+    "series_open": "Seriyanı aç"
   },
   "search": {
     "placeholder": "Film və ya serial axtar",
@@ -473,6 +479,72 @@
       "failed_write": "Mükafat məlumatı saxlanıla bilmədi. Əvvəlki məlumat saxlanılır."
     },
     "go_settings": "Parametrlərə keç"
+  },
+  "franchises": {
+    "title": "Seriyalar və kainatlar",
+    "subtitle": "Film seriyalarında və böyük kainatlarda harada qaldığını gör.",
+    "tab": {
+      "series": "Seriyalar",
+      "universes": "Kainatlar"
+    },
+    "filter": {
+      "active": "Davam edənlər",
+      "new": "Başlamadıqlarım",
+      "done": "Bitənlər",
+      "all": "Hamısı"
+    },
+    "refresh": "Yenilə",
+    "refreshing": "TMDb-dən yenilənir…",
+    "date": "{day} {month} {year}",
+    "universe": {
+      "mcu": "Marvel Kinematik Kainatı",
+      "middle-earth": "Orta Dünya",
+      "wizarding-world": "Sehrbazlıq Dünyası"
+    },
+    "all_watched": "Hamısına baxmısan",
+    "soon": "tezliklə",
+    "new_coming": "Yeni film gəlir: {title}, {date}",
+    "coming": "Növbəti: {title}, {date} çıxır",
+    "next": "Növbəti: {title}",
+    "order": {
+      "release": "Çıxış sırası",
+      "story": "Hekayə sırası"
+    },
+    "custom_note": "Bu sənin kainatındır. Sırasını Siyahılar səhifəsində dəyişə bilərsən.",
+    "story_note": "Hekayə sırası təxminidir; bəzi əsərlər eyni dövrə düşür.",
+    "row_coming": "{date} çıxır",
+    "kind": {
+      "movie": "Film",
+      "tv": "Serial"
+    },
+    "token_invalid": "TMDb açarı etibarsızdır. Ayarlarda yeni açar daxil edə bilərsən.",
+    "progress": "{watched}/{total} baxılıb",
+    "count": "{count} əsər",
+    "pending": "{count} filmin seriyası hələ bilinmir; TMDb-yə qoşulanda tamamlanacaq.",
+    "empty_title": "Hələ seriya yoxdur",
+    "empty_body": "Kitabxanandakı film bir seriyaya aiddirsə, burada görünəcək.",
+    "empty_filter": "Bu filtrdə seriya yoxdur.",
+    "hide_watched": "Baxdıqlarımı gizlət",
+    "mark": "Baxdım",
+    "marked": "Baxılıb",
+    "mark_a11y": "{title} baxılıb kimi işarələ",
+    "unmark_a11y": "{title} üçün baxılıb işarəsini sil",
+    "unresolved": "TMDb-də tapılmadı",
+    "open_show": "Serialı aç",
+    "build": "+ Öz kainatını qur",
+    "build_body": "Öz baxış sıranı siyahı kimi qur.",
+    "dialog": {
+      "title": "Öz kainatını qur",
+      "new": "Yeni siyahı",
+      "name": "Kainatın adı",
+      "create": "Yarat",
+      "existing": "Mövcud siyahılar",
+      "existing_hint": "Siyahını kainat etsən, siyahıdakı sıra baxış sırası olur.",
+      "make": "Kainat et",
+      "unmake": "Kainatdan çıxar",
+      "none": "Hələ siyahın yoxdur."
+    },
+    "back": "← Geri"
   },
   "year_review": {
     "title": "{year}-ci ildə İzlek",
