@@ -18,7 +18,8 @@
     "settings": "Sozlamalar",
     "awards": "Mukofotlar",
     "expand": "Menyuni kengaytirish",
-    "collapse": "Menyuni yig‘ish"
+    "collapse": "Menyuni yig‘ish",
+    "upcoming": "Yaqinda"
   },
   "page": {
     "home": "Bosh sahifa",
@@ -32,7 +33,8 @@
     "media_detail": "Media tafsiloti",
     "discover": "Bosh sahifa · Kashf",
     "awards": "Mukofotlar",
-    "year_review": "Yil yakuni"
+    "year_review": "Yil yakuni",
+    "upcoming": "Yaqinlashayotgan qismlar"
   },
   "common": {
     "back": "← Orqaga",
@@ -538,5 +540,45 @@
     "save_failed": "Rasmni saqlab bo‘lmadi.",
     "year_label": "Yil",
     "date": "{day} {month}"
+  },
+  "upcoming": {
+    "subtitle": "Kuzatayotgan seriallaringizning keyingi qismlari, kunlar bo'yicha.",
+    "refresh": "Yangilash",
+    "refreshing": "TMDb'dan yangilanmoqda…",
+    "checked": "Oxirgi yangilanish: {date}, {time}",
+    "never_checked": "Hali yangilanmagan",
+    "range": "{days} kun",
+    "include_planned": "Boshlamagan seriallarimni ham ko'rsat",
+    "summary_episodes": "Shu oraliqdagi qismlar",
+    "summary_shows": "Serial",
+    "summary_next": "Keyingisi",
+    "today": "Bugun",
+    "tomorrow": "Ertaga",
+    "in_days": "{count} kundan keyin",
+    "date": "{day} {month}",
+    "episode_line": "{season}-mavsum, {episode}-qism",
+    "open_show": "Serialga o'tish",
+    "announced_title": "Davomi bor, sanasi noma'lum",
+    "season_coming": "{season}-mavsum kutilmoqda",
+    "more_coming": "Yangi qism kutilmoqda",
+    "empty_title": "Shu oraliqda yangi qism yo'q",
+    "empty_detail": "Ko'rayotgan serialingizga yangi qism sanasi qo'shilganda shu yerda chiqadi.",
+    "note": "Sanalar TMDb'dan olinadi va kuniga bir marta yangilanadi. Efir vaqti mamlakatga qarab farq qilishi mumkin.",
+    "token_invalid": "TMDb tokeni yaroqsiz. Sozlamalardan yangi token qo'shing.",
+    "weekday": {
+      "0": "Dushanba",
+      "1": "Seshanba",
+      "2": "Chorshanba",
+      "3": "Payshanba",
+      "4": "Juma",
+      "5": "Shanba",
+      "6": "Yakshanba"
+    },
+    "badge": {
+      "premiere": "{season}-mavsum boshlanadi",
+      "finale": "Mavsum finali",
+      "behind": "{count} qism ortdasiz",
+      "not_started": "Boshlanmagan"
+    }
   }
 }

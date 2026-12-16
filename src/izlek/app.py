@@ -35,6 +35,7 @@ from izlek.ui.controllers.token_controller import TokenController
 from izlek.ui.controllers.transfer_controller import TransferController
 from izlek.ui.controllers.tv_detail_controller import TvDetailController
 from izlek.ui.controllers.tv_library_controller import TvLibraryController
+from izlek.ui.controllers.upcoming_controller import UpcomingController
 from izlek.ui.controllers.year_review_controller import YearReviewController
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
@@ -66,6 +67,7 @@ def create_application(
     tags_controller: TagsController | None = None,
     locale_controller: LocaleController | None = None,
     awards_controller: AwardsController | None = None,
+    upcoming_controller: UpcomingController | None = None,
     sidebar_controller: SidebarController | None = None,
     year_review_controller: YearReviewController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
@@ -283,6 +285,21 @@ def create_application(
         for source in (library, shows, movie, tv):
             source.libraryChanged.connect(awards.refresh)
         application.aboutToQuit.connect(awards.close)
+        upcoming = upcoming_controller or UpcomingController(
+            metadata_settings=shared_metadata, parent=engine
+        )
+        if upcoming.parent() is None:
+            upcoming.setParent(engine)
+        engine.rootContext().setContextProperty("upcomingController", upcoming)
+        controller.tokenSaved.connect(upcoming.refresh_token)
+        locale.localeChanged.connect(upcoming.refresh_locale)
+        # Library edits only re-read saved data; TMDb is asked from the page.
+        transfer.dataImported.connect(upcoming.reload)
+        quick_library.libraryAdded.connect(upcoming.reload)
+        continuing.progressSaved.connect(upcoming.reload)
+        for source in (shows, tv):
+            source.libraryChanged.connect(upcoming.reload)
+        application.aboutToQuit.connect(upcoming.close)
         year_review = year_review_controller or YearReviewController(parent=engine)
         if year_review.parent() is None:
             year_review.setParent(engine)

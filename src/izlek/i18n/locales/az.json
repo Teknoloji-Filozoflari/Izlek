@@ -18,7 +18,8 @@
     "settings": "Parametrlər",
     "awards": "Mükafatlar",
     "expand": "Menyunu genişlət",
-    "collapse": "Menyunu daralt"
+    "collapse": "Menyunu daralt",
+    "upcoming": "Yaxınlaşanlar"
   },
   "page": {
     "home": "Ana səhifə",
@@ -32,7 +33,8 @@
     "media_detail": "Media təfərrüatı",
     "discover": "Ana səhifə · Kəşf",
     "awards": "Mükafatlar",
-    "year_review": "İlin xülasəsi"
+    "year_review": "İlin xülasəsi",
+    "upcoming": "Yaxınlaşan Bölümlər"
   },
   "common": {
     "back": "← Geri",
@@ -538,5 +540,45 @@
     "save_failed": "Şəkil saxlanıla bilmədi.",
     "year_label": "İl",
     "date": "{day} {month}"
+  },
+  "upcoming": {
+    "subtitle": "İzlədiyin serialların növbəti bölümləri, günlərə görə.",
+    "refresh": "Yenilə",
+    "refreshing": "TMDb-dən yenilənir…",
+    "checked": "Son yeniləmə: {date}, {time}",
+    "never_checked": "Hələ yenilənməyib",
+    "range": "{days} gün",
+    "include_planned": "Başlamadığım serialları da göstər",
+    "summary_episodes": "Bu aralıqdakı bölümlər",
+    "summary_shows": "Serial",
+    "summary_next": "Növbəti",
+    "today": "Bu gün",
+    "tomorrow": "Sabah",
+    "in_days": "{count} gün sonra",
+    "date": "{day} {month}",
+    "episode_line": "{season}-ci mövsüm, {episode}-ci bölüm",
+    "open_show": "Seriala keç",
+    "announced_title": "Davamı gələcək, tarixi bəlli deyil",
+    "season_coming": "{season}-ci mövsüm gözlənilir",
+    "more_coming": "Yeni bölüm gözlənilir",
+    "empty_title": "Bu aralıqda yeni bölüm yoxdur",
+    "empty_detail": "İzlədiyin seriala yeni bölüm tarixi əlavə olunanda burada görünəcək.",
+    "note": "Tarixlər TMDb-dən gəlir və gündə bir dəfə yenilənir. Yayım saatı ölkəyə görə dəyişə bilər.",
+    "token_invalid": "TMDb tokeni etibarsızdır. Ayarlardan yeni token əlavə edin.",
+    "weekday": {
+      "0": "Bazar ertəsi",
+      "1": "Çərşənbə axşamı",
+      "2": "Çərşənbə",
+      "3": "Cümə axşamı",
+      "4": "Cümə",
+      "5": "Şənbə",
+      "6": "Bazar"
+    },
+    "badge": {
+      "premiere": "{season}-ci mövsüm başlayır",
+      "finale": "Mövsüm finalı",
+      "behind": "{count} bölüm geridəsən",
+      "not_started": "Başlamamısan"
+    }
   }
 }
