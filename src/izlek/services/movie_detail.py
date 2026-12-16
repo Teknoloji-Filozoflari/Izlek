@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from izlek.db.engine import create_session_factory, initialize_database
 from izlek.db.models import MediaType, TrackingStatus, utc_now
-from izlek.i18n import tmdb_language
+from izlek.i18n import t, tmdb_language
 from izlek.metadata.catalog import normalize_watch_region
 from izlek.metadata.registry import MetadataClientRegistry
 from izlek.repositories.local import (
@@ -20,6 +20,7 @@ from izlek.repositories.local import (
     UserMediaRepository,
 )
 from izlek.services.custom_lists import CustomListsService
+from izlek.services.franchises import FranchiseService
 from izlek.services.metadata_enrichment import enrich_detail
 from izlek.services.metadata_freshness import metadata_is_fresh
 from izlek.services.metadata_retention import merge_remote_metadata
@@ -170,6 +171,7 @@ class MovieDetailService:
                 metadata_json=blob,
                 last_synced_at=synced_at,
             )
+        self._refresh_collection(detail)
         presented = self.cached(movie_id) or {}
         enriched = enrich_detail(
             presented,
@@ -255,6 +257,7 @@ class MovieDetailService:
                     "similar": [],
                     "recommendations": [],
                     "metadataExpired": True,
+                    "seriesProgress": {},
                     **state,
                 }
             excluded = (
@@ -273,7 +276,71 @@ class MovieDetailService:
                     value = enrichment.get(key)
                     if value not in (None, ""):
                         presented[key] = value
-            return presented
+        presented["seriesProgress"] = self._series_progress(
+            int(presented.get("collectionId") or 0)
+        )
+        return presented
+
+    def _franchises(self) -> FranchiseService:
+        return FranchiseService(self._sessions())
+
+    def _refresh_collection(self, detail: MovieDetail) -> None:
+        """Keep the movie's series fresh for the strip; failures are ignored."""
+        membership = detail.belongs_to_collection
+        if membership is None:
+            return
+        franchises = self._franchises()
+        if franchises.collection_is_fresh(membership.id):
+            return
+        try:
+            remote = self.client.collection(membership.id, language=tmdb_language())
+        except (TMDbError, NetworkError):
+            return
+        franchises.store_collection(remote)
+
+    def _series_progress(self, collection_id: int) -> dict[str, Any]:
+        if not collection_id:
+            return {}
+        series = self._franchises().collection_series(collection_id)
+        if series is None or len(series.parts) < 2:
+            return {}
+        upcoming = series.next_part()
+        if upcoming is None:
+            next_line = t("detail.series_done")
+        elif upcoming.upcoming:
+            when = (
+                t(
+                    "franchises.date",
+                    day=upcoming.release.day,
+                    month=t(f"awards.month.{upcoming.release.month}"),
+                    year=upcoming.release.year,
+                )
+                if upcoming.release
+                else t("franchises.soon")
+            )
+            next_line = t("detail.series_coming", title=upcoming.title, date=when)
+        else:
+            next_line = t("detail.series_next", title=upcoming.title)
+        return {
+            "line": t(
+                "detail.series_line",
+                name=series.name,
+                watched=series.watched_count,
+                total=series.total,
+            ),
+            "nextLine": next_line,
+            "key": series.key,
+            "name": series.name,
+            "watched": series.watched_count,
+            "total": series.total,
+            "nextId": upcoming.tmdb_id if upcoming else 0,
+            "nextTitle": upcoming.title if upcoming else "",
+            "nextUpcoming": bool(upcoming and upcoming.upcoming),
+            "nextDate": (
+                upcoming.release.isoformat()
+                if upcoming and upcoming.release else ""
+            ),
+        }
 
     def _presentation(
         self, blob: dict[str, Any], state: dict[str, Any],

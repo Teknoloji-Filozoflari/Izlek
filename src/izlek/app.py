@@ -20,6 +20,7 @@ from izlek.ui.controllers.continue_watching_controller import ContinueWatchingCo
 from izlek.ui.controllers.custom_lists_controller import CustomListsController
 from izlek.ui.controllers.discover_controller import DiscoverController
 from izlek.ui.controllers.favorites_controller import FavoritesController
+from izlek.ui.controllers.franchises_controller import FranchisesController
 from izlek.ui.controllers.locale_controller import LocaleController
 from izlek.ui.controllers.metadata_settings_controller import MetadataSettingsController
 from izlek.ui.controllers.movie_detail_controller import MovieDetailController
@@ -36,6 +37,8 @@ from izlek.ui.controllers.token_controller import TokenController
 from izlek.ui.controllers.transfer_controller import TransferController
 from izlek.ui.controllers.tv_detail_controller import TvDetailController
 from izlek.ui.controllers.tv_library_controller import TvLibraryController
+from izlek.ui.controllers.upcoming_controller import UpcomingController
+from izlek.ui.controllers.year_review_controller import YearReviewController
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
 _MAIN_QML = _PACKAGE_DIR / "ui/qml/Main.qml"
@@ -66,8 +69,11 @@ def create_application(
     tags_controller: TagsController | None = None,
     locale_controller: LocaleController | None = None,
     awards_controller: AwardsController | None = None,
+    franchises_controller: FranchisesController | None = None,
+    upcoming_controller: UpcomingController | None = None,
     people_controller: PeopleController | None = None,
     sidebar_controller: SidebarController | None = None,
+    year_review_controller: YearReviewController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
     application = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
@@ -283,6 +289,37 @@ def create_application(
         for source in (library, shows, movie, tv):
             source.libraryChanged.connect(awards.refresh)
         application.aboutToQuit.connect(awards.close)
+        franchises = franchises_controller or FranchisesController(parent=engine)
+        if franchises.parent() is None:
+            franchises.setParent(engine)
+        engine.rootContext().setContextProperty("franchisesController", franchises)
+        controller.tokenSaved.connect(franchises.refresh_token)
+        locale.localeChanged.connect(franchises.refresh_locale)
+        franchises.listsChanged.connect(custom_lists.refresh)
+        application.aboutToQuit.connect(franchises.close)
+        upcoming = upcoming_controller or UpcomingController(
+            metadata_settings=shared_metadata, parent=engine
+        )
+        if upcoming.parent() is None:
+            upcoming.setParent(engine)
+        engine.rootContext().setContextProperty("upcomingController", upcoming)
+        controller.tokenSaved.connect(upcoming.refresh_token)
+        locale.localeChanged.connect(upcoming.refresh_locale)
+        # Library edits only re-read saved data; TMDb is asked from the page.
+        transfer.dataImported.connect(upcoming.reload)
+        quick_library.libraryAdded.connect(upcoming.reload)
+        continuing.progressSaved.connect(upcoming.reload)
+        for source in (shows, tv):
+            source.libraryChanged.connect(upcoming.reload)
+        application.aboutToQuit.connect(upcoming.close)
+        year_review = year_review_controller or YearReviewController(parent=engine)
+        if year_review.parent() is None:
+            year_review.setParent(engine)
+        engine.rootContext().setContextProperty("yearReviewController", year_review)
+        controller.tokenSaved.connect(year_review.refresh_token)
+        locale.localeChanged.connect(year_review.refresh_locale)
+        transfer.dataImported.connect(year_review.refresh)
+        application.aboutToQuit.connect(year_review.close)
         people = people_controller or PeopleController(parent=engine)
         if people.parent() is None:
             people.setParent(engine)

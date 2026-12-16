@@ -131,11 +131,14 @@ ayrıca hesap gerekmez.
 | **Kişileri takip et** | Oyuncu ve yönetmenleri takip et; kaçını izlediğini, yeni ve yaklaşan yapımlarını Kişiler sayfasında gör (`Ctrl+9`). |
 | **Detay ve sağlayıcılar** | Fragman, öneriler ve bölgesel izleme seçenekleri (gruplu). |
 | **Özel + akıllı listeler** | Afişli çoklu ekleme, sürükleyerek sıra; akıllı listeler ve etiketler. |
+| **Seriler ve evrenler** | Kütüphanendeki filmlerin serilerinde kaç tanesini izlediğini ve sıradakini gör; MCU, Orta Dünya ve Büyücülük Dünyası çıkış veya hikâye sırasıyla; kendi evrenini listeden kur (`Ctrl+8`). |
 | **Kişisel puan ve not** | 1–10 puan ve 2000 karaktere kadar not; etiket yönetimi. |
 | **Filtre ve toplu işlem** | Tür/yıl/süre/durum/puan süz; kart seçip durum, favori veya liste uygula. |
 | **Öneri tercihleri** | Bir daha önerme ile gizle; Ayarlar’dan geri aç. |
+| **Yaklaşan bölümler** | Takip ettiğin dizilerin önümüzdeki 7/30/90 gündeki bölümleri güne göre; sezon başlangıcı, final ve kaç bölüm geride olduğun işaretli (`Ctrl+7`). |
 | **Ödüller** | Oscar'dan Altın Portakal'a ödüllü film ve diziler; kategori ve kazanan süzgeci, adaylar, "Bana öner"; veri Ayarlar'dan tek tuşla Wikidata'dan güncellenir. |
 | **İstatistikler** | Toplam / film / bölüm süreleri, tür grafikleri, son izlemeler. |
+| **Yılın özeti** | Yılın saatleri, en çok izlenen dizi ve filmler, oyuncu, yönetmen ve rekorlar; kaydedilebilir paylaşım kartı. |
 | **Tema ve dil** | Koyu/açık tema; çok dilli arayüz. |
 | **Çevrimdışı** | Kayıtlı kütüphane; afiş ve arka planlar yerelde korunabilir. |
 | **Veri aktarımı** | JSON dışa/içe aktarma; Trakt / Letterboxd içe aktarma. |

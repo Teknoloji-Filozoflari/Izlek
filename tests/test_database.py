@@ -59,6 +59,7 @@ def test_auto_migration_and_xdg_location(tmp_path, monkeypatch):
             "custom_list_item",
             "tag",
             "media_tag",
+            "tmdb_cache",
             "followed_person",
         }
         assert "last_synced_at" in {
@@ -70,7 +71,7 @@ def test_auto_migration_and_xdg_location(tmp_path, monkeypatch):
         with engine.connect() as connection:
             assert connection.scalar(
                 text("SELECT version_num FROM alembic_version")
-            ) == ("0009_followed_people")
+            ) == ("0010_followed_people")
             assert connection.scalar(text("PRAGMA foreign_keys")) == 1
         upgrade_database(engine)
     finally:

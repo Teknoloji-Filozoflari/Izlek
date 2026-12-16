@@ -240,6 +240,7 @@ class TvDetail(TvSummary):
     original_language: str | None = None
     last_air_date: str | None = None
     status: str = ""
+    next_episode_to_air: "NextEpisode | None" = None
     created_by: list["Creator"] = Field(default_factory=list)
     production_companies: list[ProductionCompany] = Field(default_factory=list)
     production_countries: list[ProductionCountry] = Field(default_factory=list)
@@ -259,6 +260,14 @@ class Episode(ApiModel):
     air_date: str | None = None
     runtime: int | None = None
     still_path: str | None = None
+    episode_type: str | None = None
+
+
+class NextEpisode(Episode):
+    """TMDb's `next_episode_to_air`: one dated episode with its season."""
+
+    season_number: int
+    name: str = ""
 
 
 class SeasonDetail(ApiModel):

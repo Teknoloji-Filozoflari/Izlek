@@ -3,8 +3,8 @@
 import sqlalchemy as sa
 from alembic import op
 
-revision = "0009_followed_people"
-down_revision = "0008_episode_freshness"
+revision = "0010_followed_people"
+down_revision = "0009_franchises"
 branch_labels = None
 depends_on = None
 

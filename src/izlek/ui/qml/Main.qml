@@ -23,7 +23,7 @@ ApplicationWindow {
     // New pages go at the end so existing indexes and shortcuts stay stable.
     readonly property var pageComponents: [
         discoverPage, moviesPage, showsPage, listsPage, homePage, settingsPage,
-        awardsPage, peoplePage
+        awardsPage, upcomingPage, seriesPage, peoplePage
     ]
 
     function applyThemeMode() {
@@ -46,6 +46,10 @@ ApplicationWindow {
         } else if (index === 6)
             awardsController.cancelPending()
         else if (index === 7)
+            upcomingController.cancelPending()
+        else if (index === 8)
+            franchisesController.cancelPending()
+        else if (index === 9)
             peopleController.cancelPending()
     }
 
@@ -103,6 +107,17 @@ ApplicationWindow {
         contentStack.currentItem.showPerson(personId, name, kind, role)
     }
 
+    function openYearReview() {
+        if (contentStack.currentItem && contentStack.currentItem.objectName === "yearReviewPage")
+            return
+        contentStack.push(yearReviewPage, {}, StackView.Immediate)
+    }
+
+    function openSeries(key) {
+        window.navigate(8)
+        franchisesController.openDetail(key)
+    }
+
     function goBack() {
         if (globalSearch.visible) {
             globalSearch.close()
@@ -136,7 +151,9 @@ ApplicationWindow {
     Shortcut { sequence: "Ctrl+4"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(3) }
     Shortcut { sequence: "Ctrl+5"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(4) }
     Shortcut { sequence: "Ctrl+6"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(6) }
-    Shortcut { sequence: "Ctrl+9"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(7) }
+    Shortcut { sequence: "Ctrl+7"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(7) }
+    Shortcut { sequence: "Ctrl+8"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(8) }
+    Shortcut { sequence: "Ctrl+9"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(9) }
     Shortcut { sequence: "Ctrl+,"; context: Qt.ApplicationShortcut; enabled: tokenController.hasToken; onActivated: window.navigate(5) }
     Shortcut {
         sequence: "Escape"
@@ -253,6 +270,28 @@ ApplicationWindow {
                     onActivated: window.navigate(2)
                 }
                 NavItem {
+                    objectName: "navUpcoming"
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
+                    label: (i18n.revision, i18n.t("nav.upcoming"))
+                    iconSource: Qt.resolvedUrl("../../resources/icons/calendar.svg")
+                    selected: window.currentIndex === 7
+                    compact: window.compactSidebar
+                    onActivated: window.navigate(7)
+                }
+                NavItem {
+                    objectName: "navSeries"
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
+                    Layout.alignment: Qt.AlignHCenter
+                    label: (i18n.revision, i18n.t("nav.series"))
+                    iconSource: Qt.resolvedUrl("../../resources/icons/series.svg")
+                    selected: window.currentIndex === 8
+                    compact: window.compactSidebar
+                    onActivated: window.navigate(8)
+                }
+                NavItem {
                     objectName: "navLists"
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
@@ -270,9 +309,9 @@ ApplicationWindow {
                     Layout.alignment: Qt.AlignHCenter
                     label: (i18n.revision, i18n.t("nav.people"))
                     iconSource: Qt.resolvedUrl("../../resources/icons/people.svg")
-                    selected: window.currentIndex === 7
+                    selected: window.currentIndex === 9
                     compact: window.compactSidebar
-                    onActivated: window.navigate(7)
+                    onActivated: window.navigate(9)
                 }
                 NavItem {
                     objectName: "navStatistics"
@@ -327,6 +366,16 @@ ApplicationWindow {
         id: homePage
         HomePage {
             statisticsModelController: statisticsController
+            yearModelController: yearReviewController
+            onYearReviewRequested: window.openYearReview()
+        }
+    }
+    Component {
+        id: yearReviewPage
+        YearReviewPage {
+            objectName: "yearReviewPage"
+            controller: yearReviewController
+            onBackRequested: window.goBack()
         }
     }
     Component {
@@ -391,6 +440,24 @@ ApplicationWindow {
         }
     }
     Component {
+        id: upcomingPage
+        UpcomingPage {
+            controller: upcomingController
+            onTvSelected: function(itemId) {
+                window.openMediaDetail("tv", itemId)
+            }
+        }
+    }
+    Component {
+        id: seriesPage
+        SeriesPage {
+            controller: franchisesController
+            onMediaSelected: function(kind, itemId) {
+                window.openMediaDetail(kind, itemId)
+            }
+        }
+    }
+    Component {
         id: settingsPage
         SettingsPage {
             controller: tokenController
@@ -411,6 +478,7 @@ ApplicationWindow {
         MovieDetailPage {
             controller: movieController
             onActorSelected: function(personId, name) { window.openActor(personId, name, "movie") }
+            onSeriesSelected: function(key) { window.openSeries(key) }
             onDirectorSelected: function(personId, name) { window.openPerson(personId, name, "movie", "director") }
             onBackRequested: window.goBack()
             onMovieSelected: function(itemId) {

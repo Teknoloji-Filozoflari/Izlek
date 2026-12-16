@@ -59,6 +59,12 @@ Film ve dizi detaylarındaki **Nerede İzlenir** bölümü Ayarlar'daki izleme b
 
 İlk izlenen bölüm otomatik olarak `WATCHING`, bütün bilinen yayınlanmış bölümler izlendiğinde durum `WATCHED` olur. Manuel status seçimi korunur; sonradan gelen yeni bölüm `WATCHED` durumunu sessizce değiştirmez. Ayrıntılar [durum otomasyonu kurallarında](status-automation.md).
 
+## Yaklaşan bölümler
+
+Kenar çubuğundaki **Yaklaşanlar** (`Ctrl+7`) takip ettiğin dizilerin (İzleniyor ve İzlendi; istersen İzlenecek de) önümüzdeki 7, 30 veya 90 gündeki bölümlerini güne göre gösterir. Kartta sezon ve bölüm, ilk platform (Ayarlar'daki izleme bölgesine göre) ve işaretler bulunur: sezonun ilk bölümü, sezon finali, yayınlanmış ama izlemediğin bölüm sayısı ve başlamadığın dizi. Tarihi henüz belli olmayan devam eden diziler **Devamı gelecek** altında listelenir; Ended veya Canceled durumundaki diziler sorgulanmaz.
+
+Sayfa önce yerel veritabanındaki tarihleri gösterir. Bir dizinin son kontrolü 24 saatten eskiyse TMDb'den dizinin sıradaki bölümü ve o sezonun bölüm listesi arka planda alınır; **Yenile** bunu beklemeden yapar. Kontrol bilgisi dizinin metadata'sındaki `upcoming` alanında tutulur ve detay sayfasının 24 saatlik yenileme zamanını değiştirmez. Çevrimdışıyken kayıtlı tarihler gösterilmeye devam eder.
+
 ## Favoriler
 
 Film ve dizi favorileri SQLite içindeki `user_media.favorite` alanından okunur. Detay sayfalarında ve kütüphane kartlarında kalp düğmesi kullanılır. İstatistikler sayfasında Favorilerim bölümü bulunmaz. Favori ekleme ve çıkarma takip durumunu değiştirmez; durum olmadan da favori tutulabilir.
@@ -155,6 +161,52 @@ detayında yönetmenin yanındaki **Takip et** düğmesine bas.
   önerir. Bu sayım yalnızca detayı bir kez açılmış yapımlara bakar.
 - Filmografiler üç günde bir veya dil değişince TMDb'den yenilenir.
   Takip listesi JSON yedeğine dahildir.
+## Seriler ve evrenler
+
+Sol menüdeki **Seriler** sayfası (`Ctrl+8`) iki sekmeden oluşur.
+
+**Seriler** sekmesi, kütüphanendeki (durumu veya favorisi olan) filmlerin
+TMDb koleksiyonlarını kendiliğinden toplar. Her kart serideki çıkmış
+filmlerden kaçını izlediğini, sıradaki filmi ve yaklaşan parçaları gösterir.
+**Devam edenler**, **Başlamadıklarım**, **Bitenler** ve **Tümü** süzgeçleri kartları ayırır.
+Seri bilgileri yerelde önbelleğe alınır; **Yenile** TMDb'den tazeler. Detayını
+hiç açmadığın filmlerin seri bilgisi arka planda, sınırlı sayıda istekle
+tamamlanır.
+
+**Evrenler** sekmesinde MCU, Orta Dünya ve Büyücülük Dünyası hazır gelir.
+Bir evreni açınca **Çıkış sırası** ile **Hikâye sırası** arasında geçebilirsin.
+MCU'nun hikâye sırası yaklaşıktır, sayfa bunu not olarak gösterir.
+**İzlediklerimi gizle** yalnızca kalanları listeler. Satırdaki düğmeyle bir
+filmi izlendi olarak işaretleyebilir veya işareti kaldırabilirsin (işaret
+kalkınca film İzlenecek'e döner). Diziler işaretlenmez, dizinin sayfası
+açılır.
+
+**Kendi evrenini kur** kartı yeni bir özel liste oluşturur veya var olan bir
+listeyi evren olarak işaretler. Bu evrenin sırası listenin sırasıdır;
+sırayı **Listeler** sayfasında değiştirirsin. Evren işareti JSON yedeğe
+dahildir.
+
+Film detayında, film en az iki parçalı bir seriye aitse seri ilerlemesi ve
+sıradaki film bir şerit olarak görünür; **Seriyi aç** bu sayfaya götürür.
+## Yılın özeti
+
+**İstatistikler** sayfasının üstündeki "2026 özetin hazır" kartında **Özeti
+aç** düğmesi yılın özetini açar. Ocak ayı boyunca kart bir önceki yılı
+gösterir. Sayfanın üstünden kayıtlı başka bir yılı seçebilirsin.
+
+Özet yalnızca bilgisayarındaki kayıtlardan hesaplanır: izleme tarihi o yıla
+düşen filmler ve bölümler sayılır. Tarihleri bilgisayarının saat dilimine
+göre gruplanır. Süresi bilinmeyen yapımlar saatlere eklenmez; izleme tarihi
+olmayan kayıtlar hiç sayılmaz. İkisi de sayfanın altında yazılır. En çok
+izlenen oyuncu ve yönetmen, detayını en az bir kez açtığın yapımların
+oyuncu bilgisinden gelir ve en az iki yapımda görünen kişi gösterilir;
+yönetmen yalnızca filmlerden sayılır.
+
+**Paylaşım kartı** düğmesi yılın kartını gösterir. Kart dikey (4:5,
+1080×1350) ya da hikâye (9:16, 1080×1920) boyutunda olabilir. **Resim olarak
+kaydet** kartı Resimler klasörüne `izlek-2026.png` adıyla yazar (aynı adda
+dosya varsa sonuna sayı eklenir). **Panoya kopyala** kartı panoya koyar.
+Kart hiçbir yere kendiliğinden gönderilmez.
 
 ## İçe ve dışa aktarma
 

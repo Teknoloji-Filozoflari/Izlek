@@ -15,6 +15,7 @@ Rectangle {
     signal backRequested()
     signal movieSelected(int itemId)
     signal actorSelected(int personId, string name)
+    signal seriesSelected(string key)
     signal directorSelected(int personId, string name)
     // Follow buttons need the People page's controller; galleries may run without it.
     property var followController: typeof peopleController !== "undefined" ? peopleController : null
@@ -227,6 +228,51 @@ Rectangle {
                     Layout.leftMargin: Tokens.Theme.spaceXl
                     text: page.controller.feedback
                     color: Tokens.Theme.accent
+                }
+                Rectangle {
+                    id: seriesStrip
+                    objectName: "movieSeriesStrip"
+                    readonly property var progress: page.controller.detail.seriesProgress || ({})
+                    visible: !!progress.key
+                    Layout.fillWidth: true
+                    Layout.leftMargin: Tokens.Theme.spaceXl
+                    Layout.rightMargin: Tokens.Theme.spaceXl
+                    implicitHeight: stripRow.implicitHeight + 2 * Tokens.Theme.spaceMd
+                    radius: Tokens.Theme.radiusMd
+                    color: Tokens.Theme.accentSurface
+                    border.color: Tokens.Theme.border
+                    RowLayout {
+                        id: stripRow
+                        anchors.fill: parent
+                        anchors.margins: Tokens.Theme.spaceMd
+                        spacing: Tokens.Theme.spaceMd
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+                            Label {
+                                objectName: "movieSeriesLine"
+                                Layout.fillWidth: true
+                                text: seriesStrip.progress.line || ""
+                                color: Tokens.Theme.textPrimary
+                                font.weight: Tokens.Theme.weightDemiBold
+                                wrapMode: Text.WordWrap
+                            }
+                            Label {
+                                objectName: "movieSeriesNext"
+                                Layout.fillWidth: true
+                                text: seriesStrip.progress.nextLine || ""
+                                color: Tokens.Theme.textSecondary
+                                font.pixelSize: Tokens.Theme.textSmall
+                                wrapMode: Text.WordWrap
+                            }
+                        }
+                        IzlekButton {
+                            objectName: "movieSeriesOpen"
+                            text: (i18n.revision, i18n.t("detail.series_open"))
+                            variant: "secondary"
+                            onClicked: page.seriesSelected(seriesStrip.progress.key)
+                        }
+                    }
                 }
 
                 ColumnLayout {
