@@ -142,9 +142,6 @@
     "import_title": "İdxal ediləcək faylı seç",
     "filter_izlek_json": "İzlek JSON (*.json)",
     "filter_json": "JSON (*.json)",
-    "discover": "Discover",
-    "discover_for_you": "“For you” strip",
-    "discover_for_you_help": "Show or hide the taste-based recommendation strip on Discover. When off, the strip is not fetched.",
     "import_metadata_skipped": "Expired TMDb metadata skipped: {count}"
   },
   "errors": {
@@ -202,9 +199,7 @@
     "show_credits": "İşlərini göstər →",
     "show_credits_a11y": "{name} işlərini göstər",
     "all_genres": "Bütün janrlar",
-    "all_countries": "Bütün ölkələr",
-    "for_you": "For you",
-    "for_you_help": "TMDb neighbors from your local ratings, favorites, and dismissals — data stays on device."
+    "all_countries": "Bütün ölkələr"
   },
   "genre": {
     "action": "Döyüş",

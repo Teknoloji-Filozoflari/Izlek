@@ -142,9 +142,6 @@
     "import_title": "İçe aktarılacak dosyayı seç",
     "filter_izlek_json": "İzlek JSON (*.json)",
     "filter_json": "JSON (*.json)",
-    "discover": "Keşfet",
-    "discover_for_you": "“Sana göre” şeridi",
-    "discover_for_you_help": "Keşfet sayfasındaki yerel zevke göre öneri şeridini göster veya gizle. Kapalıyken şerit yüklenmez.",
     "import_metadata_skipped": "Süresi dolmuş TMDb metadata atlandı: {count}"
   },
   "errors": {
@@ -202,9 +199,7 @@
     "show_credits": "Yapımlarını göster →",
     "show_credits_a11y": "{name} yapımlarını göster",
     "all_genres": "Tüm türler",
-    "all_countries": "Tüm ülkeler",
-    "for_you": "Sana göre",
-    "for_you_help": "Yerel puanların, favorilerin ve gizlediklerinle TMDb önerileri — veri cihazında kalır."
+    "all_countries": "Tüm ülkeler"
   },
   "genre": {
     "action": "Aksiyon",

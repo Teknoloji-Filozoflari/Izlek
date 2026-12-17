@@ -91,7 +91,7 @@ Rectangle {
         padding: Tokens.Theme.spaceMd
         hoverEnabled: true
         focusPolicy: Qt.StrongFocus
-        Accessible.name: item.name + ", " + item.roleLabel + ", " + item.progressText + ", " + item.line
+        Accessible.name: item.name + ", " + item.roleLabel + ", " + item.progressText
         onClicked: page.openDetail(item.id)
         background: Rectangle {
             radius: Tokens.Theme.radiusMd
@@ -135,11 +135,14 @@ Rectangle {
                 color: Tokens.Theme.textSecondary
                 font.pixelSize: Tokens.Theme.textSmall
             }
+            // Titles stay on the person's own page: the card only says how far
+            // along the user is ("loading", "all watched"), never which films.
             Label {
                 objectName: "personLine"
                 Layout.fillWidth: true
+                visible: card.item.lineKind === "wait" || card.item.lineKind === "done"
                 text: card.item.line || ""
-                color: card.item.lineKind === "new" ? Tokens.Theme.accent : Tokens.Theme.textSecondary
+                color: Tokens.Theme.textSecondary
                 font.pixelSize: Tokens.Theme.textSmall
                 wrapMode: Text.WordWrap
                 maximumLineCount: 2
@@ -235,91 +238,6 @@ Rectangle {
                               + " · " + page.controller.suggestions.length]
                 currentIndex: page.tab
                 onSelected: function(index) { page.tab = index }
-            }
-
-            // News from followed people -------------------------------------
-
-            SectionHeader {
-                objectName: "peopleNewsTitle"
-                visible: page.tab === 0 && page.controller.news.length > 0
-                Layout.fillWidth: true
-                Layout.leftMargin: Tokens.Theme.spaceXl
-                Layout.rightMargin: Tokens.Theme.spaceXl
-                title: (i18n.revision, i18n.t("people.news_title"))
-            }
-            ListView {
-                id: newsStrip
-                objectName: "peopleNews"
-                visible: page.tab === 0 && page.controller.news.length > 0
-                Layout.fillWidth: true
-                Layout.leftMargin: Tokens.Theme.spaceXl
-                Layout.rightMargin: Tokens.Theme.spaceXl
-                Layout.preferredHeight: 132
-                orientation: ListView.Horizontal
-                spacing: Tokens.Theme.spaceSm
-                clip: true
-                model: page.controller.news
-                ScrollBar.horizontal: ScrollBar {}
-                delegate: Rectangle {
-                    id: newsCard
-                    required property var modelData
-                    objectName: "peopleNewsCard"
-                    width: 320
-                    height: newsStrip.height - 12
-                    radius: Tokens.Theme.radiusMd
-                    color: Tokens.Theme.surfaceElevated
-                    border.color: Tokens.Theme.border
-                    RowLayout {
-                        anchors.fill: parent
-                        anchors.margins: Tokens.Theme.spaceSm
-                        spacing: Tokens.Theme.spaceSm
-                        PosterThumb {
-                            source: newsCard.modelData.poster
-                            implicitWidth: 64
-                            implicitHeight: 96
-                            TapHandler {
-                                cursorShape: Qt.PointingHandCursor
-                                onTapped: page.mediaSelected(newsCard.modelData.kind,
-                                                             newsCard.modelData.tmdbId)
-                            }
-                        }
-                        ColumnLayout {
-                            Layout.fillWidth: true
-                            spacing: 2
-                            Label {
-                                Layout.fillWidth: true
-                                text: newsCard.modelData.title
-                                color: Tokens.Theme.textPrimary
-                                font.weight: Tokens.Theme.weightDemiBold
-                                elide: Text.ElideRight
-                            }
-                            Label {
-                                Layout.fillWidth: true
-                                text: newsCard.modelData.kindLabel + " · " + newsCard.modelData.when
-                                color: newsCard.modelData.upcoming ? Tokens.Theme.accent
-                                                                   : Tokens.Theme.textSecondary
-                                font.pixelSize: Tokens.Theme.textSmall
-                                elide: Text.ElideRight
-                            }
-                            Label {
-                                Layout.fillWidth: true
-                                text: newsCard.modelData.people
-                                color: Tokens.Theme.textMuted
-                                font.pixelSize: Tokens.Theme.textSmall
-                                elide: Text.ElideRight
-                            }
-                            Item { Layout.fillHeight: true }
-                            IzlekButton {
-                                objectName: "peopleNewsAdd"
-                                text: (i18n.revision, i18n.t("people.add"))
-                                variant: "secondary"
-                                enabled: !page.controller.busy
-                                onClicked: page.controller.addToWatchlist(
-                                    newsCard.modelData.kind, newsCard.modelData.tmdbId)
-                            }
-                        }
-                    }
-                }
             }
 
             EmptyState {

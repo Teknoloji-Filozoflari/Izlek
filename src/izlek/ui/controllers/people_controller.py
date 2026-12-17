@@ -492,8 +492,6 @@ class PeopleController(QObject):
             wanted.add(("profile", person.profile_path))
         for item in self._overview.suggestions:
             wanted.add(("profile", item.profile_path))
-        for item in self._overview.news:
-            wanted.add(("poster", item.work.poster_path))
         detail = self._find(self._detail_id)
         if detail is not None:
             wanted.update(("poster", work.poster_path) for work in detail.works)

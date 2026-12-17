@@ -28,6 +28,7 @@ Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayIcon={app}\izlek.exe
+SetupIconFile=..\..\src\izlek\resources\icons\izlek.ico
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -38,7 +39,7 @@ Source: "{#BundleDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 Source: "..\..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\Izlek"; Filename: "{app}\izlek.exe"
+Name: "{autoprograms}\Izlek"; Filename: "{app}\izlek.exe"; AppUserModelID: "TeknolojiFilozoflari.Izlek"
 
 [Run]
 Filename: "{app}\izlek.exe"; Description: "Izlek"; Flags: nowait postinstall skipifsilent

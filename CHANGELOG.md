@@ -5,6 +5,27 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Arama ve metin kutuları**: Windows'ta yer tutucu yazı ("Film ara ·
+  Ctrl+K") ve yazılan metin kutunun ortasında durur, yukarı kaymaz.
+- **Listeye Ekle penceresi**: yazdığın liste adı koyu temada okunur, pencere
+  başlığı temaya uyar, Vazgeç düğmesi, Esc ve dışına tıklama pencereyi
+  kapatır. Liste adı ve evren adı pencereleri de aynı görünümü alır.
+- **Uygulama logosu**: pencerede, Windows görev çubuğunda, `.exe` dosyasında
+  ve kurulum sihirbazında İzlek logosu görünür.
+
+### Changed
+
+- **Kişiler**: takip ettiğin yönetmen ve oyuncuların filmleri listede
+  gösterilmez; filmler kişiye tıklayınca açılan sayfada görünür. "Takip
+  ettiklerinden yenilikler" şeridi kaldırıldı.
+
+### Removed
+
+- **Ana sayfadaki "Sana göre" şeridi** ve onu açıp kapatan ayar. Öneriler
+  yalnızca film ve dizi detay sayfasının en altında gösterilir.
+
 ## [1.2.0] - 2026-12-16
 
 ### Added

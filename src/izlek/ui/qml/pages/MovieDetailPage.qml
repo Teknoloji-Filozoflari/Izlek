@@ -447,8 +447,11 @@ Rectangle {
         width: Math.min(420, page.width - 2 * Tokens.Theme.spaceLg)
         x: (page.width - width) / 2
         y: (page.height - height) / 2
-        closePolicy: Popup.CloseOnEscape
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        padding: Tokens.Theme.spaceLg
+        onAboutToShow: listName.text = ""
         onOpened: listName.forceActiveFocus()
+        header: DialogTitle { text: listDialog.title }
         contentItem: ColumnLayout {
             spacing: Tokens.Theme.spaceMd
             Label {
@@ -457,12 +460,11 @@ Rectangle {
                 color: Tokens.Theme.textSecondary
                 wrapMode: Text.WordWrap
             }
-            TextField {
+            FilterTextField {
                 id: listName
                 objectName: "movieListName"
                 Layout.fillWidth: true
                 placeholderText: (i18n.revision, i18n.t("lists.name_ph"))
-                color: Tokens.Theme.textPrimary
                 onAccepted: {
                     if (text.trim().length > 0) {
                         page.controller.addToList(text)
@@ -478,13 +480,24 @@ Rectangle {
                 color: Tokens.Theme.textMuted
                 wrapMode: Text.WordWrap
             }
-            IzlekButton {
-                objectName: "movieListAdd"
-                text: (i18n.revision, i18n.t("common.add"))
-                enabled: listName.text.trim().length > 0
-                onClicked: {
-                    page.controller.addToList(listName.text)
-                    listDialog.close()
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Tokens.Theme.spaceSm
+                Item { Layout.fillWidth: true }
+                IzlekButton {
+                    objectName: "movieListCancel"
+                    text: (i18n.revision, i18n.t("common.cancel"))
+                    variant: "secondary"
+                    onClicked: listDialog.close()
+                }
+                IzlekButton {
+                    objectName: "movieListAdd"
+                    text: (i18n.revision, i18n.t("common.add"))
+                    enabled: listName.text.trim().length > 0
+                    onClicked: {
+                        page.controller.addToList(listName.text)
+                        listDialog.close()
+                    }
                 }
             }
         }

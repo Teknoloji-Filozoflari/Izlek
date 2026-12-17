@@ -142,9 +142,6 @@
     "import_title": "Choose a file to import",
     "filter_izlek_json": "İzlek JSON (*.json)",
     "filter_json": "JSON (*.json)",
-    "discover": "Discover",
-    "discover_for_you": "“For you” strip",
-    "discover_for_you_help": "Show or hide the taste-based recommendation strip on Discover. When off, the strip is not fetched.",
     "import_metadata_skipped": "Expired TMDb metadata skipped: {count}"
   },
   "errors": {
@@ -202,9 +199,7 @@
     "show_credits": "Show credits →",
     "show_credits_a11y": "Show credits for {name}",
     "all_genres": "All genres",
-    "all_countries": "All countries",
-    "for_you": "For you",
-    "for_you_help": "TMDb neighbors from your local ratings, favorites, and dismissals — data stays on device."
+    "all_countries": "All countries"
   },
   "genre": {
     "action": "Action",

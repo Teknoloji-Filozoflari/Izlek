@@ -75,6 +75,7 @@ def make_bundle(directory: Path) -> Path:
         "izlek.exe",
         "_internal/izlek/ui/qml/Main.qml",
         "_internal/izlek/resources/icons/izlek.svg",
+        "_internal/izlek/resources/icons/app/izlek-256.png",
         "_internal/izlek/db/migrations/env.py",
         "_internal/PySide6/plugins/platforms/qwindows.dll",
     ]
