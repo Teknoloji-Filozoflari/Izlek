@@ -4,7 +4,8 @@ import re
 import tomllib
 from pathlib import Path
 
-from scripts.update_arch_pkgbuild import rewrite
+import pytest
+from scripts.update_arch_pkgbuild import rewrite, write_checked
 from scripts.verify_arch_pkgbuild import assert_srcinfo_matches, parse_pkgbuild
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +67,31 @@ def test_update_script_moves_pkgbuild_and_srcinfo_to_new_tag():
 def test_srcinfo_lists_every_pkgbuild_dependency():
     pkgbuild = PKGBUILD.read_text(encoding="utf-8")
     srcinfo = SRCINFO.read_text(encoding="utf-8")
-    for kind in ("depends", "makedepends", "checkdepends"):
-        block = re.search(rf"^{kind}=\((.*?)\)", pkgbuild, re.M | re.S).group(1)
-        for name in re.findall(r"'([^']+)'", block):
+    assert _dependency_names(pkgbuild, "depends")
+    for kind in ("depends", "makedepends", "checkdepends", "optdepends"):
+        for name in _dependency_names(pkgbuild, kind):
             assert f"\t{kind} = {name}\n" in srcinfo, (kind, name)
+
+
+def _dependency_names(pkgbuild: str, kind: str) -> list[str]:
+    match = re.search(rf"^{kind}=\((.*?)\)", pkgbuild, re.M | re.S)
+    return re.findall(r"'([^']+)'", match.group(1)) if match else []
+
+
+def test_dependency_names_treats_missing_array_as_empty():
+    assert _dependency_names("pkgname=izlek\n", "checkdepends") == []
+
+
+def test_update_script_leaves_files_alone_when_check_fails(tmp_path):
+    pkgbuild = PKGBUILD.read_text(encoding="utf-8")
+    old_srcinfo = SRCINFO.read_text(encoding="utf-8")
+    (tmp_path / "PKGBUILD").write_text(pkgbuild, encoding="utf-8")
+    (tmp_path / ".SRCINFO").write_text(old_srcinfo, encoding="utf-8")
+    new_pkgbuild, _ = rewrite(
+        pkgbuild, old_srcinfo, parse_pkgbuild(PKGBUILD)["pkgver"], "9.8.7", "b" * 64
+    )
+    with pytest.raises(SystemExit):
+        # The stale .SRCINFO does not match the new PKGBUILD.
+        write_checked(tmp_path, new_pkgbuild, old_srcinfo)
+    assert (tmp_path / "PKGBUILD").read_text(encoding="utf-8") == pkgbuild
+    assert sorted(path.name for path in tmp_path.iterdir()) == [".SRCINFO", "PKGBUILD"]

@@ -108,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         "sources": sources,
     }
     OUTPUT.write_text(json.dumps(module, indent=2) + "\n", encoding="utf-8")
-    print(f"{OUTPUT.relative_to(ROOT)}: {len(sources)} wheel")
+    print(f"{OUTPUT.relative_to(ROOT)}: {len(sources)} wheel dosyası")
     return 0
 
 

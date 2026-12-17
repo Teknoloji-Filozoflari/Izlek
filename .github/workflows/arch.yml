@@ -84,6 +84,8 @@ jobs:
         run: |
           set -euo pipefail
           pacman -U --noconfirm izlek-*.pkg.tar.zst
+          # namcap only advises (it flags qt6-svg, which QML loads at run time),
+          # so its findings are shown in the log but do not fail the job.
           namcap PKGBUILD izlek-*.pkg.tar.zst || true
           pacman -Ql izlek | grep -E '/usr/(bin|share/(applications|icons|metainfo))/'
           desktop-file-validate /usr/share/applications/izlek.desktop

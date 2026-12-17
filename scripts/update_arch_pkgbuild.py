@@ -10,8 +10,10 @@ files in the repository are left untouched.
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +51,21 @@ def rewrite(pkgbuild: str, srcinfo: str, old: str, new: str, digest: str):
     return pkgbuild, srcinfo
 
 
+
+def write_checked(out: Path, pkgbuild: str, srcinfo: str) -> None:
+    """Check the new files in a scratch folder, then replace the old ones.
+
+    A failed check leaves ``out`` untouched.
+    """
+    out.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out) as scratch:
+        staged = Path(scratch)
+        (staged / "PKGBUILD").write_text(pkgbuild, encoding="utf-8")
+        (staged / ".SRCINFO").write_text(srcinfo, encoding="utf-8")
+        assert_srcinfo_matches(parse_pkgbuild(staged / "PKGBUILD"), staged / ".SRCINFO")
+        os.replace(staged / "PKGBUILD", out / "PKGBUILD")
+        os.replace(staged / ".SRCINFO", out / ".SRCINFO")
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("version", help="örnek: 1.2.1 (v öneki olmadan)")
@@ -70,10 +87,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     out = args.out.resolve() if args.out else PKGBUILD.parent
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "PKGBUILD").write_text(pkgbuild, encoding="utf-8")
-    (out / ".SRCINFO").write_text(srcinfo, encoding="utf-8")
-    assert_srcinfo_matches(parse_pkgbuild(out / "PKGBUILD"), out / ".SRCINFO")
+    write_checked(out, pkgbuild, srcinfo)
     print(f"PKGBUILD → v{version} sha256={digest}")
     return 0
 

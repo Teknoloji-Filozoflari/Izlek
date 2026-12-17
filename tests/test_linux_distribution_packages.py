@@ -61,7 +61,8 @@ def test_flatpak_python_deps_cover_runtime_dependencies():
     for source in module["sources"]:
         assert source["url"].startswith("https://files.pythonhosted.org/")
         assert re.fullmatch(r"[0-9a-f]{64}", source["sha256"])
-        assert set(source.get("only-arches", ["x86_64"])) <= {"x86_64", "aarch64"}
+        # A source without only-arches is pure Python and serves every arch.
+        assert set(source.get("only-arches", [])) <= {"x86_64", "aarch64"}
     for arch in ("x86_64", "aarch64"):
         native = [
             source for source in module["sources"]
