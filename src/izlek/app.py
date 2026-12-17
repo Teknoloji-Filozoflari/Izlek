@@ -45,6 +45,34 @@ _PACKAGE_DIR = Path(__file__).resolve().parent
 _MAIN_QML = _PACKAGE_DIR / "ui/qml/Main.qml"
 _GALLERY_QML = _PACKAGE_DIR / "ui/qml/ComponentsGallery.qml"
 _APP_ICON = _PACKAGE_DIR / "resources/icons/izlek.svg"
+_APP_ICON_PNGS = _PACKAGE_DIR / "resources/icons/app"
+# Windows groups taskbar buttons by this ID. Without it a source run is shown
+# as python.exe with Python's icon instead of İzlek's.
+WINDOWS_APP_USER_MODEL_ID = "TeknolojiFilozoflari.Izlek"
+
+
+def app_icon() -> QIcon:
+    """İzlek's logo at every size, from PNGs so no Qt SVG plugin is needed."""
+    icon = QIcon()
+    for path in sorted(_APP_ICON_PNGS.glob("izlek-*.png")):
+        icon.addFile(str(path))
+    if icon.isNull():
+        icon = QIcon(str(_APP_ICON))
+    return icon
+
+
+def _set_windows_app_user_model_id() -> None:
+    """Give the process its own taskbar identity before any window exists."""
+    if sys.platform != "win32":
+        return
+    try:
+        import ctypes
+
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
+            WINDOWS_APP_USER_MODEL_ID
+        )
+    except (AttributeError, OSError):
+        pass
 
 
 def create_application(
@@ -78,10 +106,11 @@ def create_application(
     year_review_controller: YearReviewController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
+    _set_windows_app_user_model_id()
     application = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
     application.setApplicationName("İzlek")
     application.setDesktopFileName("izlek")
-    application.setWindowIcon(QIcon(str(_APP_ICON)))
+    application.setWindowIcon(app_icon())
 
     shared_metadata = metadata_settings or MetadataSettings()
     settings_path = app_paths().config / "window.ini"
@@ -171,9 +200,7 @@ def create_application(
         engine.rootContext().setContextProperty("customListsController", custom_lists)
         application.aboutToQuit.connect(custom_lists.close)
         controller.tokenSaved.connect(custom_lists.refresh_token)
-        discover = discover_controller or DiscoverController(
-            settings=settings, parent=engine
-        )
+        discover = discover_controller or DiscoverController(parent=engine)
         if discover.parent() is None:
             discover.setParent(engine)
         engine.rootContext().setContextProperty("discoverController", discover)

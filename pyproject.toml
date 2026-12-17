@@ -49,6 +49,8 @@ izlek = [
     "ui/qml/**/*.qml",
     "ui/qml/**/qmldir",
     "resources/icons/*.svg",
+    "resources/icons/*.ico",
+    "resources/icons/app/*.png",
     "resources/desktop/*.desktop",
     "resources/images/*.svg",
     "i18n/locales/*.json",

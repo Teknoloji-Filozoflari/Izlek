@@ -96,6 +96,7 @@ T.Button {
                 placeholderText: control.searchPlaceholder
                 color: Tokens.Theme.textPrimary
                 placeholderTextColor: Tokens.Theme.textMuted
+                verticalAlignment: TextInput.AlignVCenter
                 font.pixelSize: Tokens.Theme.textBody
                 background: Rectangle {
                     color: Tokens.Theme.surface

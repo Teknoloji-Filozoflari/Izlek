@@ -43,6 +43,7 @@ ColumnLayout {
         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
         color: Tokens.Theme.textPrimary
         placeholderTextColor: Tokens.Theme.textMuted
+        verticalAlignment: TextInput.AlignVCenter
         selectionColor: Tokens.Theme.accentSurface
         selectedTextColor: Tokens.Theme.textPrimary
         font.pixelSize: Tokens.Theme.textBody

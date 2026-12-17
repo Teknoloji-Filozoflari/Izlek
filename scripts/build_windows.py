@@ -36,6 +36,7 @@ def validate_bundle(directory: Path) -> Path:
         directory / "izlek.exe",
         directory / "_internal/izlek/ui/qml/Main.qml",
         directory / "_internal/izlek/resources/icons/izlek.svg",
+        directory / "_internal/izlek/resources/icons/app/izlek-256.png",
         directory / "_internal/izlek/db/migrations/env.py",
     ]
     for migration in (PROJECT_ROOT / "src/izlek/db/migrations/versions").glob("*.py"):

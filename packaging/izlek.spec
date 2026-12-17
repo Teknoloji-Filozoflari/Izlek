@@ -110,6 +110,13 @@ executable = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    # Without an icon Windows shows PyInstaller's default on izlek.exe, its
+    # shortcuts and the taskbar. scripts/render_app_icons.py makes this file.
+    icon=(
+        str(PACKAGE_ROOT / "resources/icons/izlek.ico")
+        if sys.platform == "win32"
+        else None
+    ),
 )
 
 bundle = COLLECT(

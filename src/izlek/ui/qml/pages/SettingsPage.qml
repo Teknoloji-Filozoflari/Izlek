@@ -250,6 +250,7 @@ Rectangle {
                                     placeholderText: sourceCard.modelData.credentialLabel || "API kimliği"
                                     color: Tokens.Theme.textPrimary
                                     placeholderTextColor: Tokens.Theme.textMuted
+                                    verticalAlignment: TextInput.AlignVCenter
                                     background: Rectangle {
                                         color: Tokens.Theme.surface
                                         radius: Tokens.Theme.radiusSm
@@ -285,31 +286,6 @@ Rectangle {
                     options: ["Koyu", "Açık"]
                     currentIndex: themeController.isLight ? 1 : 0
                     onSelected: function(index) { themeController.setModeIndex(index) }
-                }
-            }
-
-            Card {
-                objectName: "discoverSettingsCard"
-                title: page.tr("settings.discover")
-                Label {
-                    Layout.fillWidth: true
-                    text: page.tr("settings.discover_for_you_help")
-                    color: Tokens.Theme.textSecondary
-                    wrapMode: Text.WordWrap
-                }
-                RowLayout {
-                    Layout.fillWidth: true
-                    Label {
-                        Layout.fillWidth: true
-                        text: page.tr("settings.discover_for_you")
-                        color: Tokens.Theme.textPrimary
-                    }
-                    Switch {
-                        objectName: "showForYouSwitch"
-                        checked: discoverController.showForYou
-                        onToggled: discoverController.setShowForYou(checked)
-                        Accessible.name: page.tr("settings.discover_for_you")
-                    }
                 }
             }
 
@@ -439,6 +415,7 @@ Rectangle {
                                 Accessible.name: page.tr("transfer.imdb_list_name")
                                 color: Tokens.Theme.textPrimary
                                 placeholderTextColor: Tokens.Theme.textMuted
+                                verticalAlignment: TextInput.AlignVCenter
                                 onTextEdited: dataCard.transfer.setImdbListName(text)
                                 background: Rectangle {
                                     color: Tokens.Theme.surface

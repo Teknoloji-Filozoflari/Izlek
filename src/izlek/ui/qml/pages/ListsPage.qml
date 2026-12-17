@@ -359,8 +359,10 @@ Rectangle {
         width: Math.min(400, page.width - 2 * Tokens.Theme.spaceLg)
         x: (page.width - width) / 2
         y: (page.height - height) / 2
-        closePolicy: Popup.CloseOnEscape
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+        padding: Tokens.Theme.spaceLg
         onOpened: nameInput.forceActiveFocus()
+        header: DialogTitle { text: nameDialog.title }
         contentItem: ColumnLayout {
             spacing: Tokens.Theme.spaceMd
             FilterTextField {
@@ -371,10 +373,21 @@ Rectangle {
                 maximumLength: 200
                 onAccepted: nameDialog.save()
             }
-            IzlekButton {
-                text: nameDialog.editing ? "Kaydet" : "Oluştur"
-                enabled: nameInput.text.trim().length > 0
-                onClicked: nameDialog.save()
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: Tokens.Theme.spaceSm
+                Item { Layout.fillWidth: true }
+                IzlekButton {
+                    objectName: "listNameCancel"
+                    text: (i18n.revision, i18n.t("common.cancel"))
+                    variant: "secondary"
+                    onClicked: nameDialog.close()
+                }
+                IzlekButton {
+                    text: nameDialog.editing ? "Kaydet" : "Oluştur"
+                    enabled: nameInput.text.trim().length > 0
+                    onClicked: nameDialog.save()
+                }
             }
         }
         function save() {

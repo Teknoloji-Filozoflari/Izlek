@@ -8,6 +8,10 @@ TextField {
     implicitWidth: 320
     leftPadding: 44
     rightPadding: clearButton.visible ? 46 : Tokens.Theme.spaceMd
+    topPadding: 0
+    bottomPadding: 0
+    // Native styles (Windows) align text to the top unless told otherwise.
+    verticalAlignment: TextInput.AlignVCenter
     placeholderText: (i18n.revision, i18n.t("search.placeholder"))
     color: Tokens.Theme.textPrimary
     placeholderTextColor: Tokens.Theme.textMuted

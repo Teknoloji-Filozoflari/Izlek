@@ -511,7 +511,7 @@ Rectangle {
             }
             RowLayout {
                 Layout.fillWidth: true
-                TextField {
+                FilterTextField {
                     id: universeName
                     objectName: "universeName"
                     Layout.fillWidth: true

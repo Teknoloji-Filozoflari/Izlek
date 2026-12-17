@@ -184,11 +184,17 @@ def test_people_page_in_the_shell(monkeypatch, tmp_path):
         QTest.keyClick(window, Qt.Key.Key_9, Qt.KeyboardModifier.ControlModifier)
         application.processEvents()
         assert window.property("currentIndex") == 9
-        assert _wait_for(lambda: len(_items(window, "peopleNewsCard")) == 1, 3000)
         grid = _items(window, "peopleGrid")[0]
         assert _wait_for(lambda: len(grid.childItems()) >= 2, 3000)
         card = [item for item in grid.childItems() if item.property("item")][0]
         assert _plain(card.property("item"))["name"] == "Denis Villeneuve"
+        # Films stay behind the director's card: no news strip on the overview
+        # and no film title on the card itself.
+        assert _items(window, "peopleNewsCard") == []
+        assert _items(window, "peopleNews") == []
+        line = [item for item in _items(window, "personLine") if item.isVisible()]
+        assert all("Dune" not in item.property("text") for item in line)
+        assert _items(window, "peopleRow") == []
         _click(window, card)
         assert _wait_for(lambda: controller.detailId == 137427, 2000)
         assert _wait_for(lambda: len(_items(window, "peopleRow")) == 4, 3000)

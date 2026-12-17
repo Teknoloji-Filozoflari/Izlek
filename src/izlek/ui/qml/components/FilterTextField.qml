@@ -12,6 +12,11 @@ TextField {
     focusPolicy: Qt.StrongFocus
     leftPadding: Tokens.Theme.spaceSm
     rightPadding: Tokens.Theme.spaceSm
+    topPadding: 0
+    bottomPadding: 0
+    // Native styles (Windows) align text to the top unless told otherwise.
+    verticalAlignment: TextInput.AlignVCenter
+    font.pixelSize: Tokens.Theme.textBody
     background: Rectangle {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusSm

@@ -14,6 +14,7 @@ from PySide6.QtCore import (
     qInstallMessageHandler,
 )
 from PySide6.QtGui import QGuiApplication
+from PySide6.QtQml import QQmlExpression
 from PySide6.QtQuick import QQuickItem
 from PySide6.QtTest import QTest
 
@@ -354,7 +355,21 @@ def test_ctrl_k_works_across_pages_escape_and_result_opens_detail(
         QTest.keyClick(window, Qt.Key.Key_Space)
         list_dialog = window.findChild(QObject, "movieListDialog")
         wait_for(application, lambda: list_dialog.property("opened"))
+        # The dialog has a themed title and a visible way out, not only Esc.
+        assert list_dialog.property("header").property("text") == "Listeye Ekle"
+        list_cancel = window.findChild(QQuickItem, "movieListCancel")
+        list_cancel.forceActiveFocus()
+        QTest.keyClick(window, Qt.Key.Key_Space)
+        wait_for(application, lambda: not list_dialog.property("visible"))
+        list_open.forceActiveFocus()
+        QTest.keyClick(window, Qt.Key.Key_Space)
+        wait_for(application, lambda: list_dialog.property("opened"))
         list_name = window.findChild(QQuickItem, "movieListName")
+        assert QQmlExpression(
+            engine.rootContext(),
+            list_name,
+            "verticalAlignment === Qt.AlignVCenter",
+        ).evaluate()[0]
         list_name.setProperty("text", "Hafta Sonu")
         list_add = window.findChild(QQuickItem, "movieListAdd")
         list_add.forceActiveFocus()

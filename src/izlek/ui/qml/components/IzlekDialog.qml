@@ -22,12 +22,9 @@ Dialog {
     onAccepted: confirmed()
     Overlay.modal: Rectangle { color: Tokens.Theme.scrim }
 
-    header: Label {
+    header: DialogTitle {
         text: dialog.title
-        color: Tokens.Theme.textPrimary
-        font.pixelSize: Tokens.Theme.textEmpty
-        font.weight: Tokens.Theme.weightDemiBold
-        padding: Tokens.Theme.spaceLg
+        bottomPadding: Tokens.Theme.spaceLg
     }
 
     contentItem: ColumnLayout {
