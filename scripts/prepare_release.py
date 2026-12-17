@@ -62,10 +62,16 @@ DOWNLOADS = (
         "Fedora 43+",
         "dnf ile kurulum",
     ),
+    Download(
+        "Izlek-{version}-x86_64.flatpak",
+        "Izlek-Linux-x86_64.flatpak",
+        "Linux · Flatpak",
+        "Mint, Fedora, openSUSE, elementary ve diğerleri",
+    ),
 )
 
 # Checksum files produced next to installers by the build scripts.
-VERIFIED_BY_SIDECAR = ("windows-x64-setup.exe", ".dmg", ".AppImage")
+VERIFIED_BY_SIDECAR = ("windows-x64-setup.exe", ".dmg", ".AppImage", ".flatpak")
 
 
 def project_version() -> str:
@@ -116,7 +122,8 @@ def download_table(tag: str, upload: Path) -> str:
         "Paketler imzasızdır. İlk açılışta Windows SmartScreen'de "
         "**Ek bilgi → Yine de çalıştır**, macOS'ta **Sistem Ayarları → "
         "Gizlilik ve Güvenlik → Yine de Aç** seçilir. Linux AppImage için "
-        "`chmod +x` yeterli. Ayrıntılar: "
+        "`chmod +x` yeterli; Flatpak için `flatpak install --user "
+        "Izlek-Linux-x86_64.flatpak`. Arch ve NixOS kurulumu ve ayrıntılar: "
         f"[kurulum rehberi]({REPOSITORY}/blob/{tag}/docs/install.md).",
         "",
         "Doğrulama için `SHA256SUMS` dosyasını kullanabilirsin "

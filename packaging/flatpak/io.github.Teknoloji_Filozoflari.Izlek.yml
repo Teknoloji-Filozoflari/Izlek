@@ -1,0 +1,58 @@
+# Flatpak manifest for İzlek.
+# PySide6 comes from Flathub's io.qt.PySide.BaseApp; the other Python
+# dependencies are pinned wheels in python3-deps.json, regenerated with
+# packaging/flatpak/generate_python_deps.py.
+id: io.github.Teknoloji_Filozoflari.Izlek
+runtime: org.kde.Platform
+runtime-version: '6.10'
+sdk: org.kde.Sdk
+base: io.qt.PySide.BaseApp
+base-version: '6.10'
+command: izlek
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # TMDB token in the desktop keyring (GNOME Keyring / KWallet).
+  - --talk-name=org.freedesktop.secrets
+build-options:
+  env:
+    - BASEAPP_REMOVE_WEBENGINE=1
+    - BASEAPP_DISABLE_NUMPY=1
+cleanup-commands:
+  - /app/cleanup-BaseApp.sh
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - '*.a'
+modules:
+  - python3-deps.json
+
+  - name: izlek
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-deps --no-build-isolation --no-index --prefix=${FLATPAK_DEST} .
+      - install -Dm644 packaging/linux/${FLATPAK_ID}.metainfo.xml ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - sed -i "s|<launchable type=\"desktop-id\">izlek.desktop</launchable>|<launchable type=\"desktop-id\">${FLATPAK_ID}.desktop</launchable>|" ${FLATPAK_DEST}/share/metainfo/${FLATPAK_ID}.metainfo.xml
+      - install -Dm644 src/izlek/resources/desktop/izlek.desktop ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
+      - desktop-file-edit --set-icon=${FLATPAK_ID} --set-key=StartupWMClass --set-value=${FLATPAK_ID} ${FLATPAK_DEST}/share/applications/${FLATPAK_ID}.desktop
+      - install -Dm644 src/izlek/resources/icons/izlek.svg ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/${FLATPAK_ID}.svg
+      - |
+        for png in src/izlek/resources/icons/app/izlek-*.png; do
+          size="${png##*-}"; size="${size%.png}"
+          install -Dm644 "$png" "${FLATPAK_DEST}/share/icons/hicolor/${size}x${size}/apps/${FLATPAK_ID}.png"
+        done
+    sources:
+      # Local builds and CI use the checked-out tree. A Flathub submission
+      # replaces this with a `type: git` source pinned to a release tag.
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .flatpak-builder
+          - flatpak_app
+          - repo
+          - build
+          - dist
