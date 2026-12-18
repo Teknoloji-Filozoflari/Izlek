@@ -12,6 +12,7 @@ from PySide6.QtTest import QTest
 
 from izlek.app import create_application
 from izlek.security.token_store import StoredToken
+from izlek.services.discover import page_size_for_columns
 from izlek.services.personal_media import PersonalMediaService
 from izlek.tmdb.models import MovieSearchResults, TvSearchResults
 from izlek.ui.controllers.discover_controller import DiscoverController
@@ -180,7 +181,8 @@ def test_discover_page_filters_and_dense_results(tmp_path, monkeypatch):
         _wait_for(
             application,
             lambda: not discover.busy
-            and discover.pageSize % grid.property("columns") == 0,
+            and discover.pageSize
+            == page_size_for_columns(grid.property("columns")),
         )
 
         def labels(item):

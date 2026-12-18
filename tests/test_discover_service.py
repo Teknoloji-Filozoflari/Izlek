@@ -167,6 +167,27 @@ def test_window_spans_tmdb_pages_without_gaps(initialized_factory):
     service._preferences.close()
 
 
+class _RepeatingClient(_PagedClient):
+    """Popularity shifted between requests: page 2 repeats title 5."""
+
+    def discover_movie(self, **filters):
+        result = super().discover_movie(**filters)
+        if filters["page"] == 2:
+            result.results[0].id = 5
+        return result
+
+
+def test_window_skips_repeated_titles_and_keeps_rows_full(initialized_factory):
+    client = _RepeatingClient()
+    service = DiscoverService(client, PersonalMediaService(initialized_factory))
+    page = service.fetch_window("movie", page=1, page_size=24)
+    ids = [item["id"] for item in page.items]
+    assert len(ids) == 24
+    assert len(set(ids)) == 24
+    assert ids == [*range(1, 21), 22, 23, 24, 25]
+    service._preferences.close()
+
+
 def test_window_stops_at_the_last_tmdb_page(initialized_factory):
     client = _PagedClient(total_results=30)
     service = DiscoverService(client, PersonalMediaService(initialized_factory))

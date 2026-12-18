@@ -119,9 +119,13 @@ class DiscoverService:
             collected.extend(result.items)
         offset = start - (first - 1) * TMDB_PAGE_SIZE
         items: list[dict[str, Any]] = []
-        seen: set[int] = set()
-        # Popularity can shift between two requests and repeat a title.
-        for item in collected[offset:offset + page_size]:
+        # Popularity can shift between two requests and repeat a title. Skip
+        # repeats, including titles the previous app page already showed, and
+        # fill the gap from the titles after the window so rows stay full.
+        seen = {item["id"] for item in collected[:offset]}
+        for item in collected[offset:]:
+            if len(items) >= page_size:
+                break
             if item["id"] not in seen:
                 seen.add(item["id"])
                 items.append(item)

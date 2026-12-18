@@ -184,6 +184,31 @@ def test_new_page_starts_at_the_top():
         app.processEvents()
 
 
+def test_dismissing_a_card_keeps_the_scroll_position():
+    app = QGuiApplication.instance() or QGuiApplication([])
+    engine, source, window = _load(app)
+    try:
+        grid = window.findChild(QQuickItem, "stableGrid")
+        items = _items(40)
+        source.set_items(items)
+        QTest.qWait(50)
+        columns = grid.property("columns")
+        grid.setProperty("contentY", 2 * grid.property("cellHeight"))
+        QTest.qWait(50)
+        position = grid.property("contentY")
+        assert position > 0
+        dismissed = items[2 * columns + 1]
+        # "Bir daha önerme" drops one visible title from the page.
+        source.set_items([item for item in items if item is not dismissed])
+        QTest.qWait(50)
+        assert grid.property("contentY") == position
+        assert dismissed["title"] not in _titles(grid)
+        assert items[2 * columns + 2]["title"] in _titles(grid)
+    finally:
+        engine.deleteLater()
+        app.processEvents()
+
+
 def test_scrolling_stops_on_whole_rows():
     app = QGuiApplication.instance() or QGuiApplication([])
     engine, source, window = _load(app)

@@ -16,7 +16,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   ve kurulum sihirbazında İzlek logosu görünür.
 - **Afiş ızgaraları**: afişler inerken Keşfet sayfası başa sıçramaz ve kartlar
   yeniden kurulmaz; kaydırma yerinde kalır. Aynı düzeltme detay sayfalarındaki
-  film şeritlerinde de geçerli.
+  film şeritlerinde de geçerli. "Bir daha önerme" ile bir kart kaldırılınca da
+  sayfa başa dönmez.
 - **Yarım kartlar**: Keşfet, Filmler ve Diziler ızgaraları kaydırınca satır
   başında durur; en üstte afişi kesik, yalnız adı görünen kart kalmaz.
 
