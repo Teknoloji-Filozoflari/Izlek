@@ -10,6 +10,21 @@ from izlek.tmdb.client import TmdbClient
 from izlek.tmdb.models import MovieSummary, TvSummary
 
 MIN_VOTE_COUNT = 100
+TMDB_PAGE_SIZE = 20
+TMDB_MAX_PAGES = 500
+MAX_COLUMNS = 40
+
+
+def page_size_for_columns(columns: int) -> int:
+    """Smallest whole-row page that still shows at least one TMDb page.
+
+    TMDb always answers with 20 titles; with 6 columns that leaves a last row
+    of 2 cards. Rounding up to full rows (24 for 6 columns, 21 for 7) keeps
+    every row of a Discover page filled.
+    """
+    columns = max(1, min(columns, MAX_COLUMNS))
+    rows = -(-TMDB_PAGE_SIZE // columns)
+    return columns * rows
 
 
 @dataclass(frozen=True)
@@ -19,6 +34,7 @@ class DiscoverPage:
     page: int
     total_pages: int
     items: list[dict[str, Any]]
+    total_results: int = 0
 
 
 class DiscoverService:
@@ -67,7 +83,65 @@ class DiscoverService:
             for item in result.results
         ]
         return DiscoverPage(
-            page=result.page, total_pages=result.total_pages, items=items
+            page=result.page,
+            total_pages=result.total_pages,
+            items=items,
+            total_results=result.total_results,
+        )
+
+    def fetch_window(
+        self,
+        kind: str,
+        *,
+        page: int = 1,
+        page_size: int = TMDB_PAGE_SIZE,
+        **filters: Any,
+    ) -> DiscoverPage:
+        """Load one app page of ``page_size`` titles from TMDb's 20-title pages.
+
+        The app page may start in the middle of a TMDb page and span the next
+        one, so up to two TMDb requests are made for the usual page sizes.
+        """
+        page = max(1, page)
+        page_size = max(1, page_size)
+        start = (page - 1) * page_size
+        first = start // TMDB_PAGE_SIZE + 1
+        last = (start + page_size - 1) // TMDB_PAGE_SIZE + 1
+        collected: list[dict[str, Any]] = []
+        total_results = 0
+        tmdb_pages = first
+        for tmdb_page in range(first, min(last, TMDB_MAX_PAGES) + 1):
+            if tmdb_page > first and tmdb_page > tmdb_pages:
+                break
+            result = self.fetch_page(kind, page=tmdb_page, **filters)
+            total_results = result.total_results
+            tmdb_pages = result.total_pages
+            collected.extend(result.items)
+        offset = start - (first - 1) * TMDB_PAGE_SIZE
+        items: list[dict[str, Any]] = []
+        # Popularity can shift between two requests and repeat a title. Skip
+        # repeats, including titles the previous app page already showed, and
+        # fill the gap from the titles after the window so rows stay full.
+        seen = {item["id"] for item in collected[:offset]}
+        for item in collected[offset:]:
+            if len(items) >= page_size:
+                break
+            if item["id"] not in seen:
+                seen.add(item["id"])
+                items.append(item)
+        tmdb_pages = max(1, min(tmdb_pages, TMDB_MAX_PAGES))
+        if page_size == TMDB_PAGE_SIZE:
+            total_pages = tmdb_pages
+        else:
+            available = min(
+                total_results or len(collected), tmdb_pages * TMDB_PAGE_SIZE
+            )
+            total_pages = max(1, -(-available // page_size))
+        return DiscoverPage(
+            page=page,
+            total_pages=total_pages,
+            items=items,
+            total_results=total_results,
         )
 
     @staticmethod

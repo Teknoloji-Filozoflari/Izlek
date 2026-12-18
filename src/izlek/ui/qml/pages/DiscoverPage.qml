@@ -111,9 +111,35 @@ Rectangle {
         onTriggered: page.runSearch()
     }
 
+    // TMDb pages hold 20 titles; ask for whole rows instead (24 with six
+    // columns) so the last row of a page is never left half empty.
+    property bool columnsSynced: false
+    function syncColumns() {
+        if (resultsGrid.width > 0 && typeof controller.setColumns === "function") {
+            columnsSynced = true
+            controller.setColumns(resultsGrid.columns)
+        }
+    }
+    // The first width is known only after layout; sync it at once so the
+    // opening page is not fetched twice. Later resizes wait for the window
+    // to settle.
+    function columnsMoved() {
+        if (columnsSynced)
+            columnsDebounce.restart()
+        else
+            Qt.callLater(page.syncColumns)
+    }
+
+    Timer {
+        id: columnsDebounce
+        interval: 250
+        onTriggered: page.syncColumns()
+    }
+
     Component.onCompleted: {
         quickLibraryController.refresh()
         updateSearchMedia()
+        syncColumns()
         applyFilters()
     }
     onVisibleChanged: {
@@ -445,6 +471,7 @@ Rectangle {
                         items: page.displayedItems
                         quickLibraryController: page.libraryActions
                         dismissController: page.searching ? null : personalController
+                        onColumnsChanged: page.columnsMoved()
                         onMediaActivated: function(media) {
                             page.mediaSelected(media.mediaType, media.id)
                         }

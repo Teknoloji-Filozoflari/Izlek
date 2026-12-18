@@ -13,6 +13,7 @@ from PySide6.QtTest import QTest
 
 from izlek.app import create_application
 from izlek.security.token_store import StoredToken
+from izlek.services.discover import page_size_for_columns
 from izlek.services.personal_media import PersonalMediaService
 from izlek.tmdb.models import MovieSearchResults, TvSearchResults
 from izlek.ui.controllers.discover_controller import DiscoverController
@@ -39,7 +40,7 @@ class _DiscoverClient:
             {
                 "page": filters["page"],
                 "total_pages": 2,
-                "total_results": 2,
+                "total_results": 40,
                 "results": [
                     {
                         "id": 10,
@@ -58,7 +59,7 @@ class _DiscoverClient:
             {
                 "page": filters["page"],
                 "total_pages": 2,
-                "total_results": 2,
+                "total_results": 40,
                 "results": [
                     {
                         "id": 20,
@@ -178,6 +179,13 @@ def test_discover_page_filters_and_dense_results(tmp_path, monkeypatch):
             window.resize(width, height)
             application.processEvents()
             assert filters.width() > 200 and grid.width() > 0
+        # Pages are sized to whole rows once the window width settles.
+        _wait_for(
+            application,
+            lambda: not discover.busy
+            and discover.pageSize
+            == page_size_for_columns(grid.property("columns")),
+        )
 
         def labels(item):
             found = [item] if item.objectName() == "filterOptionLabel" else []
@@ -336,5 +344,101 @@ def test_home_page_has_no_for_you_strip(monkeypatch, tmp_path):
         assert window.findChild(QQuickItem, "showForYouSwitch") is None
     finally:
         window.close()
+        discover.close()
+        application.processEvents()
+
+
+class _ManyResultsClient:
+    """100 popular titles over five TMDb pages of 20."""
+
+    def __init__(self):
+        self.pages = []
+
+    def discover_movie(self, **filters):
+        page = filters["page"]
+        self.pages.append(page)
+        return MovieSearchResults.model_validate(
+            {
+                "page": page,
+                "total_pages": 5,
+                "total_results": 100,
+                "results": [
+                    {
+                        "id": item_id,
+                        "title": f"Film {item_id}",
+                        "original_title": f"Film {item_id}",
+                        "release_date": "2026-01-01",
+                        "vote_average": 7.0,
+                    }
+                    for item_id in range((page - 1) * 20 + 1, page * 20 + 1)
+                ],
+            }
+        )
+
+    discover_tv = discover_movie
+
+
+def test_discover_page_size_keeps_first_title_when_columns_change(
+    initialized_factory,
+):
+    application = QGuiApplication.instance() or QGuiApplication([])
+    client = _ManyResultsClient()
+    controller = DiscoverController(
+        client=client,
+        images=_Images(),
+        preferences=PersonalMediaService(initialized_factory),
+    )
+    try:
+        controller.goToPage(1)
+        _wait_for(application, lambda: not controller.busy and bool(controller.items))
+        controller.goToPage(2)
+        _wait_for(
+            application,
+            lambda: not controller.busy and controller.items[0]["id"] == 21,
+        )
+        controller.setColumns(6)
+        _wait_for(
+            application,
+            lambda: not controller.busy and len(controller.items) == 24,
+        )
+        # Title 21 was first on the old page 2; it is on the new page 1.
+        assert controller.page == 1
+        assert controller.pageSize == 24
+        assert controller.totalPages == 5
+        assert [item["id"] for item in controller.items] == list(range(1, 25))
+    finally:
+        controller.close()
+
+
+def test_discover_rows_are_full_in_a_wide_window(
+    tmp_path, monkeypatch, initialized_factory
+):
+    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
+    application = QGuiApplication.instance() or QGuiApplication([])
+    discover = DiscoverController(
+        client=_ManyResultsClient(),
+        images=_Images(),
+        preferences=PersonalMediaService(initialized_factory),
+    )
+    application, engine, window = create_application(
+        token_controller=TokenController(store=_Store()),
+        discover_controller=discover,
+    )
+    try:
+        for width in (1366, 1600, 1920):
+            window.resize(width, 900)
+            grid = window.findChild(QQuickItem, "discoverResults")
+            columns = grid.property("columns")
+            _wait_for(
+                application,
+                lambda columns=columns: not discover.busy
+                and discover.pageSize % columns == 0
+                and len(discover.items) == discover.pageSize,
+            )
+            assert len(discover.items) >= 20
+            assert len(discover.items) % columns == 0
+    finally:
+        window.close()
+        engine.deleteLater()
         discover.close()
         application.processEvents()
