@@ -5,6 +5,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-18
+
 ### Added
 
 - **Flatpak paketi**: Linux Mint, openSUSE, Fedora Silverblue, elementary
@@ -324,6 +326,7 @@ paketlerinde yer alır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
+[1.2.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0
 [1.0.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.0.1
