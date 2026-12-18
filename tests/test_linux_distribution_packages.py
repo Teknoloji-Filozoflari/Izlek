@@ -65,7 +65,8 @@ def test_flatpak_python_deps_cover_runtime_dependencies():
         assert set(source.get("only-arches", [])) <= {"x86_64", "aarch64"}
     for arch in ("x86_64", "aarch64"):
         native = [
-            source for source in module["sources"]
+            source
+            for source in module["sources"]
             if arch in source.get("only-arches", [])
         ]
         assert any("pydantic_core" in source["url"] for source in native), arch
@@ -80,3 +81,11 @@ def test_nix_package_installs_icons_and_metainfo():
     nix = (ROOT / "packaging/nix/package.nix").read_text(encoding="utf-8")
     assert "icons/app/izlek-*.png" in nix
     assert f"{APP_ID}.metainfo.xml" in nix
+
+
+def test_privileged_flatpak_build_skips_pull_requests_from_forks():
+    workflow = (ROOT / ".github/workflows/flatpak.yml").read_text(encoding="utf-8")
+    assert "--privileged" in workflow
+    assert (
+        "github.event.pull_request.head.repo.full_name == github.repository" in workflow
+    )

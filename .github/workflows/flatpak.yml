@@ -18,6 +18,11 @@ permissions:
 
 jobs:
   build:
+    # flatpak-builder needs a privileged container, so pull requests from
+    # other accounts' forks do not run this job.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     container:
       image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10
