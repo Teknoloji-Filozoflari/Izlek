@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright İzlek contributors -->
+<component type="desktop-application">
+  <id>io.github.Teknoloji_Filozoflari.Izlek</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>İzlek</name>
+  <summary>Track the films and TV shows you watch, on your own computer</summary>
+  <summary xml:lang="tr">İzlediğin film ve dizileri kendi bilgisayarında takip et</summary>
+
+  <developer id="io.github.teknoloji_filozoflari">
+    <name>Teknoloji Filozofları</name>
+  </developer>
+
+  <description>
+    <p>
+      İzlek keeps the films and TV shows you have watched and want to watch in
+      one place. It remembers which episode you are on, lists upcoming
+      episodes and shows how much you watched over the year. There is no
+      account, no ads and no analytics: your library stays on your computer.
+    </p>
+    <ul>
+      <li>Movies, shows, episode progress and your own lists</li>
+      <li>Upcoming episodes for the next 7, 30 or 90 days</li>
+      <li>Film series, universes and award-winning titles</li>
+      <li>Follow actors and directors</li>
+      <li>Year in review with a shareable card</li>
+      <li>Import from IMDb, Trakt and Letterboxd; automatic backups</li>
+    </ul>
+    <p>
+      Film and TV information comes from TMDB and needs your own free TMDB
+      API Read Access Token.
+    </p>
+    <p xml:lang="tr">
+      İzlek, izlediğin ve izleyeceğin film ve dizileri tek yerde toplar. Hangi
+      bölümde kaldığını, yaklaşan bölümleri ve yıl boyunca ne kadar
+      izlediğini gösterir. Hesap, reklam ve analytics yoktur; kütüphanen
+      yalnız senin bilgisayarında durur.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">izlek.desktop</launchable>
+  <provides>
+    <binary>izlek</binary>
+  </provides>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+  </categories>
+  <keywords>
+    <keyword>film</keyword>
+    <keyword>movie</keyword>
+    <keyword>tv</keyword>
+    <keyword>series</keyword>
+    <keyword>watchlist</keyword>
+    <keyword>tmdb</keyword>
+    <keyword xml:lang="tr">dizi</keyword>
+  </keywords>
+
+  <url type="homepage">https://github.com/Teknoloji-Filozoflari/Izlek</url>
+  <url type="bugtracker">https://github.com/Teknoloji-Filozoflari/Izlek/issues</url>
+  <url type="vcs-browser">https://github.com/Teknoloji-Filozoflari/Izlek</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>Home</caption>
+      <image>https://raw.githubusercontent.com/Teknoloji-Filozoflari/Izlek/main/docs/screenshots/home.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Upcoming episodes</caption>
+      <image>https://raw.githubusercontent.com/Teknoloji-Filozoflari/Izlek/main/docs/screenshots/upcoming.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Year in review</caption>
+      <image>https://raw.githubusercontent.com/Teknoloji-Filozoflari/Izlek/main/docs/screenshots/year-review.png</image>
+    </screenshot>
+  </screenshots>
+
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.2.0" date="2026-12-16">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.0</url>
+      <description>
+        <p>First release for Windows, macOS and Linux together, with upcoming
+        episodes, series and universes, people, awards, year in review, IMDb
+        import and automatic backups.</p>
+      </description>
+    </release>
+  </releases>
+</component>

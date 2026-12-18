@@ -1,0 +1,64 @@
+name: Flatpak
+
+on:
+  workflow_dispatch:
+  workflow_call:
+  pull_request:
+    paths:
+      - packaging/flatpak/**
+      - packaging/linux/**
+      - .github/workflows/flatpak.yml
+
+concurrency:
+  group: flatpak-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # flatpak-builder needs a privileged container, so pull requests from
+    # other accounts' forks do not run this job.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:kde-6.10
+      options: --privileged
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate AppStream metadata and desktop entry
+        run: |
+          appstreamcli validate --no-net \
+            packaging/linux/io.github.Teknoloji_Filozoflari.Izlek.metainfo.xml
+          desktop-file-validate src/izlek/resources/desktop/izlek.desktop
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          manifest-path: packaging/flatpak/io.github.Teknoloji_Filozoflari.Izlek.yml
+          bundle: izlek.flatpak
+          upload-artifact: false
+          cache-key: flatpak-builder-${{ hashFiles('packaging/flatpak/**') }}
+      - name: Installed application opens offscreen
+        shell: bash
+        run: |
+          set -euo pipefail
+          flatpak install --user --noninteractive --assumeyes izlek.flatpak
+          flatpak run --env=QT_QPA_PLATFORM=offscreen \
+            --env=QT_QUICK_BACKEND=software \
+            io.github.Teknoloji_Filozoflari.Izlek --package-smoke-test
+          test -f "$HOME/.var/app/io.github.Teknoloji_Filozoflari.Izlek/data/izlek/izlek.sqlite3"
+      - name: Name bundle for release
+        shell: bash
+        run: |
+          version=$(python3 -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          mkdir -p out
+          mv izlek.flatpak "out/Izlek-${version}-x86_64.flatpak"
+          (cd out && sha256sum "Izlek-${version}-x86_64.flatpak" > "Izlek-${version}-x86_64.flatpak.sha256")
+      - uses: actions/upload-artifact@v4
+        with:
+          name: izlek-flatpak-x86_64
+          path: out/*
+          if-no-files-found: error

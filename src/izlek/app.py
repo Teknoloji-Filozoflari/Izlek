@@ -1,6 +1,7 @@
 """Qt Quick application entry point."""
 
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -49,6 +50,12 @@ _APP_ICON_PNGS = _PACKAGE_DIR / "resources/icons/app"
 # Windows groups taskbar buttons by this ID. Without it a source run is shown
 # as python.exe with Python's icon instead of İzlek's.
 WINDOWS_APP_USER_MODEL_ID = "TeknolojiFilozoflari.Izlek"
+
+
+def desktop_file_name(environ: dict[str, str] | None = None) -> str:
+    """Desktop entry id; Flatpak installs it under the application id."""
+    environ = os.environ if environ is None else environ
+    return environ.get("FLATPAK_ID") or "izlek"
 
 
 def app_icon() -> QIcon:
@@ -109,7 +116,7 @@ def create_application(
     _set_windows_app_user_model_id()
     application = QGuiApplication.instance() or QGuiApplication(sys.argv[:1])
     application.setApplicationName("İzlek")
-    application.setDesktopFileName("izlek")
+    application.setDesktopFileName(desktop_file_name())
     application.setWindowIcon(app_icon())
 
     shared_metadata = metadata_settings or MetadataSettings()

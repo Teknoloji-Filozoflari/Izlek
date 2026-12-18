@@ -39,9 +39,11 @@ Bağlantılar her zaman en yeni sürümü indirir:
 | **Linux** · çoğu dağıtım | [⬇ AppImage](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.AppImage) |
 | **Ubuntu / Debian / Mint** | [⬇ DEB paketi](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-amd64.deb) |
 | **Fedora** 43+ | [⬇ RPM paketi](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.rpm) |
+| **Linux** · Flatpak (Mint, openSUSE, Silverblue, elementary…) | [⬇ Flatpak](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.flatpak) |
+| **Arch / Manjaro / EndeavourOS** | [PKGBUILD ile kur](packaging/arch/README.md) |
 | **NixOS / Nix** | `nix run github:Teknoloji-Filozoflari/Izlek` |
 
-Adım adım kurulum, Arch ve Snap seçenekleri, dosya doğrulama:
+Dağıtımına göre hangi paketi seçeceğin, adım adım kurulum ve dosya doğrulama:
 [kurulum rehberi](docs/install.md). Tüm sürümler ve notları:
 [Releases](https://github.com/Teknoloji-Filozoflari/Izlek/releases).
 

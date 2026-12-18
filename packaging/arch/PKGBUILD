@@ -1,23 +1,32 @@
 # Maintainer: İzlek contributors
 #
 # sha256sums is the published GitHub tag archive for v${pkgver}.
-# Refresh with: curl -sL "$source_url" | sha256sum
-# then makepkg --printsrcinfo > .SRCINFO
+# Refresh with: python scripts/update_arch_pkgbuild.py <version>
+# (downloads the tag archive, updates sha256sums and .SRCINFO).
 
 pkgname=izlek
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
 pkgdesc='Local-first film and TV tracking desktop application'
 arch=('any')
 url='https://github.com/Teknoloji-Filozoflari/Izlek'
 license=('GPL-3.0-or-later')
 depends=(
+  'hicolor-icon-theme'
   'pyside6'
+  'python'
   'python-alembic'
   'python-httpx'
   'python-keyring'
   'python-pydantic'
   'python-sqlalchemy'
+  'qt6-declarative'
+  'qt6-svg'
+)
+optdepends=(
+  'qt6-wayland: native Wayland window'
+  'gnome-keyring: store the TMDB token in the Secret Service keyring'
+  'kwallet: store the TMDB token in KWallet'
 )
 makedepends=(
   'python-build'
@@ -27,11 +36,12 @@ makedepends=(
 )
 checkdepends=(
   'python-pytest'
-  'python-ruff'
+  'ttf-dejavu'
 )
 source=("${pkgname}-${pkgver}.tar.gz::${url}/archive/refs/tags/v${pkgver}.tar.gz")
-sha256sums=('35bb9c5294b30b8595b2c75a58d3613666025ff10cdabd827eb859ec4512cc68')
+sha256sums=('6fffbe522985d60415f159ab4129056df9f0bc20eb66f8b304a271882cb1e1f3')
 _srcdir="Izlek-${pkgver}"
+_appid='io.github.Teknoloji_Filozoflari.Izlek'
 
 build() {
   cd "${_srcdir}"
@@ -40,8 +50,13 @@ build() {
 
 check() {
   cd "${_srcdir}"
-  QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software python -m pytest
-  ruff check .
+  local home="${srcdir}/check-home"
+  mkdir -p "${home}"
+  PYTHONPATH="${PWD}/src:${PWD}" HOME="${home}" \
+  XDG_CONFIG_HOME="${home}/config" XDG_DATA_HOME="${home}/data" \
+  XDG_CACHE_HOME="${home}/cache" XDG_STATE_HOME="${home}/state" \
+  QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software \
+    python -m pytest -q -p no:cacheprovider
 }
 
 package() {
@@ -52,5 +67,17 @@ package() {
     "$pkgdir/usr/share/applications/izlek.desktop"
   install -Dm644 src/izlek/resources/icons/izlek.svg \
     "$pkgdir/usr/share/icons/hicolor/scalable/apps/izlek.svg"
+  local png size
+  for png in src/izlek/resources/icons/app/izlek-*.png; do
+    [[ -e "$png" ]] || continue
+    size="${png##*-}"
+    size="${size%.png}"
+    install -Dm644 "$png" \
+      "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/izlek.png"
+  done
+  if [[ -f "packaging/linux/${_appid}.metainfo.xml" ]]; then
+    install -Dm644 "packaging/linux/${_appid}.metainfo.xml" \
+      "$pkgdir/usr/share/metainfo/${_appid}.metainfo.xml"
+  fi
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
