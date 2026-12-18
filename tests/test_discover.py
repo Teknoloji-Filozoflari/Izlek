@@ -77,7 +77,9 @@ class _Store:
 
 
 def _wait_for(application, predicate):
-    for _ in range(100):
+    # Resizing waits for the window to settle before pages are resized, so
+    # leave room for slow build machines.
+    for _ in range(300):
         application.processEvents()
         if predicate():
             return

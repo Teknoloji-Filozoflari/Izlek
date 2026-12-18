@@ -353,7 +353,9 @@ class DiscoverController(QObject):
                 # grid refreshes a few times per page instead of twenty.
                 if not self._poster_notify_pending:
                     self._poster_notify_pending = True
-                    QTimer.singleShot(POSTER_NOTIFY_DELAY_MS, self._flush_posters)
+                    QTimer.singleShot(
+                        POSTER_NOTIFY_DELAY_MS, self, self._flush_posters
+                    )
                 return
 
     def _flush_posters(self) -> None:
