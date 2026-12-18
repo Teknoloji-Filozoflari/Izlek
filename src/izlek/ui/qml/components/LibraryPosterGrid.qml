@@ -22,6 +22,17 @@ GridView {
     cellHeight: Math.round(posterCardWidth * 1.5) + Tokens.Theme.cardInfoHeight + Tokens.Theme.gridGap
     clip: true
     boundsBehavior: Flickable.StopAtBounds
+    // Stop scrolling on row boundaries so the top row always shows whole
+    // cards (a half-scrolled row looked like cards without posters). The
+    // bottom margin makes the last scroll position land on a row too.
+    snapMode: GridView.SnapToRow
+    bottomMargin: {
+        var rows = columns > 0 ? Math.ceil(count / columns) : 0
+        var overflow = rows * cellHeight - height
+        if (overflow <= 0 || cellHeight <= 0) return 0
+        var rest = overflow % cellHeight
+        return rest > 0.5 ? cellHeight - rest : 0
+    }
     keyNavigationEnabled: true
 
     delegate: PosterCard {

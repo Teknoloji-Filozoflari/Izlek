@@ -4,16 +4,22 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from PySide6.QtCore import Property, QObject, QUrl, Signal, Slot
+from PySide6.QtCore import Property, QObject, QTimer, QUrl, Signal, Slot
 from sqlalchemy.exc import SQLAlchemyError
 
 from izlek.i18n import t
 from izlek.security.token_store import TokenStore
-from izlek.services.discover import DiscoverService
+from izlek.services.discover import (
+    TMDB_PAGE_SIZE,
+    DiscoverService,
+    page_size_for_columns,
+)
 from izlek.services.image_service import ImageService
 from izlek.services.personal_media import PersonalMediaService
 from izlek.tmdb.client import NetworkError, TmdbClient, TMDbError
 from izlek.ui.controllers.messages import network_unavailable
+
+POSTER_NOTIFY_DELAY_MS = 60
 
 
 def _local_url(path: Path) -> str:
@@ -61,8 +67,10 @@ class DiscoverController(QObject):
         self._max_score = 100
         self._page = 1
         self._total_pages = 1
+        self._page_size = TMDB_PAGE_SIZE
         self._busy = False
         self._error = ""
+        self._poster_notify_pending = False
         self._loaded.connect(self._apply_loaded)
         self._poster_ready.connect(self._apply_poster)
         self._hidden_ready.connect(self._apply_hidden)
@@ -86,6 +94,23 @@ class DiscoverController(QObject):
     @Property(int, notify=changed)
     def totalPages(self) -> int:
         return self._total_pages
+
+    @Property(int, notify=changed)
+    def pageSize(self) -> int:
+        return self._page_size
+
+    @Slot(int)
+    def setColumns(self, columns: int) -> None:
+        """Size pages to whole grid rows and keep the first visible title."""
+        size = page_size_for_columns(columns)
+        if size == self._page_size:
+            return
+        first_title = (self._page - 1) * self._page_size
+        self._page_size = size
+        if self._service is None or not (self._busy or self._source_items):
+            self.changed.emit()
+            return
+        self._load(first_title // size + 1)
 
     @Slot()
     def refresh_preferences(self) -> None:
@@ -211,6 +236,7 @@ class DiscoverController(QObject):
             self._country,
             self._min_score,
             self._max_score,
+            self._page_size,
         )
 
     @Slot()
@@ -238,11 +264,13 @@ class DiscoverController(QObject):
         country: str,
         min_score: int,
         max_score: int,
+        page_size: int = TMDB_PAGE_SIZE,
     ) -> None:
         try:
-            result = service.fetch_page(
+            result = service.fetch_window(
                 kind,
                 page=page,
+                page_size=page_size,
                 year=year,
                 genre_id=genre_id,
                 country=country,
@@ -321,8 +349,17 @@ class DiscoverController(QObject):
         for item in self._source_items:
             if item["id"] == item_id:
                 item["poster"] = url
-                self.changed.emit()
+                # Posters arrive one by one; publish them together so the
+                # grid refreshes a few times per page instead of twenty.
+                if not self._poster_notify_pending:
+                    self._poster_notify_pending = True
+                    QTimer.singleShot(POSTER_NOTIFY_DELAY_MS, self._flush_posters)
                 return
+
+    def _flush_posters(self) -> None:
+        self._poster_notify_pending = False
+        if not self._closed:
+            self.changed.emit()
 
     def close(self) -> None:
         self._closed = True

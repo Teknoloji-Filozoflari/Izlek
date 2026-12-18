@@ -1,6 +1,12 @@
 """DiscoverService owns TMDb Discover filters and suppression flags."""
 
-from izlek.services.discover import MIN_VOTE_COUNT, DiscoverService
+import pytest
+
+from izlek.services.discover import (
+    MIN_VOTE_COUNT,
+    DiscoverService,
+    page_size_for_columns,
+)
 from izlek.services.personal_media import PersonalMediaService
 from izlek.tmdb.models import MovieSearchResults, TvSearchResults
 
@@ -104,4 +110,69 @@ def test_discover_service_tv_page_without_hidden_ids(initialized_factory):
     page = service.fetch_page("tv", page=1)
     assert page.items[0]["title"] == "Show Original"
     assert page.items[0]["dismissed"] is False
+    service._preferences.close()
+
+
+class _PagedClient:
+    """Five TMDb pages of 20 titles: ids 1..100 in popularity order."""
+
+    def __init__(self, total_results=100):
+        self.pages = []
+        self.total_results = total_results
+
+    def discover_movie(self, **filters):
+        page = filters["page"]
+        self.pages.append(page)
+        first = (page - 1) * 20 + 1
+        last = min(page * 20, self.total_results)
+        return MovieSearchResults.model_validate(
+            {
+                "page": page,
+                "total_pages": -(-self.total_results // 20),
+                "total_results": self.total_results,
+                "results": [
+                    {
+                        "id": item_id,
+                        "title": f"Film {item_id}",
+                        "original_title": f"Film {item_id}",
+                        "release_date": "2026-01-01",
+                        "vote_average": 7.0,
+                    }
+                    for item_id in range(first, last + 1)
+                ],
+            }
+        )
+
+
+@pytest.mark.parametrize(
+    ("columns", "size"),
+    [(1, 20), (4, 20), (5, 20), (6, 24), (7, 21), (8, 24), (3, 21), (0, 20)],
+)
+def test_page_size_fills_whole_rows(columns, size):
+    assert page_size_for_columns(columns) == size
+    assert size % max(1, columns) == 0
+
+
+def test_window_spans_tmdb_pages_without_gaps(initialized_factory):
+    client = _PagedClient()
+    service = DiscoverService(client, PersonalMediaService(initialized_factory))
+    first = service.fetch_window("movie", page=1, page_size=24)
+    second = service.fetch_window("movie", page=2, page_size=24)
+    last = service.fetch_window("movie", page=5, page_size=24)
+    assert [item["id"] for item in first.items] == list(range(1, 25))
+    assert [item["id"] for item in second.items] == list(range(25, 49))
+    assert [item["id"] for item in last.items] == list(range(97, 101))
+    assert first.total_pages == 5
+    assert client.pages == [1, 2, 2, 3, 5]
+    service._preferences.close()
+
+
+def test_window_stops_at_the_last_tmdb_page(initialized_factory):
+    client = _PagedClient(total_results=30)
+    service = DiscoverService(client, PersonalMediaService(initialized_factory))
+    page = service.fetch_window("movie", page=1, page_size=24)
+    assert len(page.items) == 24
+    assert page.total_pages == 2
+    tail = service.fetch_window("movie", page=2, page_size=24)
+    assert [item["id"] for item in tail.items] == list(range(25, 31))
     service._preferences.close()

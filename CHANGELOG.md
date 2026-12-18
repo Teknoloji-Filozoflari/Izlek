@@ -14,9 +14,17 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   kapatır. Liste adı ve evren adı pencereleri de aynı görünümü alır.
 - **Uygulama logosu**: pencerede, Windows görev çubuğunda, `.exe` dosyasında
   ve kurulum sihirbazında İzlek logosu görünür.
+- **Afiş ızgaraları**: afişler inerken Keşfet sayfası başa sıçramaz ve kartlar
+  yeniden kurulmaz; kaydırma yerinde kalır. Aynı düzeltme detay sayfalarındaki
+  film şeritlerinde de geçerli.
+- **Yarım kartlar**: Keşfet, Filmler ve Diziler ızgaraları kaydırınca satır
+  başında durur; en üstte afişi kesik, yalnız adı görünen kart kalmaz.
 
 ### Changed
 
+- **Keşfet sayfa boyutu**: her sayfa pencereye sığan sütun sayısına göre tam
+  satırlarla dolar (6 sütunda 24, 7 sütunda 21 yapım). Son satırda yarım
+  kalan boşluk görünmez.
 - **Kişiler**: takip ettiğin yönetmen ve oyuncuların filmleri listede
   gösterilmez; filmler kişiye tıklayınca açılan sayfada görünür. "Takip
   ettiklerinden yenilikler" şeridi kaldırıldı.

@@ -111,9 +111,23 @@ Rectangle {
         onTriggered: page.runSearch()
     }
 
+    // TMDb pages hold 20 titles; ask for whole rows instead (24 with six
+    // columns) so the last row of a page is never left half empty.
+    function syncColumns() {
+        if (resultsGrid.width > 0 && typeof controller.setColumns === "function")
+            controller.setColumns(resultsGrid.columns)
+    }
+
+    Timer {
+        id: columnsDebounce
+        interval: 250
+        onTriggered: page.syncColumns()
+    }
+
     Component.onCompleted: {
         quickLibraryController.refresh()
         updateSearchMedia()
+        syncColumns()
         applyFilters()
     }
     onVisibleChanged: {
@@ -445,6 +459,7 @@ Rectangle {
                         items: page.displayedItems
                         quickLibraryController: page.libraryActions
                         dismissController: page.searching ? null : personalController
+                        onColumnsChanged: columnsDebounce.restart()
                         onMediaActivated: function(media) {
                             page.mediaSelected(media.mediaType, media.id)
                         }
