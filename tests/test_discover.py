@@ -1,5 +1,6 @@
 """Discover controller and QML page use score-ranked TMDb Discover endpoints."""
 
+import time
 from concurrent.futures import Future
 from pathlib import Path
 
@@ -76,8 +77,11 @@ class _Store:
         return StoredToken("test-only", "keyring")
 
 
-def _wait_for(application, predicate):
-    for _ in range(100):
+def _wait_for(application, predicate, timeout=10.0):
+    # The fetch runs on a worker thread; a busy build machine (for example
+    # the Nix sandbox) can need well over a second for the first page.
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
         application.processEvents()
         if predicate():
             return

@@ -5,6 +5,20 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Flatpak paketi**: Linux Mint, openSUSE, Fedora Silverblue, elementary
+  ve Flatpak destekleyen diğer dağıtımlar için `Izlek-Linux-x86_64.flatpak`
+  her sürümle birlikte gelir.
+- **Arch Linux**: PKGBUILD 1.2.0'a güncellendi; logo simgeleri ve AppStream
+  bilgisi de kurulur. Her sürümde AUR'a hazır `PKGBUILD` ve `.SRCINFO`
+  (`Izlek-AUR-PKGBUILD.tar.gz`) sürüm sayfasına eklenir. Paket CI'da gerçek
+  Arch Linux'ta derlenip denenir.
+- **AppStream bilgisi**: İzlek GNOME Yazılım ve KDE Discover'da adı,
+  açıklaması ve ekran görüntüleriyle görünür (Arch, Nix ve Flatpak paketleri).
+- **Kurulum rehberi**: dağıtıma göre hangi paketin seçileceğini gösteren
+  tablo; Flatpak, Arch ve NixOS adımları.
+
 ### Fixed
 
 - **Arama ve metin kutuları**: Windows'ta yer tutucu yazı ("Film ara ·

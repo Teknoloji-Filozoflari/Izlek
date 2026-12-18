@@ -11,6 +11,7 @@ Aşağıdaki bağlantılar her zaman en yeni sürümü indirir.
 | Linux · AppImage (çoğu dağıtım) | [Izlek-Linux-x86_64.AppImage](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.AppImage) |
 | Ubuntu / Debian / Mint | [Izlek-Linux-amd64.deb](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-amd64.deb) |
 | Fedora 43+ | [Izlek-Linux-x86_64.rpm](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.rpm) |
+| Linux · Flatpak | [Izlek-Linux-x86_64.flatpak](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.flatpak) |
 
 Mac'inin hangi işlemciyi kullandığını  → **Bu Mac Hakkında** penceresinde
 görürsün: "Apple M…" yazıyorsa Apple Silicon, "Intel" yazıyorsa Intel.
@@ -43,7 +44,23 @@ altında tutulur.
 
 ## Linux
 
-**AppImage** (kurulum gerektirmez):
+### Hangi paket?
+
+| Dağıtım | Önerilen | Diğer seçenek |
+| --- | --- | --- |
+| Ubuntu, Debian, Linux Mint, Pop!_OS, Zorin, elementary OS | DEB | Flatpak, AppImage |
+| Fedora 43+ (Workstation, KDE) | RPM | Flatpak |
+| Fedora Silverblue / Kinoite, Bazzite, SteamOS | Flatpak | AppImage |
+| Arch Linux, Manjaro, EndeavourOS, CachyOS | PKGBUILD (Arch) | Flatpak, AppImage |
+| NixOS ve Nix kullanan her sistem | Nix flake | Flatpak |
+| openSUSE Tumbleweed / Leap, Gentoo, Void, Solus | Flatpak | AppImage |
+| Alpine ve musl tabanlı sistemler | Flatpak | — |
+
+Hepsi aynı uygulamayı kurar. Kütüphanen paket türüne göre farklı yerde durur
+(Flatpak kendi klasörünü kullanır); paketi değiştirirsen **Ayarlar → Veriler →
+Dışa Aktar** ile alıp yeni kurulumda **İçe Aktar** ile geri yükle.
+
+### AppImage (kurulum gerektirmez)
 
 ```bash
 chmod +x Izlek-Linux-x86_64.AppImage
@@ -52,26 +69,11 @@ chmod +x Izlek-Linux-x86_64.AppImage
 
 FUSE yoksa `APPIMAGE_EXTRACT_AND_RUN=1 ./Izlek-Linux-x86_64.AppImage`.
 
-**DEB** (Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Pop!_OS 22.04+):
+### DEB (Ubuntu 22.04+, Debian 12+, Linux Mint 21+, Pop!_OS 22.04+)
 
 ```bash
 sudo apt install ./Izlek-Linux-amd64.deb
 ```
-
-**RPM** (Fedora 43 ve sonrası; daha eski sistemlerde AppImage'ı kullan):
-
-```bash
-sudo dnf install ./Izlek-Linux-x86_64.rpm
-```
-
-**Nix / NixOS:**
-
-```bash
-nix run github:Teknoloji-Filozoflari/Izlek
-```
-
-**Arch Linux:** [PKGBUILD rehberi](../packaging/arch/README.md).
-**Snap:** [Snap rehberi](../snap/README.md) (Snap Store'da değil).
 
 Ubuntu'da Qt çalışma zamanı eksikse:
 
@@ -79,6 +81,59 @@ Ubuntu'da Qt çalışma zamanı eksikse:
 sudo apt install libegl1 libgl1 libfontconfig1 libx11-6 libx11-xcb1 \
   libxcb1 libxkbcommon0 libxkbcommon-x11-0
 ```
+
+### RPM (Fedora 43 ve sonrası)
+
+```bash
+sudo dnf install ./Izlek-Linux-x86_64.rpm
+```
+
+RPM Fedora için derlenir; openSUSE ve eski Fedora sürümlerinde Flatpak'ı
+kullan.
+
+### Flatpak (çoğu dağıtım)
+
+İlk seferde Flathub'ı ekle (çoğu dağıtımda zaten ekli), sonra indirdiğin
+dosyayı kur:
+
+```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user ./Izlek-Linux-x86_64.flatpak
+flatpak run io.github.Teknoloji_Filozoflari.Izlek
+```
+
+Kurulumdan sonra İzlek uygulama menüsünde görünür. Flatpak gerekli KDE/Qt
+çalışma ortamını Flathub'dan bir kez indirir. Kaldırmak için
+`flatpak uninstall io.github.Teknoloji_Filozoflari.Izlek`; verilerin
+`~/.var/app/io.github.Teknoloji_Filozoflari.Izlek` altında kalır.
+
+### Arch Linux, Manjaro, EndeavourOS
+
+```bash
+git clone https://github.com/Teknoloji-Filozoflari/Izlek.git
+cd Izlek/packaging/arch
+makepkg -si
+```
+
+Paket Arch'ın kendi Qt ve Python paketlerini kullanır. Ayrıntılar:
+[Arch rehberi](../packaging/arch/README.md).
+
+### NixOS / Nix
+
+Denemek için:
+
+```bash
+nix run github:Teknoloji-Filozoflari/Izlek
+```
+
+Kalıcı kurulum için kullanıcı profiline ekle
+(`nix profile install github:Teknoloji-Filozoflari/Izlek`) ya da sistem
+yapılandırmana flake girdisi olarak ekle. Örnek yapılandırma:
+[Nix rehberi](../packaging/nix/README.md).
+
+### Snap
+
+[Snap rehberi](../snap/README.md) (Snap Store'da değil).
 
 ## İndirdiğin dosyayı doğrula
 

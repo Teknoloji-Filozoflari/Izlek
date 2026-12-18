@@ -41,9 +41,13 @@ Ardından `scripts/prepare_release.py`:
 - dosyaları **sürüm numarasız sabit adlarla** yükler
   (`Izlek-Windows-x64-Setup.exe`, `Izlek-macOS-AppleSilicon.dmg`,
   `Izlek-macOS-Intel.dmg`, `Izlek-Linux-x86_64.AppImage`,
-  `Izlek-Linux-amd64.deb`, `Izlek-Linux-x86_64.rpm`), kaynak arşivini ve tek
-  bir `SHA256SUMS` ekler,
+  `Izlek-Linux-amd64.deb`, `Izlek-Linux-x86_64.rpm`,
+  `Izlek-Linux-x86_64.flatpak`), kaynak arşivini ve tek bir `SHA256SUMS` ekler,
 - sürüm notlarının başına boyutlarıyla bir "İndir" tablosu koyar.
+
+Yayım işi ayrıca `scripts/update_arch_pkgbuild.py` ile o tag'e işaret eden
+`PKGBUILD` ve `.SRCINFO` dosyalarını `Izlek-AUR-PKGBUILD.tar.gz` olarak ekler;
+AUR'a yükleme elle yapılır ([Arch rehberi](../packaging/arch/README.md)).
 
 Sabit adlar sayesinde README ve [kurulum rehberi](install.md)
 `releases/latest/download/<ad>` bağlantılarıyla her zaman en yeni sürümü

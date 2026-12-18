@@ -69,6 +69,13 @@ python3.pkgs.buildPythonApplication {
       "$out/share/applications/izlek.desktop"
     install -Dm644 src/izlek/resources/icons/izlek.svg \
       "$out/share/icons/hicolor/scalable/apps/izlek.svg"
+    for png in src/izlek/resources/icons/app/izlek-*.png; do
+      size="''${png##*-}"; size="''${size%.png}"
+      install -Dm644 "$png" \
+        "$out/share/icons/hicolor/''${size}x''${size}/apps/izlek.png"
+    done
+    install -Dm644 packaging/linux/io.github.Teknoloji_Filozoflari.Izlek.metainfo.xml \
+      "$out/share/metainfo/io.github.Teknoloji_Filozoflari.Izlek.metainfo.xml"
   '';
   pythonImportsCheck = [ "izlek" "izlek.app" ];
 

@@ -5,13 +5,17 @@ on:
   push:
     paths:
       - packaging/arch/**
+      - packaging/linux/**
       - scripts/verify_arch_pkgbuild.py
+      - scripts/update_arch_pkgbuild.py
       - tests/test_arch_packaging.py
       - .github/workflows/arch.yml
   pull_request:
     paths:
       - packaging/arch/**
+      - packaging/linux/**
       - scripts/verify_arch_pkgbuild.py
+      - scripts/update_arch_pkgbuild.py
       - tests/test_arch_packaging.py
       - .github/workflows/arch.yml
 
@@ -39,3 +43,69 @@ jobs:
           python scripts/verify_arch_pkgbuild.py --offline
       - name: Download published tag archive and verify checksum
         run: python scripts/verify_arch_pkgbuild.py
+
+  # Build the package on real Arch Linux: once exactly as AUR users get it
+  # (published tag archive), once from this commit's tree.
+  makepkg:
+    runs-on: ubuntu-24.04
+    container: archlinux:latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [release-tag, this-commit]
+    steps:
+      - name: Install build tools
+        run: pacman -Syu --noconfirm --needed base-devel git namcap desktop-file-utils appstream
+      - uses: actions/checkout@v4
+      - name: Prepare build directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          useradd -m builder
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          mkdir /home/builder/pkg
+          cp packaging/arch/PKGBUILD /home/builder/pkg/
+          if [ "${{ matrix.source }}" = this-commit ]; then
+            ver=$(sed -n 's/^pkgver=//p' packaging/arch/PKGBUILD)
+            git config --global --add safe.directory "$PWD"
+            git archive --format=tar.gz --prefix="Izlek-${ver}/" HEAD \
+              -o "/home/builder/pkg/izlek-${ver}.tar.gz"
+            sed -i "s|^source=.*|source=(\"izlek-${ver}.tar.gz\")|; s|^sha256sums=.*|sha256sums=('SKIP')|" \
+              /home/builder/pkg/PKGBUILD
+          fi
+          chown -R builder /home/builder/pkg
+      - name: makepkg (build, check, package)
+        working-directory: /home/builder/pkg
+        run: sudo -u builder makepkg --syncdeps --noconfirm
+      - name: Install and inspect package
+        working-directory: /home/builder/pkg
+        shell: bash
+        run: |
+          set -euo pipefail
+          pacman -U --noconfirm izlek-*.pkg.tar.zst
+          # namcap only advises (it flags qt6-svg, which QML loads at run time),
+          # so its findings are shown in the log but do not fail the job.
+          namcap PKGBUILD izlek-*.pkg.tar.zst || true
+          pacman -Ql izlek | grep -E '/usr/(bin|share/(applications|icons|metainfo))/'
+          desktop-file-validate /usr/share/applications/izlek.desktop
+          if [ "${{ matrix.source }}" = this-commit ]; then
+            test -f /usr/share/icons/hicolor/256x256/apps/izlek.png
+            appstreamcli validate --no-net \
+              /usr/share/metainfo/io.github.Teknoloji_Filozoflari.Izlek.metainfo.xml
+          fi
+      - name: Installed application opens offscreen
+        shell: bash
+        run: |
+          set -euo pipefail
+          export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software
+          export XDG_CONFIG_HOME=/tmp/smoke/config XDG_DATA_HOME=/tmp/smoke/data
+          export XDG_CACHE_HOME=/tmp/smoke/cache XDG_STATE_HOME=/tmp/smoke/state
+          izlek --package-smoke-test
+          test -f "$XDG_DATA_HOME/izlek/izlek.sqlite3"
+      - uses: actions/upload-artifact@v4
+        if: matrix.source == 'this-commit'
+        with:
+          name: arch-package
+          path: /home/builder/pkg/izlek-*.pkg.tar.zst
+          if-no-files-found: error
