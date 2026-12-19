@@ -9,7 +9,7 @@ dosya SQLite dosya yolundan ve kurulumdan bağımsız kalır.
 
 ```json
 {
-  "schema_version": 5,
+  "schema_version": 6,
   "exported_at": "2026-10-03T18:00:00Z",
   "app_version": "0.1.0",
   "media": [],
@@ -25,7 +25,8 @@ dosya SQLite dosya yolundan ve kurulumdan bağımsız kalır.
 - `tracking`: Durum, manuel seçim bilgisi, `sort_order` kart sırası,
   `personal_rating`, `personal_note`, `dismissed`, film/dizi `watched_at`,
   `rewatch_count` ve yerel zaman damgaları.
-- `episodes`: İzlenen bölüm durumu ve izlenme zamanı.
+- `episodes`: İzlenen bölüm durumu, izlenme zamanı ve bölümün favori olup
+  olmadığı (`favorite`, şema 6 ile eklendi).
 - `favorites`: Durumdan bağımsız favori medya referansları.
 - `lists`: Özel listeler, sıraları ve medya üyelikleri.
 - `tags`: Kullanıcı etiketleri (`name`, `created_at`) ve etiketli medya
@@ -103,3 +104,7 @@ okuyamaz. Kişisel notların da JSON içinde bulunduğunu dışa aktarırken dik
 Sürüm 4 film/dizi `watched_at` ve `rewatch_count` alanlarını ekler. Sürüm 1–3
 okunur; eksik izlenme tarihi ve yeniden izleme sayısı yerel veriyi silmez.
 Eski İzlek sürümleri sürüm 4 yedeklerini okuyamaz.
+
+Sürüm 6 bölüm ilerlemesine `favorite` alanını ekler. Sürüm 1–5 okunur; alan
+yoksa bölüm favori değildir. İçe aktarma yerel favori işaretini kaldırmaz.
+Eski İzlek sürümleri sürüm 6 yedeklerini okuyamaz.

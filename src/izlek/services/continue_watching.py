@@ -53,8 +53,10 @@ class ContinueWatchingService:
             for entries in grouped.values():
                 media, user, _, _, _ = entries[0]
                 # A regular episode progress row or WATCHING status starts a show.
+                # A row that only marks an unwatched episode as a favourite does not.
                 if not (user and user.status == TrackingStatus.WATCHING) and not any(
-                    progress is not None for _, _, _, _, progress in entries
+                    progress is not None and (progress.watched or not progress.favorite)
+                    for _, _, _, _, progress in entries
                 ):
                     continue
                 seen = set()

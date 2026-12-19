@@ -9,6 +9,7 @@ from sqlalchemy import (
     CheckConstraint,
     Date,
     DateTime,
+    Float,
     ForeignKey,
     Integer,
     String,
@@ -168,6 +169,8 @@ class Episode(Base):
     air_date: Mapped[date | None] = mapped_column(Date)
     runtime: Mapped[int | None] = mapped_column(Integer)
     still_path: Mapped[str | None] = mapped_column(String(500))
+    vote_average: Mapped[float | None] = mapped_column(Float)
+    vote_count: Mapped[int | None] = mapped_column(Integer)
     last_synced_at: Mapped[datetime | None] = mapped_column(DateTime)
 
 
@@ -183,6 +186,9 @@ class EpisodeProgress(Base):
         Boolean, default=False, server_default=text("0"), nullable=False
     )
     watched_at: Mapped[datetime | None] = mapped_column(DateTime)
+    favorite: Mapped[bool] = mapped_column(
+        Boolean, default=False, server_default=text("0"), nullable=False
+    )
 
 
 class CustomList(Base):

@@ -158,7 +158,7 @@ def test_export_import_round_trip_preserves_equivalent_user_state(tmp_path):
             "tags",
             "followed_people",
         }
-        assert payload["schema_version"] == 5
+        assert payload["schema_version"] == 6
         assert "export-edilmemeli" not in raw
         assert "/tmp/private-cache" not in raw
         assert report["media"] == 2

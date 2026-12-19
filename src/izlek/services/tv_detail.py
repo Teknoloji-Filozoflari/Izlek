@@ -53,6 +53,27 @@ _STATUS_LABELS = {
 }
 
 
+# Fields of ``cached()`` that change with the user's own actions (progress,
+# status, favourite, lists). The UI refreshes only these after a click.
+USER_STATE_KEYS = frozenset(
+    {
+        "status",
+        "statusIsManual",
+        "favorite",
+        "lists",
+        "availableLists",
+        "seasons",
+        "watchedEpisodeCount",
+        "watchedRegularEpisodeCount",
+        "totalEpisodeCount",
+        "airedEpisodeCount",
+        "unwatchedAiredCount",
+        "missingEpisodeMetadataCount",
+        "newUnwatchedEpisodes",
+    }
+)
+
+
 def _date(value: str | None) -> date | None:
     try:
         return date.fromisoformat(value) if value else None
@@ -86,6 +107,8 @@ def store_season_detail(
             air_date=_date(episode.air_date),
             runtime=episode.runtime,
             still_path=episode.still_path,
+            vote_average=episode.vote_average if episode.vote_count else None,
+            vote_count=episode.vote_count,
             last_synced_at=synced_at,
         )
 
@@ -305,42 +328,104 @@ class TvDetailService:
             media = MediaRepository(session).get_by_tmdb(tv_id, MediaType.TV)
             return media is None or not metadata_is_fresh(media.last_synced_at, now=now)
 
+    def _user_fields(
+        self, session: Session, media: Any, detail: TvDetail | None = None
+    ) -> dict[str, Any]:
+        """Progress, status, favourite and list state for one saved show."""
+        user = UserMediaRepository(session).get(media.id)
+        list_repo = CustomListRepository(session)
+        fields: dict[str, Any] = {
+            "status": user.status.value if user and user.status else "",
+            "statusIsManual": bool(user and user.status_is_manual),
+            "favorite": bool(user.favorite) if user else False,
+            "lists": list_repo.list_names_for_media(media.id),
+            "availableLists": [entry.name for entry in list_repo.list_all()],
+        }
+        blob = media.metadata_json or {}
+        if detail is None and blob.get("detail"):
+            detail = TvDetail.model_validate(blob["detail"])
+        if detail is None:
+            rows = EpisodeRepository(session).list_for_media_with_progress(media.id)
+            seasons = SeasonRepository(session).list_for_media(media.id)
+            watched = sum(1 for _, _, progress in rows if progress and progress.watched)
+            season_entries = []
+            for season in seasons:
+                season_rows = [
+                    progress for row_season, _, progress in rows
+                    if row_season.id == season.id
+                ]
+                season_entries.append(
+                    {
+                        "number": season.season_number,
+                        "name": season.name or f"Sezon {season.season_number}",
+                        "episodeCount": len(season_rows),
+                        "watchedCount": sum(
+                            1 for progress in season_rows
+                            if progress and progress.watched
+                        ),
+                    }
+                )
+            fields.update(
+                {
+                    "seasons": season_entries,
+                    "watchedEpisodeCount": watched,
+                    "watchedRegularEpisodeCount": watched,
+                    "totalEpisodeCount": len(rows),
+                    "airedEpisodeCount": 0,
+                    "unwatchedAiredCount": 0,
+                    "missingEpisodeMetadataCount": 0,
+                    "newUnwatchedEpisodes": False,
+                }
+            )
+            return fields
+        progress, counts = self._progress(session, media.id, detail)
+        fields.update(
+            {
+                "seasons": [
+                    {
+                        "number": season.season_number,
+                        "name": season.name,
+                        "episodeCount": season.episode_count,
+                        "watchedCount": counts.get(season.season_number, 0),
+                    }
+                    for season in detail.seasons
+                ],
+                "watchedEpisodeCount": progress.watched_count,
+                "watchedRegularEpisodeCount": sum(
+                    count for number, count in counts.items() if number > 0
+                ),
+                "totalEpisodeCount": sum(
+                    max(0, season.episode_count)
+                    for season in detail.seasons
+                    if season.season_number > 0
+                ),
+                "airedEpisodeCount": progress.aired_count,
+                "unwatchedAiredCount": progress.unwatched_aired_count,
+                "missingEpisodeMetadataCount": progress.missing_metadata_count,
+                "newUnwatchedEpisodes": bool(
+                    user
+                    and user.status == TrackingStatus.WATCHED
+                    and progress.unwatched_aired_count > 0
+                ),
+            }
+        )
+        return fields
+
+    def user_state(self, tv_id: int) -> dict[str, Any] | None:
+        """Read only the user-owned part of ``cached()``: cheap after a click."""
+        with self._sessions()() as session:
+            media = MediaRepository(session).get_by_tmdb(tv_id, MediaType.TV)
+            if media is None:
+                return None
+            return self._user_fields(session, media)
+
     def cached(self, tv_id: int) -> dict[str, Any] | None:
         """Read saved TV metadata and user state, including watched counts."""
         with self._sessions()() as session:
             media = MediaRepository(session).get_by_tmdb(tv_id, MediaType.TV)
             if media is None:
                 return None
-            user = UserMediaRepository(session).get(media.id)
-            list_repo = CustomListRepository(session)
-            available_lists = list_repo.list_all()
-            selected_lists = list_repo.list_names_for_media(media.id)
             if not (media.metadata_json or {}).get("detail"):
-                rows = EpisodeRepository(session).list_for_media_with_progress(
-                    media.id
-                )
-                seasons = SeasonRepository(session).list_for_media(media.id)
-                watched = sum(
-                    1 for _, _, progress in rows if progress and progress.watched
-                )
-                season_entries = []
-                for season in seasons:
-                    season_watched = sum(
-                        1
-                        for row_season, _, progress in rows
-                        if row_season.id == season.id and progress and progress.watched
-                    )
-                    episode_count = sum(
-                        1 for row_season, _, _ in rows if row_season.id == season.id
-                    )
-                    season_entries.append(
-                        {
-                            "number": season.season_number,
-                            "name": season.name or f"Sezon {season.season_number}",
-                            "episodeCount": episode_count,
-                            "watchedCount": season_watched,
-                        }
-                    )
                 return {
                     "id": media.tmdb_id,
                     "title": media.original_title,
@@ -364,24 +449,11 @@ class TvDetailService:
                     "trailerUrl": "",
                     "similar": [],
                     "recommendations": [],
-                    "seasons": season_entries,
-                    "status": user.status.value if user and user.status else "",
-                    "statusIsManual": bool(user and user.status_is_manual),
-                    "favorite": bool(user.favorite) if user else False,
-                    "lists": selected_lists,
-                    "availableLists": [entry.name for entry in available_lists],
-                    "watchedEpisodeCount": watched,
-                    "watchedRegularEpisodeCount": watched,
-                    "totalEpisodeCount": len(rows),
-                    "airedEpisodeCount": 0,
-                    "unwatchedAiredCount": 0,
-                    "missingEpisodeMetadataCount": 0,
-                    "newUnwatchedEpisodes": False,
+                    **self._user_fields(session, media),
                     "metadataExpired": True,
                 }
             blob = media.metadata_json
             detail = TvDetail.model_validate(blob["detail"])
-            progress, counts = self._progress(session, media.id, detail)
             credits = (
                 MovieCredits.model_validate(blob["credits"]).model_dump(mode="json")
                 if blob.get("credits") else {}
@@ -453,37 +525,7 @@ class TvDetailService:
                 "trailerUrl": _trailer_url(videos),
                 "similar": related("similar"),
                 "recommendations": related("recommendations"),
-                "seasons": [
-                    {
-                        "number": season.season_number,
-                        "name": season.name,
-                        "episodeCount": season.episode_count,
-                        "watchedCount": counts.get(season.season_number, 0),
-                    }
-                    for season in detail.seasons
-                ],
-                "status": user.status.value if user and user.status else "",
-                "statusIsManual": bool(user and user.status_is_manual),
-                "favorite": bool(user.favorite) if user else False,
-                "lists": selected_lists,
-                "availableLists": [entry.name for entry in available_lists],
-                "watchedEpisodeCount": progress.watched_count,
-                "watchedRegularEpisodeCount": sum(
-                    count for number, count in counts.items() if number > 0
-                ),
-                "totalEpisodeCount": sum(
-                    max(0, season.episode_count)
-                    for season in detail.seasons
-                    if season.season_number > 0
-                ),
-                "airedEpisodeCount": progress.aired_count,
-                "unwatchedAiredCount": progress.unwatched_aired_count,
-                "missingEpisodeMetadataCount": progress.missing_metadata_count,
-                "newUnwatchedEpisodes": bool(
-                    user
-                    and user.status == TrackingStatus.WATCHED
-                    and progress.unwatched_aired_count > 0
-                ),
+                **self._user_fields(session, media, detail),
             }
             enrichment = (blob or {}).get("enrichment") or {}
             if isinstance(enrichment, dict):
@@ -582,19 +624,29 @@ class TvDetailService:
             if season is None:
                 return None
             repo = EpisodeRepository(session)
+            today = date.today()
             result = []
             for episode, progress in repo.list_for_season_with_progress(season.id):
+                rated = bool(episode.vote_count and episode.vote_average)
                 result.append(
                     {
+                        "season": season_number,
                         "number": episode.episode_number,
                         "name": episode.name or "",
                         "date": episode.air_date.isoformat()
                         if episode.air_date
                         else "",
+                        "aired": bool(
+                            episode.air_date is not None and episode.air_date <= today
+                        ),
                         "overview": episode.overview or "",
+                        "runtime": episode.runtime or 0,
+                        "rating": round(episode.vote_average or 0, 1) if rated else 0,
+                        "votes": (episode.vote_count or 0) if rated else 0,
                         "stillPath": episode.still_path or "",
                         "still": "",
                         "watched": bool(progress and progress.watched),
+                        "favorite": bool(progress and progress.favorite),
                     }
                 )
             return result
@@ -643,6 +695,37 @@ class TvDetailService:
             repo.set_watched(episode.id, watched)
             self._sync_status(session, media.id, explicit_unwatch=not watched)
         return self.cached_season(tv_id, season_number) or []
+
+    def set_episode_favorite(
+        self, tv_id: int, season_number: int, episode_number: int, favorite: bool
+    ) -> None:
+        """Mark one episode as a favourite; watched progress stays as it is."""
+        with self._sessions().begin() as session:
+            media = MediaRepository(session).get_by_tmdb(tv_id, MediaType.TV)
+            if media is None:
+                raise LookupError("Dizi bulunamadı")
+            season = next(
+                (
+                    item
+                    for item in SeasonRepository(session).list_for_media(media.id)
+                    if item.season_number == season_number
+                ),
+                None,
+            )
+            if season is None:
+                raise LookupError("Sezon bulunamadı")
+            repo = EpisodeRepository(session)
+            episode = next(
+                (
+                    item
+                    for item in repo.list_for_season(season.id)
+                    if item.episode_number == episode_number
+                ),
+                None,
+            )
+            if episode is None:
+                raise LookupError("Bölüm bulunamadı")
+            repo.set_favorite(episode.id, favorite)
 
     def _ensure_complete(self, tv_id: int, numbers: list[int]) -> None:
         detail = self.cached(tv_id)
