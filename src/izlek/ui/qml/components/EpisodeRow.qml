@@ -24,7 +24,7 @@ Rectangle {
     signal watchedToggled(bool watched)
     signal favoriteToggled(bool favorite)
 
-    readonly property int baseHeight: 50
+    readonly property int baseHeight: 56
     implicitHeight: baseHeight + (expanded ? overviewLabel.implicitHeight + Tokens.Theme.spaceSm : 0)
     radius: Tokens.Theme.radiusSm
     color: hover.hovered ? Tokens.Theme.hoverSurface
@@ -73,24 +73,64 @@ Rectangle {
                 font.weight: Tokens.Theme.weightMedium
             }
         }
+        // Name and air date on the first line; the summary fills the rest of
+        // the row's width on the second, up to the rating column.
         ColumnLayout {
             Layout.fillWidth: true
-            Layout.minimumWidth: 60
-            spacing: 1
-            Label {
+            Layout.minimumWidth: 80
+            Layout.alignment: Qt.AlignVCenter
+            spacing: 2
+            RowLayout {
                 Layout.fillWidth: true
-                text: row.name
-                color: row.aired ? Tokens.Theme.textPrimary : Tokens.Theme.textSecondary
-                font.pixelSize: Tokens.Theme.textBody
-                font.weight: Tokens.Theme.weightDemiBold
-                elide: Text.ElideRight
+                spacing: Tokens.Theme.spaceXs
+                TextMetrics {
+                    id: nameMetrics
+                    font: nameLabel.font
+                    text: nameLabel.text
+                }
+                Label {
+                    id: nameLabel
+                    // Full title width, shrinking (with an ellipsis) only when the
+                    // row is too narrow for it.
+                    Layout.maximumWidth: Math.ceil(nameMetrics.advanceWidth) + 2
+                    Layout.fillWidth: true
+                    text: row.name
+                    color: row.aired ? Tokens.Theme.textPrimary : Tokens.Theme.textSecondary
+                    font.pixelSize: Tokens.Theme.textBody
+                    font.weight: Tokens.Theme.weightDemiBold
+                    elide: Text.ElideRight
+                }
+                Label {
+                    objectName: "episodeDate"
+                    text: "·  " + (row.date || (i18n.revision, i18n.t("episode.no_date")))
+                    color: Tokens.Theme.textMuted
+                    font.pixelSize: Tokens.Theme.textSmall
+                }
+                Rectangle {
+                    visible: !row.aired
+                    Layout.preferredWidth: notAiredLabel.implicitWidth + 12
+                    Layout.preferredHeight: 18
+                    radius: 9
+                    color: Tokens.Theme.warningSurface
+                    Label {
+                        id: notAiredLabel
+                        anchors.centerIn: parent
+                        text: (i18n.revision, i18n.t("episode.not_aired"))
+                        color: Tokens.Theme.warning
+                        font.pixelSize: Tokens.Theme.textSmall - 1
+                        font.weight: Tokens.Theme.weightMedium
+                    }
+                }
+                Item { Layout.fillWidth: true }
             }
             Label {
+                objectName: "episodeOverviewLine"
                 Layout.fillWidth: true
-                text: (row.date || (i18n.revision, i18n.t("episode.no_date")))
-                      + (row.aired ? "" : " · " + (i18n.revision, i18n.t("episode.not_aired")))
-                color: row.aired ? Tokens.Theme.textMuted : Tokens.Theme.warning
+                visible: !row.expanded && row.overview.length > 0
+                text: row.overview.replace(/\s+/g, " ")
+                color: Tokens.Theme.textSecondary
                 font.pixelSize: Tokens.Theme.textSmall
+                maximumLineCount: 1
                 elide: Text.ElideRight
             }
         }

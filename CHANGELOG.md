@@ -8,8 +8,9 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 ### Added
 
 - **Yeni bölüm listesi**: dizi sayfasında her bölüm tek satırda görünür:
-  bölüm kodu (S01E05), ad ve yayın tarihi, TMDb bölüm puanı, süre, favori
-  kalbi ve izlendi işareti. Satıra tıklayınca bölüm özeti açılır.
+  bölüm kodu (S01E05), ad ve yayın tarihi, altında satırın genişliği kadar
+  bölüm özeti, TMDb bölüm puanı, süre, favori kalbi ve izlendi işareti.
+  Satıra tıklayınca özetin tamamı açılır.
 - **Sezon sekmeleri**: her sezon kaç bölümünün izlendiğini gösterir; özel
   bölümler sona gelir. "Tüm sezonlar" sekmesi bütün bölümleri tek listede
   sezon başlıklarıyla gösterir.

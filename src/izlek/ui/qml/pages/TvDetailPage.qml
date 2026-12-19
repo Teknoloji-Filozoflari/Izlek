@@ -394,7 +394,7 @@ Rectangle {
                         FilterTextField {
                             id: episodeSearch
                             objectName: "episodeSearch"
-                            width: 240
+                            width: 220
                             placeholderText: (i18n.revision, i18n.t("episode.search_ph"))
                             onTextChanged: page.controller.episodeModel.setSearch(text)
                             Connections {
@@ -405,10 +405,10 @@ Rectangle {
                                 }
                             }
                         }
-                    }
-                    RowLayout {
+                        // Bulk actions share the filter line when there is room.
+                        RowLayout {
                         objectName: "tvBulkActions"
-                        Layout.fillWidth: true
+                        height: episodeFilter.height
                         spacing: Tokens.Theme.spaceSm
                         BulkChip {
                             objectName: "seasonWatched"
@@ -442,12 +442,12 @@ Rectangle {
                             enabled: page.bulkEnabled
                             onClicked: page.confirmBulk("series", false)
                         }
-                        Item { Layout.fillWidth: true }
                         BusyIndicator {
                             visible: page.controller.seasonBusy || page.controller.saving
                             running: visible
                             Layout.preferredWidth: 28
                             Layout.preferredHeight: 28
+                        }
                         }
                     }
                     Label {
