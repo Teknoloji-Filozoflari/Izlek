@@ -2,34 +2,53 @@ import QtQuick
 import QtQuick.Controls
 import "../theme" as Tokens
 
-CheckBox {
+// A plain AbstractButton: CheckBox would let the Windows native style draw
+// its own check box on top of this custom circle. Clicking does not flip
+// `checked` by itself; the page binds it to the saved value and asks the
+// controller to change it.
+AbstractButton {
     id: control
     property string episodeName: ""
-    implicitWidth: 44
-    implicitHeight: 44
+    property int size: 26
+    implicitWidth: size + 8
+    implicitHeight: size + 8
     text: ""
+    checkable: false
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
-    Accessible.name: episodeName + (checked ? " · İzlendi, işareti kaldır" : " · İzlendi olarak işaretle")
+    Accessible.role: Accessible.CheckBox
+    Accessible.checkable: true
+    Accessible.checked: checked
+    Accessible.name: episodeName + " · " + (checked
+                     ? (i18n.revision, i18n.t("episode.unmark"))
+                     : (i18n.revision, i18n.t("episode.mark")))
     ToolTip.visible: hovered
-    ToolTip.text: checked ? (i18n.revision, i18n.t("episode.unmark")) : (i18n.revision, i18n.t("episode.mark"))
-    indicator: Rectangle {
-        implicitWidth: 30
-        implicitHeight: 30
-        x: (control.width - width) / 2
-        y: (control.height - height) / 2
-        radius: width / 2
-        color: control.checked ? Tokens.Theme.statsAccent : "transparent"
-        border.width: control.activeFocus ? 2 : 1
-        border.color: control.checked || control.activeFocus ? Tokens.Theme.statsAccent
-                                                            : control.hovered ? Tokens.Theme.textSecondary : Tokens.Theme.border
-        Label {
+    ToolTip.delay: 400
+    ToolTip.text: checked ? (i18n.revision, i18n.t("episode.unmark"))
+                          : (i18n.revision, i18n.t("episode.mark"))
+
+    background: Item {}
+    contentItem: Item {
+        Rectangle {
             anchors.centerIn: parent
-            text: control.checked ? "✓" : ""
-            color: Tokens.Theme.statsAccentText
-            font.pixelSize: Tokens.Theme.textEmpty
-            font.weight: Tokens.Theme.weightDemiBold
+            width: control.size
+            height: control.size
+            radius: width / 2
+            color: control.checked ? Tokens.Theme.statsAccent
+                 : control.hovered ? Tokens.Theme.hoverSurface : "transparent"
+            border.width: control.activeFocus ? 2 : 1.5
+            border.color: control.checked || control.activeFocus ? Tokens.Theme.statsAccent
+                        : control.hovered ? Tokens.Theme.textSecondary : Tokens.Theme.border
+            opacity: control.enabled ? 1 : 0.5
+            Behavior on color { ColorAnimation { duration: Tokens.Theme.animationFast } }
+            Text {
+                anchors.centerIn: parent
+                text: "✓"
+                visible: control.checked || control.hovered
+                color: control.checked ? Tokens.Theme.statsAccentText : Tokens.Theme.textMuted
+                font.pixelSize: Math.round(control.size * 0.55)
+                font.weight: Tokens.Theme.weightDemiBold
+            }
         }
     }
-    contentItem: Item {}
 }

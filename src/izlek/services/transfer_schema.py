@@ -15,7 +15,7 @@ from izlek.tmdb.models import (
     TvSearchResults,
 )
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 _SQLITE_MAX_INT = 2**63 - 1
 
 
@@ -129,6 +129,7 @@ class EpisodeProgressExport(MediaRef):
     episode_number: int = Field(ge=0, le=_SQLITE_MAX_INT)
     watched: bool
     watched_at: datetime | None = None
+    favorite: bool = False
 
 
 class ListItemExport(MediaRef):

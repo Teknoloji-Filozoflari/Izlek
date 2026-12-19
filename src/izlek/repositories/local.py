@@ -50,6 +50,8 @@ _EPISODE_METADATA = frozenset(
         "air_date",
         "runtime",
         "still_path",
+        "vote_average",
+        "vote_count",
         "last_synced_at",
     }
 )
@@ -523,6 +525,16 @@ class EpisodeRepository:
         elif not watched:
             progress.watched_at = None
         progress.watched = watched
+        self.session.flush()
+        return progress
+
+    def set_favorite(self, episode_id: int, favorite: bool) -> EpisodeProgress:
+        """Mark one episode as a favourite without touching watched state."""
+        progress = self.get_progress(episode_id)
+        if progress is None:
+            progress = EpisodeProgress(episode_id=episode_id, watched=False)
+            self.session.add(progress)
+        progress.favorite = favorite
         self.session.flush()
         return progress
 

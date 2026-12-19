@@ -261,6 +261,8 @@ class Episode(ApiModel):
     runtime: int | None = None
     still_path: str | None = None
     episode_type: str | None = None
+    vote_average: float = 0.0
+    vote_count: int = 0
 
 
 class NextEpisode(Episode):

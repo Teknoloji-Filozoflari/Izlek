@@ -69,6 +69,7 @@ _SCHEMA_MIGRATIONS: dict[int, Callable[[dict[str, Any]], dict[str, Any]]] = {
     2: lambda payload: dict(payload),  # v2 has no personal reviews/dismissals.
     3: lambda payload: dict(payload),  # v3 has no watched_at / rewatch_count.
     4: lambda payload: dict(payload),  # v4 has no user tags.
+    5: lambda payload: dict(payload),  # v5 has no favourite episodes.
 }
 _BLOCKED_METADATA_KEYS = {
     "access_token",
@@ -470,6 +471,7 @@ class TransferService:
                         "episode_number": episode.episode_number,
                         "watched": state.watched,
                         "watched_at": _aware(state.watched_at),
+                        "favorite": bool(state.favorite),
                     }
                 )
 
@@ -936,6 +938,8 @@ class TransferService:
                     imported_at is not None and imported_at > progress.watched_at
                 ):
                     progress.watched_at = imported_at
+            if record.favorite and not progress.favorite:
+                progress.favorite = True
             report["episode_progress_merged"] += 1
 
         lists_by_name = {

@@ -5,6 +5,31 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Yeni bölüm listesi**: dizi sayfasında her bölüm tek satırda görünür:
+  bölüm kodu (S01E05), ad ve yayın tarihi, TMDb bölüm puanı, süre, favori
+  kalbi ve izlendi işareti. Satıra tıklayınca bölüm özeti açılır.
+- **Sezon sekmeleri**: her sezon kaç bölümünün izlendiğini gösterir; özel
+  bölümler sona gelir. "Tüm sezonlar" sekmesi bütün bölümleri tek listede
+  sezon başlıklarıyla gösterir.
+- **Filtre ve arama**: Tümü, İzlenenler ve İzlenmeyenler filtresi; ada veya
+  bölüm koduna göre arama.
+- **Özet paneli**: izlenen bölüm sayısı, kalan ve izlenen süre, ortalama
+  TMDb bölüm puanı, en yüksek puanlı bölüm ve favori bölüm sayısı.
+- **Favori bölümler**: bölümleri favoriye ekleyebilirsin; favoriler JSON
+  yedeğine girer (şema 6).
+
+### Fixed
+
+- **Windows'ta bölüm işareti**: sarı yuvarlak işaretin üstünde ikinci bir
+  onay kutusu görünmez.
+- **Bölüm işaretleme hızı**: bir bölümü işaretledikten sonra diğerleri
+  beklemeden işaretlenir; kayıt arka planda sırayla yapılır, kütüphane ve
+  istatistikler kısa bir gecikmeyle bir kez yenilenir.
+- **Sezon geçişi**: daha önce açılan sezonlar anında gelir; bölüm listesi
+  her değişiklikte baştan kurulmaz, kaydırma yeri korunur.
+
 ## [1.2.1] - 2026-12-18
 
 ### Added
