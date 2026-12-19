@@ -209,24 +209,36 @@ def test_dismissing_a_card_keeps_the_scroll_position():
         app.processEvents()
 
 
-def test_scrolling_stops_on_whole_rows():
+def _settle(grid):
+    for _ in range(200):
+        QTest.qWait(10)
+        if not grid.property("moving"):
+            break
+    QTest.qWait(300)  # the settle animation after the flick
+
+
+def test_scrolling_stops_on_whole_rows_or_at_the_end():
     app = QGuiApplication.instance() or QGuiApplication([])
     engine, source, window = _load(app)
     try:
         grid = window.findChild(QQuickItem, "stableGrid")
-        source.set_items(_items(20))
+        source.set_items(_items(40))
         QTest.qWait(50)
         cell = grid.property("cellHeight")
-        for velocity in (-900, -2500, -9000):
-            grid.flick(0, velocity)
-            for _ in range(200):
-                QTest.qWait(10)
-                if not grid.property("moving"):
-                    break
-            position = grid.property("contentY")
-            # No half row at the top, even at the very end of the list.
-            assert abs(position / cell - round(position / cell)) < 0.01
-            assert position > 0
+        end = grid.property("contentHeight") - grid.property("height")
+        assert end % cell > 1  # the view does not hold a whole number of rows
+        grid.flick(0, -900)
+        _settle(grid)
+        position = grid.property("contentY")
+        # Mid-list: no half row at the top.
+        assert 0 < position < end
+        assert abs(position / cell - round(position / cell)) < 0.01
+        grid.flick(0, -9000)
+        _settle(grid)
+        # At the end the last row sits at the bottom edge: nothing is cut
+        # and no empty band is left below it.
+        assert abs(grid.property("contentY") - end) < 0.5
+        assert grid.property("bottomMargin") == 0
     finally:
         engine.deleteLater()
         app.processEvents()

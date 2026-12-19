@@ -21,6 +21,15 @@ Rectangle {
     Component.onCompleted: controller.refresh()
     onVisibleChanged: if (visible) controller.reload()
 
+    // Cards share each row evenly so the grid reaches the right edge: as many
+    // 300 px columns as fit, then every card widened to fill what is left.
+    readonly property int cardMinWidth: 300
+    function cardWidth(rowWidth) {
+        var gap = Tokens.Theme.gridGap
+        var columns = Math.max(1, Math.floor((rowWidth + gap) / (cardMinWidth + gap)))
+        return Math.max(1, Math.floor((rowWidth - (columns - 1) * gap) / columns))
+    }
+
     function openDetail(key) {
         controller.openDetail(key)
         detailView.contentY = 0
@@ -64,7 +73,7 @@ Rectangle {
     component FranchiseCard: Button {
         id: card
         property var item: ({})
-        implicitWidth: 300
+        implicitWidth: page.cardMinWidth
         implicitHeight: cardColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
         padding: Tokens.Theme.spaceMd
         hoverEnabled: true
@@ -227,6 +236,7 @@ Rectangle {
             }
 
             Flow {
+                id: seriesGrid
                 objectName: "seriesGrid"
                 visible: page.tab === 0
                 Layout.fillWidth: true
@@ -238,12 +248,14 @@ Rectangle {
                     model: page.controller.series
                     delegate: FranchiseCard {
                         required property var modelData
+                        width: page.cardWidth(seriesGrid.width)
                         item: modelData
                     }
                 }
             }
 
             Flow {
+                id: universeGrid
                 objectName: "universeGrid"
                 visible: page.tab === 1
                 Layout.fillWidth: true
@@ -255,13 +267,14 @@ Rectangle {
                     model: page.controller.universes
                     delegate: FranchiseCard {
                         required property var modelData
+                        width: page.cardWidth(universeGrid.width)
                         item: modelData
                     }
                 }
                 Button {
                     id: buildCard
                     objectName: "buildUniverse"
-                    implicitWidth: 300
+                    width: page.cardWidth(universeGrid.width)
                     implicitHeight: 180
                     hoverEnabled: true
                     focusPolicy: Qt.StrongFocus
