@@ -89,11 +89,13 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
-    <release version="1.2.1" date="2026-12-18">
-      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.1</url>
+    <release version="1.3.0" date="2026-12-19">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.0</url>
       <description>
-        <p>Flatpak and Arch Linux packages, AppStream metadata, steadier poster
-        grids, fixed text boxes and the app logo on Windows.</p>
+        <p>A faster, redesigned episode list with season tabs, filters, episode
+        ratings and favorite episodes, plus Flatpak and Arch Linux packages,
+        AppStream metadata, steadier poster grids, fixed text boxes and the app
+        logo on Windows.</p>
       </description>
     </release>
     <release version="1.2.0" date="2026-12-16">
