@@ -226,6 +226,13 @@ def test_series_page_in_the_shell(monkeypatch, tmp_path):
         assert _wait_for(lambda: len(grid.childItems()) >= 2, 3000)
         card = [item for item in grid.childItems() if item.property("item")][0]
         assert _plain(card.property("item"))["name"] == "Harry Potter Serisi"
+        # Cards widen to share the row, so a full row reaches the right edge.
+        gap = 14
+        width = grid.width()
+        columns = max(1, int((width + gap) // (300 + gap)))
+        assert card.width() >= 300
+        row = columns * card.width() + (columns - 1) * gap
+        assert width - columns < row <= width
         _click(window, card)
         assert _wait_for(lambda: controller.detailKey == "collection:1241", 2000)
         assert _wait_for(lambda: len(_items(window, "seriesRow")) == 3, 3000)

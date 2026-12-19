@@ -5,6 +5,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Keşfet ve kütüphane ızgaraları**: listenin sonuna kaydırınca son satırın
+  altında kocaman boş bir alan kalıyordu. Kaydırma yine tam satırlarda
+  duruyor, ama en sonda son satır pencerenin altına oturuyor.
+- **Seriler ve evrenler**: kartlar pencerenin tüm genişliğini dolduruyor,
+  sağda boşluk kalmıyor.
+
 ## [1.3.0] - 2026-12-19
 
 ### Added
