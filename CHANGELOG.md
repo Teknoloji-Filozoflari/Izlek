@@ -5,6 +5,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-19
+
 ### Added
 
 - **Yeni bölüm listesi**: dizi sayfasında her bölüm tek satırda görünür:
@@ -20,21 +22,6 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   TMDb bölüm puanı, en yüksek puanlı bölüm ve favori bölüm sayısı.
 - **Favori bölümler**: bölümleri favoriye ekleyebilirsin; favoriler JSON
   yedeğine girer (şema 6).
-
-### Fixed
-
-- **Windows'ta bölüm işareti**: sarı yuvarlak işaretin üstünde ikinci bir
-  onay kutusu görünmez.
-- **Bölüm işaretleme hızı**: bir bölümü işaretledikten sonra diğerleri
-  beklemeden işaretlenir; kayıt arka planda sırayla yapılır, kütüphane ve
-  istatistikler kısa bir gecikmeyle bir kez yenilenir.
-- **Sezon geçişi**: daha önce açılan sezonlar anında gelir; bölüm listesi
-  her değişiklikte baştan kurulmaz, kaydırma yeri korunur.
-
-## [1.2.1] - 2026-12-18
-
-### Added
-
 - **Flatpak paketi**: Linux Mint, openSUSE, Fedora Silverblue, elementary
   ve Flatpak destekleyen diğer dağıtımlar için `Izlek-Linux-x86_64.flatpak`
   her sürümle birlikte gelir.
@@ -47,8 +34,24 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 - **Kurulum rehberi**: dağıtıma göre hangi paketin seçileceğini gösteren
   tablo; Flatpak, Arch ve NixOS adımları.
 
+### Changed
+
+- **Keşfet sayfa boyutu**: her sayfa pencereye sığan sütun sayısına göre tam
+  satırlarla dolar (6 sütunda 24, 7 sütunda 21 yapım). Son satırda yarım
+  kalan boşluk görünmez.
+- **Kişiler**: takip ettiğin yönetmen ve oyuncuların filmleri listede
+  gösterilmez; filmler kişiye tıklayınca açılan sayfada görünür. "Takip
+  ettiklerinden yenilikler" şeridi kaldırıldı.
+
 ### Fixed
 
+- **Windows'ta bölüm işareti**: sarı yuvarlak işaretin üstünde ikinci bir
+  onay kutusu görünmez.
+- **Bölüm işaretleme hızı**: bir bölümü işaretledikten sonra diğerleri
+  beklemeden işaretlenir; kayıt arka planda sırayla yapılır, kütüphane ve
+  istatistikler kısa bir gecikmeyle bir kez yenilenir.
+- **Sezon geçişi**: daha önce açılan sezonlar anında gelir; bölüm listesi
+  her değişiklikte baştan kurulmaz, kaydırma yeri korunur.
 - **Arama ve metin kutuları**: Windows'ta yer tutucu yazı ("Film ara ·
   Ctrl+K") ve yazılan metin kutunun ortasında durur, yukarı kaymaz.
 - **Listeye Ekle penceresi**: yazdığın liste adı koyu temada okunur, pencere
@@ -62,15 +65,6 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   sayfa başa dönmez.
 - **Yarım kartlar**: Keşfet, Filmler ve Diziler ızgaraları kaydırınca satır
   başında durur; en üstte afişi kesik, yalnız adı görünen kart kalmaz.
-
-### Changed
-
-- **Keşfet sayfa boyutu**: her sayfa pencereye sığan sütun sayısına göre tam
-  satırlarla dolar (6 sütunda 24, 7 sütunda 21 yapım). Son satırda yarım
-  kalan boşluk görünmez.
-- **Kişiler**: takip ettiğin yönetmen ve oyuncuların filmleri listede
-  gösterilmez; filmler kişiye tıklayınca açılan sayfada görünür. "Takip
-  ettiklerinden yenilikler" şeridi kaldırıldı.
 
 ### Removed
 
@@ -352,7 +346,7 @@ paketlerinde yer alır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
-[1.2.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.1
+[1.3.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0
 [1.0.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.0.1
