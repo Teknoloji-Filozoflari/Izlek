@@ -12,6 +12,11 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   gerekmez. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
   dosyasıyla taşınır. Android 7 ve üstü. Rehber: [docs/android.md](docs/android.md)
 
+### Fixed
+
+- **Ödüller**: bir filmi kütüphaneye ekleyip TMDb'den yanıt gelmeden sayfadan
+  çıkınca film eklenmiyordu.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

@@ -195,6 +195,53 @@ def test_controller_resolves_titles_before_opening_or_adding():
         controller.close()
 
 
+def _leave_during_lookup(action, fail=False):
+    """Leave the page while TMDb is still being asked for the title."""
+    asked, answer = threading.Event(), threading.Event()
+
+    class SlowClient(_Client):
+        def search_movie(self, query):
+            asked.set()
+            answer.wait(5)
+            return super().search_movie(query)
+
+    controller = _controller(client=SlowClient(fail=fail))
+    opened, added = [], []
+    controller.mediaRequested.connect(lambda kind, item: opened.append((kind, item)))
+    controller.addRequested.connect(added.append)
+    try:
+        record = next(
+            item["id"] for item in controller.items if item["title"] == "Oppenheimer"
+        )
+        getattr(controller, action)(record)
+        assert asked.wait(2)
+        controller.cancelPending()
+        assert not controller.resolving
+        answer.set()
+        # The single worker is free again only after the lookup reported back.
+        controller._executor.submit(int).result(5)
+        QTest.qWait(20)
+        return opened, added, controller.error
+    finally:
+        answer.set()
+        controller.close()
+
+
+def test_leaving_the_page_keeps_a_requested_add():
+    opened, added, error = _leave_during_lookup("addToLibrary")
+    assert added == [{"mediaType": "movie", "id": 872585, "title": "Oppenheimer"}]
+    assert not opened and not error
+
+
+def test_leaving_the_page_still_reports_a_failed_add():
+    _, added, error = _leave_during_lookup("addToLibrary", fail=True)
+    assert not added and error
+
+
+def test_leaving_the_page_drops_a_requested_open():
+    assert _leave_during_lookup("openMedia") == ([], [], "")
+
+
 def test_controller_reports_lookup_problems():
     offline = _controller(client=_Client(fail=True))
     try:
