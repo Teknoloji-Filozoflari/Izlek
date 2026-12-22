@@ -138,6 +138,8 @@ python scripts/run_dev.py
 verisine dokunmaz. Lint ve testler için `python scripts/quality.py` (gerçek
 token gerekmez).
 
+Birden çok cihaz için: [kendi sunucun](docs/server.md) (hazırlanıyor)
+
 Geliştirici belgeleri: [geliştirme](docs/development.md) ·
 [mimari](docs/architecture.md) · [QML bileşenleri](docs/components.md) ·
 [meta veri kaynakları](docs/METADATA_SOURCES.md) ·
