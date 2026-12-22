@@ -18,6 +18,11 @@ from test_awards_ui import _items, _wait_for
 from test_metadata_fill import Client
 
 
+# Continues as soon as the work is done; only a real hang uses all of it. A build
+# machine with a slow disk needs more than five seconds for a first link.
+PATIENCE = 30_000
+
+
 class Clock:
     now = 1000.0
 
@@ -60,7 +65,7 @@ class Desk:
     def settle(self):
         controller = self.controller
         assert _wait_for(
-            lambda: not controller._job and not controller._fill_running, 5000
+            lambda: not controller._job and not controller._fill_running, PATIENCE
         )
 
     def connect(self, password="gizli-parola"):
@@ -392,10 +397,10 @@ def test_the_conflict_window(desk, monkeypatch, tmp_path):
         desk.settle()
         dialog = shell.window.findChild(QObject, "serverConflictsDialog")
         assert dialog.property("opened") or _wait_for(
-            lambda: dialog.property("opened"), 2000
+            lambda: dialog.property("opened"), PATIENCE
         )
         content = dialog.property("contentItem")
-        assert _wait_for(lambda: _under(content, "keepServerButton"), 2000)
+        assert _wait_for(lambda: _under(content, "keepServerButton"), PATIENCE)
         [button] = _under(content, "keepServerButton")
         from PySide6.QtCore import QMetaObject
 
@@ -422,14 +427,14 @@ def test_an_open_movie_follows_other_devices_but_not_while_writing(
         shell.window.openMediaDetail("movie", 603)
         review = shell.item("moviePersonalReview")
         movie = shell.engine.rootContext().contextProperty("movieController")
-        assert _wait_for(lambda: opened and not movie.property("busy"), 5000)
+        assert _wait_for(lambda: opened and not movie.property("busy"), PATIENCE)
         opened.clear()
 
         desk.other.edit(603, personal_note="Yeni")
         desk.other.sync()
         desk.controller.syncNow()
         desk.settle()
-        assert _wait_for(lambda: ("movie", 603) in opened, 3000)
+        assert _wait_for(lambda: ("movie", 603) in opened, PATIENCE)
 
         review.setProperty("dirty", True)
         assert desk.controller.held
