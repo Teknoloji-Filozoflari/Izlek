@@ -149,8 +149,9 @@ class TvDetailService:
         if self._owned_engine is not None:
             self._owned_engine.dispose()
 
+    @staticmethod
     def _progress(
-        self, session: Session, media_id: int, detail: TvDetail
+        session: Session, media_id: int, detail: TvDetail
     ) -> tuple[TvProgress, dict[int, int]]:
         """Count released episodes and detect incomplete local season metadata."""
         rows = EpisodeRepository(session).list_for_media_with_progress(media_id)
@@ -191,8 +192,15 @@ class TvDetailService:
             season_watched,
         )
 
-    def _sync_status(
-        self, session: Session, media_id: int, *, explicit_unwatch: bool
+    @staticmethod
+    def is_tracked(session: Session, media_id: int) -> bool:
+        """Tell whether the show has a status, as opposed to loose progress."""
+        user = UserMediaRepository(session).get(media_id)
+        return user is not None and user.status is not None
+
+    @classmethod
+    def sync_status(
+        cls, session: Session, media_id: int, *, explicit_unwatch: bool
     ) -> None:
         """Apply automatic status in the same transaction as a progress change."""
         media = MediaRepository(session).get(media_id)
@@ -201,7 +209,7 @@ class TvDetailService:
         blob = media.metadata_json or {}
         if blob.get("detail"):
             detail = TvDetail.model_validate(blob["detail"])
-            progress, _ = self._progress(session, media_id, detail)
+            progress, _ = cls._progress(session, media_id, detail)
         else:
             # Portable imports may contain progress without full TMDb details.
             # Completion cannot be inferred from a partially known episode list.
@@ -693,7 +701,7 @@ class TvDetailService:
             ):
                 raise ValueError("Devam Et yalnız yayınlanmış normal bölümler içindir")
             repo.set_watched(episode.id, watched)
-            self._sync_status(session, media.id, explicit_unwatch=not watched)
+            self.sync_status(session, media.id, explicit_unwatch=not watched)
         return self.cached_season(tv_id, season_number) or []
 
     def set_episode_favorite(
@@ -766,7 +774,7 @@ class TvDetailService:
                 if season.season_number in numbers:
                     for episode in repo.list_for_season(season.id):
                         repo.set_watched(episode.id, watched)
-            self._sync_status(session, media.id, explicit_unwatch=not watched)
+            self.sync_status(session, media.id, explicit_unwatch=not watched)
         if season_number is None:
             return []
         return self.cached_season(tv_id, season_number) or []

@@ -299,3 +299,14 @@ Bu altyapının ilk gerçek Windows build koşusu henüz doğrulanmadı.
 GitHub kaynaklarında yalnız README'nin kullandığı altı demo ekran görüntüsü
 tutulur. Yerel çalışma raporları ve HANDOFF Git dışında kalır. Installer
 payload'ı yalnız uygulama kaynaklarını/bağımlılıklarını ve lisansı içerir.
+
+## Eşitleme temeli
+
+`src/izlek/sync/`, kişisel kayıtları isteğe bağlı bir sunucuyla eşitleyen
+çekirdektir; ağ istemcisi ve arayüzü henüz yoktur, bu yüzden uygulama onu
+çağırmaz. `records.py` veritabanını taşınabilir kayıtlara çevirir ve geri yazar,
+`merge.py` üç yönlü birleştirme kurallarını tutar, `engine.py` tek eşitlemeyi
+`protocol.Transport` üzerinden yürütür. Kurallar telefon uygulamasıyla
+`sync-spec/merge.json` örnekleri üzerinden paylaşılır. Yazma yollarına değişiklik
+günlüğü eklenmez: fark, `sync_base` tablosundaki son ortak hâlden çıkarılır.
+Kararlar: [tasarım belgesi](superpowers/specs/2026-12-22-telefon-ve-esitleme-design.md).

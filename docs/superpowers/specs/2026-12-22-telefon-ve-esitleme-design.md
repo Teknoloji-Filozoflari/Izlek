@@ -1,6 +1,6 @@
 # İzlek: kendi sunucunda eşitleme ve Android uygulaması
 
-Tarih: 2026-12-22 · Durum: onay bekliyor
+Tarih: 2026-12-22 · Durum: onaylandı
 
 ## Amaç
 
@@ -92,17 +92,16 @@ Bu tablolar İzlek JSON yedeğine girmez.
 
 ## Eşitleme nasıl çalışır
 
-1. Yerel kayıtlar okunur, `sync_base` ile karşılaştırılır. Değişen, eklenen ve
-   silinenler bulunur.
-2. Bunlar `sync_pending`'e yazılıp en çok 500'lük parçalarla sunucuya gönderilir;
-   aynı istekte sunucudaki yenilikler istenir.
-3. Sunucu, istemcinin bildiği sürüm güncelse kaydı yazar. Değilse yazmaz, güncel
-   değeri döndürür. Aynı değer ikinci kez gelirse başarı sayar; yarıda kesilen
-   istek güvenle yinelenir.
-4. Gelen kayıtlar tek transaction içinde uygulanır. İstek sürerken yapılmış
-   yerel değişiklikler yeniden okunur, üzerine yazılmaz.
-5. Birleştirme yeni bir fark doğurduysa tur yinelenir (en çok 5 kez; kalan fark
-   sonraki eşitlemeye kalır).
+1. Önce sunucudaki yenilikler çekilir ve tek transaction içinde birleştirilir.
+   Yerel kayıtlar bu anda yeniden okunur; istek sürerken yapılmış değişikliğin
+   üzerine yazılmaz.
+2. Yerel kayıtlar `sync_base` ile karşılaştırılır. Değişen, eklenen ve silinenler
+   `sync_pending`'e yazılıp en çok 500'lük parçalarla gönderilir.
+3. Sunucu, istemcinin bildiği sürüm güncelse kaydı yazar. Değilse yazmaz; güncel
+   değer bir sonraki çekmede gelir. Aynı değer ikinci kez gelirse başarı sayar;
+   yarıda kesilen istek güvenle yinelenir.
+4. Fark kalmayana kadar tur yinelenir (en çok 5 kez; kalan fark sonraki
+   eşitlemeye kalır).
 
 Sunucunun döndürdüğü değer `sync_pending`'dekiyle aynıysa bu cihazın kendi
 yazdığı kabul edilir ve karşılaştırma tabanı olarak kullanılır. Böylece yanıtı
