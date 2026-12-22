@@ -181,6 +181,30 @@ test("linking copies the library, keeps no password and sends everything", async
   assert.equal(titleOf(session.store, "movie:1").status, "WATCHED");
 });
 
+test("a server that answers again is used at once", async (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.now() });
+  const flush = async () => {
+    for (let at = 0; at < 50; at += 1) await Promise.resolve().then(() => new Promise((done) => setImmediate(done)));
+  };
+  const fake = server();
+  handler = fake.answer;
+  const { session } = open(t);
+  await session.foreground();
+  await session.connect("sunucu", "gizli");
+  handler = () => null;
+  session.edit((tx) => setFavorite(tx, "movie:1", true));
+  for (let at = 0; at < 6; at += 1) {
+    t.mock.timers.tick(300_000);
+    await flush();
+  }
+  assert.equal(session.status.server.problem, "unreachable");
+  handler = fake.answer;
+  await session.devices();
+  t.mock.timers.tick(1_000);
+  await flush();
+  assert.deepEqual([session.status.server.problem, session.waiting()], [null, 0]);
+});
+
 test("without a copy the first link is given up", async (t) => {
   handler = server().answer;
   const { session, saved } = open(t, { copyFails: true });

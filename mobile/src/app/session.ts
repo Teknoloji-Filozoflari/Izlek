@@ -102,6 +102,8 @@ export class Session {
   private wakeAt = Infinity;
   private failures = 0;
   private lastTry = 0;
+  /** When the server last answered something other than a synchronisation. */
+  private reachedAt = 0;
   private dirty = false;
   private filling = false;
   /** Titles TMDb does not know; asked again only after a restart. */
@@ -472,6 +474,7 @@ export class Session {
     const signedOut = problem === "signed_out";
     this.changeServer({ busy: false, problem, needsPassword: signedOut });
     if (signedOut) return null;
+    if (problem === "unreachable" && this.reachedAt > this.lastTry) return EDIT_MS;
     const delay = RETRY_MS[Math.min(this.failures, RETRY_MS.length - 1)] ?? EVERY_MS;
     this.failures += 1;
     return delay;
@@ -491,7 +494,11 @@ export class Session {
   }
 
   async devices(): Promise<Device[]> {
-    return (await this.client?.devices()) ?? [];
+    const found = (await this.client?.devices()) ?? [];
+    this.reachedAt = Date.now();
+    // It is back; the next attempt may still be minutes away.
+    if (this.status.server.problem) this.plan(1_000);
+    return found;
   }
 
   async removeDevice(id: string): Promise<void> {

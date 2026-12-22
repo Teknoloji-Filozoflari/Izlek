@@ -94,9 +94,25 @@ class Phone:
 
     def tap(self, name: str, scroll: bool = False) -> None:
         node = self.find(name, scroll=scroll)
+        while node.get("enabled") == "false":
+            # Busy; one attempt at a silent server takes at most 30 seconds.
+            time.sleep(1)
+            node = self.find(name)
         self.press(node)
         self.last = f"{name} {node.get('bounds')}"
         time.sleep(0.8)
+
+    def tap_until(self, name: str, wanted: str) -> None:
+        """Tap again once if nothing happened: an emulator that has just started
+        can lose a touch (none of 100 were lost once it had settled)."""
+        self.tap(name)
+        end = time.monotonic() + 15
+        while time.monotonic() < end:
+            if any(node.get("resource-id") == wanted for node in self.nodes()):
+                return
+        print(f"Dokunuş kayboldu: {name}", flush=True)
+        self.tap(name)
+        self.find(wanted)
 
     def write(self, name: str, text: str) -> None:
         self.tap(name)
@@ -178,25 +194,8 @@ def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.picture("2-sunucu")
     phone.back()
     phone.tap("tab-movies")
-    phone.tap("card-movie:603")
+    phone.tap_until("card-movie:603", "status-WATCHED")
     print("Tamam: bilgisayardaki film telefona geldi", flush=True)
-    import os
-    if os.environ.get("TEKRAR"):
-        missed = 0
-        for at in range(25):
-            phone.back()
-            phone.tap("tab-shows"); phone.tap("tab-movies")
-            node = phone.find("card-movie:603")
-            phone.press(node)
-            try:
-                phone.find("status-WATCHED", 12)
-            except AssertionError as exc:
-                missed += 1
-                phone.picture(f"kayip-{at}")
-                after = phone.find("card-movie:603")
-                print("KAYIP", at, node.get("bounds"), after.get("bounds"), flush=True)
-                phone.press(after); phone.find("status-WATCHED")
-        print("Tamam: tekrar, kayıp:", missed, flush=True)
 
     # Without a TMDb token everything personal still works.
     phone.tap("status-WATCHED")
@@ -216,7 +215,7 @@ def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.kill()
     phone.open()
     phone.tap("tab-movies")
-    phone.tap("card-movie:603")
+    phone.tap_until("card-movie:603", "status-WATCHED")
     assert phone.selected("favorite") and phone.selected("status-WATCHED")
     print("Tamam: kapatılan uygulama son işareti korudu", flush=True)
     phone.back()
