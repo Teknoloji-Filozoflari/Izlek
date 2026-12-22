@@ -5,6 +5,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-22
+
 ### Fixed
 
 - **Keşfet ve kütüphane ızgaraları**: listenin sonuna kaydırınca son satırın
@@ -354,6 +356,7 @@ paketlerinde yer alır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
+[1.3.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.1
 [1.3.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.0
 [1.2.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.2.0
 [1.1.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.1.0
