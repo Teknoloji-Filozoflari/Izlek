@@ -456,11 +456,18 @@ class AwardsController(QObject):
     def _apply_resolved(
         self, token: int, action: str, record_id: str, tmdb_id: int, error: str
     ) -> None:
-        if self._closed or token != self._token:
+        if self._closed:
             return
-        self._resolving = ""
-        self._error = error
-        self.changed.emit()
+        if token == self._token:
+            self._resolving = ""
+            self._error = error
+            self.changed.emit()
+        elif action != "add":
+            # Leaving the page drops a late "open", never a title being added.
+            return
+        elif error:
+            self._error = error
+            self.changed.emit()
         record = self._catalog.record(record_id)
         if not error and record is not None and tmdb_id > 0:
             self._finish(action, record, tmdb_id)

@@ -5,6 +5,11 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Ödüller**: bir filmi kütüphaneye ekleyip TMDb'den yanıt gelmeden sayfadan
+  çıkınca film eklenmiyordu.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added
