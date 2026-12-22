@@ -1,0 +1,23 @@
+name: izlek-server
+services:
+  izlek:
+    # Yayımlanan imaj indirilir; bulunamazsa bu klasörden derlenir.
+    image: ${IZLEK_IMAGE:-ghcr.io/teknoloji-filozoflari/izlek-server:latest}
+    build: .
+    restart: unless-stopped
+    ports:
+      # Varsayılan: yalnız bu bilgisayar. Sunucu-Kur.sh ağa açar.
+      - "${IZLEK_BIND:-127.0.0.1}:${IZLEK_PORT:-8095}:8095"
+    environment:
+      IZLEK_PASSWORD: "${IZLEK_PASSWORD:?Önce Sunucu-Kur.sh betiğini çalıştır}"
+      IZLEK_TRUST_PROXY: "0"
+    volumes:
+      - data:/data
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      options: { max-size: 5m, max-file: "3" }
+volumes:
+  data:

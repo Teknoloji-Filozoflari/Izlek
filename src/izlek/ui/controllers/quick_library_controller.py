@@ -77,5 +77,6 @@ class QuickLibraryController(QObject):
 
     def close(self) -> None:
         self._closed = True
-        self._executor.shutdown(wait=True, cancel_futures=True)
+        # Edits still waiting are saved before closing.
+        self._executor.shutdown(wait=True)
         self._service.close()

@@ -2,6 +2,7 @@
 
 from datetime import UTC, date, datetime
 from enum import StrEnum
+from uuid import uuid4
 
 from sqlalchemy import (
     JSON,
@@ -26,6 +27,11 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 def utc_now() -> datetime:
     """Return naive UTC for SQLite's timezone-free datetime storage."""
     return datetime.now(UTC).replace(tzinfo=None)
+
+
+def new_sync_id() -> str:
+    """Identify a list or tag the same way on every device."""
+    return str(uuid4())
 
 
 class MediaType(StrEnum):
@@ -197,6 +203,9 @@ class CustomList(Base):
     __tablename__ = "custom_list"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    sync_id: Mapped[str] = mapped_column(
+        String(36), default=new_sync_id, unique=True, index=True
+    )
     name: Mapped[str] = mapped_column(String(200), nullable=False)
     sort_order: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
@@ -236,6 +245,9 @@ class Tag(Base):
     __tablename__ = "tag"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    sync_id: Mapped[str] = mapped_column(
+        String(36), default=new_sync_id, unique=True, index=True
+    )
     name: Mapped[str] = mapped_column(String(80), nullable=False, unique=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime,
@@ -300,3 +312,46 @@ class FollowedPerson(Base):
         server_default=text("CURRENT_TIMESTAMP"),
         nullable=False,
     )
+
+
+class SyncBase(Base):
+    """The value of one record as this device and the server last agreed on it.
+
+    A deleted record stays here with an empty value, so a re-created one is sent
+    with the version the server expects.
+    """
+
+    __tablename__ = "sync_base"
+
+    key: Mapped[str] = mapped_column(String(160), primary_key=True)
+    value: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+    version: Mapped[int] = mapped_column(Integer, nullable=False)
+
+
+class SyncPending(Base):
+    """A value sent to the server whose answer has not arrived yet."""
+
+    __tablename__ = "sync_pending"
+
+    key: Mapped[str] = mapped_column(String(160), primary_key=True)
+    value: Mapped[dict | None] = mapped_column(JSON(none_as_null=True))
+
+
+class SyncConflict(Base):
+    """A field the user has to choose; the local value stays in its own table."""
+
+    __tablename__ = "sync_conflict"
+
+    key: Mapped[str] = mapped_column(String(160), primary_key=True)
+    field: Mapped[str] = mapped_column(String(40), primary_key=True)
+
+
+class SyncState(Base):
+    """The one server library this device is linked to."""
+
+    __tablename__ = "sync_state"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
+    library_id: Mapped[str | None] = mapped_column(String(64))
+    cursor: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    last_success_at: Mapped[datetime | None] = mapped_column(DateTime)

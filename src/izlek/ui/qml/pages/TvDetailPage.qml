@@ -11,6 +11,7 @@ Rectangle {
     property string pageTitle: (i18n.revision, i18n.t("page.tv_detail"))
     property int mediaId: 0
     readonly property bool filterPopupOpen: personalReview.filterPopupOpen
+    readonly property bool reviewDraft: personalReview.dirty
     readonly property var userState: controller.userState
     // Regular seasons first, specials after them, then every season at once.
     readonly property var seasonTabs: {

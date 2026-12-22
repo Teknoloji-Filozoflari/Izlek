@@ -299,3 +299,24 @@ Bu altyapının ilk gerçek Windows build koşusu henüz doğrulanmadı.
 GitHub kaynaklarında yalnız README'nin kullandığı altı demo ekran görüntüsü
 tutulur. Yerel çalışma raporları ve HANDOFF Git dışında kalır. Installer
 payload'ı yalnız uygulama kaynaklarını/bağımlılıklarını ve lisansı içerir.
+
+## Eşitleme temeli
+
+`src/izlek/sync/`, kişisel kayıtları isteğe bağlı bir sunucuyla eşitleyen
+çekirdektir; Qt bilmez, ağa yalnız `http.py` üzerinden çıkar. `records.py` veritabanını taşınabilir kayıtlara çevirir ve geri yazar,
+`merge.py` üç yönlü birleştirme kurallarını tutar, `engine.py` tek eşitlemeyi
+`protocol.Transport` üzerinden yürütür. Kurallar telefon uygulamasıyla
+`sync-spec/merge.json` örnekleri üzerinden paylaşılır. Yazma yollarına değişiklik
+günlüğü eklenmez: fark, `sync_base` tablosundaki son ortak hâlden çıkarılır.
+Kararlar: [tasarım belgesi](superpowers/specs/2026-12-22-telefon-ve-esitleme-design.md).
+
+`services/server_link.py` adresi ve cihaz anahtarını (`ServerKeyStore`: anahtarlık,
+yoksa 0600 dosya), HTTP istemcisini ve motoru birleştirir. `SyncController` işi
+kendi iş parçacığında yürütür ve zamanlamaya karar verir. Değişikliği yazma
+yollarından değil, SQLite'ın `PRAGMA data_version` sayacından fark eder; sonra
+`SyncEngine.waiting()` ile gerçekten gönderilecek kayıt olup olmadığına bakar.
+Böylece eşitlemenin kendi yazmaları yeni eşitleme başlatmaz. Kapanış ağı en çok
+3 saniye bekler: her adım tek transaction olduğundan yarıda kalmak zararsızdır.
+
+`services/metadata_fill.py`, diğer cihazdan yalnız kimliğiyle gelen başlıkların
+("Film #603") ad, afiş ve gereken sezonlarını TMDb'den tamamlar.

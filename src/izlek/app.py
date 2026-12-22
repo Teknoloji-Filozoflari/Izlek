@@ -33,6 +33,7 @@ from izlek.ui.controllers.quick_library_controller import QuickLibraryController
 from izlek.ui.controllers.search_controller import SearchController
 from izlek.ui.controllers.sidebar_controller import SidebarController
 from izlek.ui.controllers.statistics_controller import StatisticsController
+from izlek.ui.controllers.sync_controller import SyncController
 from izlek.ui.controllers.tags_controller import TagsController
 from izlek.ui.controllers.theme_controller import ThemeController
 from izlek.ui.controllers.token_controller import TokenController
@@ -111,6 +112,7 @@ def create_application(
     people_controller: PeopleController | None = None,
     sidebar_controller: SidebarController | None = None,
     year_review_controller: YearReviewController | None = None,
+    sync_controller: SyncController | None = None,
 ) -> tuple[QGuiApplication, QQmlApplicationEngine, QWindow]:
     """Load the QML shell and restore its saved size and maximized state."""
     _set_windows_app_user_model_id()
@@ -389,6 +391,27 @@ def create_application(
         ):
             people.libraryChanged.connect(local_controller.refresh)
         application.aboutToQuit.connect(people.close)
+        sync = sync_controller or SyncController(
+            backup=backup.backup_before_sync, parent=engine
+        )
+        if sync.parent() is None:
+            sync.setParent(engine)
+        engine.rootContext().setContextProperty("syncController", sync)
+        locale.localeChanged.connect(sync.changed)
+        controller.tokenSaved.connect(sync.fillMetadata)
+        application.applicationStateChanged.connect(sync.applicationStateChanged)
+        # Records from other devices can touch every page that reads the library.
+        for refresh in (
+            continuing.refresh, favorites.refresh, custom_lists.refresh,
+            statistics.refresh, library.refresh, shows.refresh, cache.refresh,
+            search.refresh_visibility, personal.refreshHidden,
+            discover.refresh_preferences, tags.refresh, quick_library.refresh,
+            awards.refresh, upcoming.reload, year_review.refresh, people.reload,
+            franchises.reload, backup.refresh,
+        ):
+            sync.dataChanged.connect(refresh)
+        application.aboutToQuit.connect(sync.close)
+        sync.start()
         engine.rootContext().setContextProperty("appVersion", __version__)
     qml_file = _GALLERY_QML if gallery else _MAIN_QML
     engine.load(QUrl.fromLocalFile(str(qml_file)))

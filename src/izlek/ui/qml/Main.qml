@@ -35,6 +35,28 @@ ApplicationWindow {
         function onChanged() { window.applyThemeMode() }
     }
 
+    Binding {
+        target: syncController
+        property: "held"
+        value: !!contentStack.currentItem && contentStack.currentItem.reviewDraft === true
+    }
+    Connections {
+        target: syncController
+        // Show what another device changed, unless a note is being written.
+        function onTitlesChanged(titles) {
+            const item = contentStack.currentItem
+            const kind = isMovieDetail(item) ? "movie" : isTvDetail(item) ? "tv" : ""
+            if (!kind || item.reviewDraft || titles.indexOf(kind + ":" + item.mediaId) < 0)
+                return
+            if (kind === "movie")
+                movieController.loadMovie(item.mediaId)
+            else
+                tvController.loadTv(item.mediaId)
+            personalController.load(kind, item.mediaId)
+            tagsController.loadForMedia(kind, item.mediaId)
+        }
+    }
+
     function cancelSectionTasks(index) {
         if (index === 0)
             discoverController.cancelPending()
@@ -465,6 +487,7 @@ ApplicationWindow {
             metadataModelController: metadataSettingsController
             awardsModelController: awardsController
             backupModelController: backupController
+            serverModelController: syncController
         }
     }
     Component {

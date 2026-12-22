@@ -1,0 +1,4 @@
+{$IZLEK_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy izlek:8095
+}

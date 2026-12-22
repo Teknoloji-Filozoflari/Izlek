@@ -453,7 +453,8 @@ class LibraryController(QObject):
     def close(self) -> None:
         self._closed = True
         self.cancelPending()
-        self._executor.shutdown(wait=True, cancel_futures=True)
+        # Edits still waiting are saved before closing.
+        self._executor.shutdown(wait=True)
         self._write_executor.shutdown(wait=True)
         if self._own_images and self._images is not None:
             self._images.close()

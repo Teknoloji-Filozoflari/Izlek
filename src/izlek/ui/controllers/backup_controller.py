@@ -373,6 +373,10 @@ class BackupController(QObject):
         result = self._service.backup_before_import(self._choice)
         return result is not None
 
+    def backup_before_sync(self) -> None:
+        """Copy the library before it is joined with a server, or raise."""
+        self._service.backup(self._choice, pre_import=True)
+
     def close(self) -> None:
         self._closed = True
         self._timer.stop()

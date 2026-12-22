@@ -1,0 +1,21 @@
+# Alan adıyla internetten erişim: Caddy sertifikayı kendisi alır ve yeniler.
+# Sunucu-Kur.sh bu dosyayı .env içindeki COMPOSE_FILE ile etkinleştirir.
+services:
+  izlek:
+    environment:
+      # Hatalı parola denemeleri Caddy'nin değil, cihazın adresiyle sayılsın.
+      IZLEK_TRUST_PROXY: "1"
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      izlek:
+        condition: service_healthy
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      IZLEK_DOMAIN: "${IZLEK_DOMAIN:?IZLEK_DOMAIN ayarla}"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+volumes:
+  caddy-data:
