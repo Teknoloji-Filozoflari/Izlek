@@ -29,7 +29,7 @@ ayarlar ve yedekler silinmez.
 Tag yayımlandıktan sonra tek komut:
 
 ```bash
-python scripts/update_arch_pkgbuild.py 1.3.1
+python scripts/update_arch_pkgbuild.py 1.4.0
 python scripts/verify_arch_pkgbuild.py
 ```
 
