@@ -68,7 +68,7 @@ def write_checked(out: Path, pkgbuild: str, srcinfo: str) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("version", help="örnek: 1.3.0 (v öneki olmadan)")
+    parser.add_argument("version", help="örnek: 1.3.1 (v öneki olmadan)")
     parser.add_argument("--out", type=Path, help="dosyaları bu klasöre yaz")
     args = parser.parse_args(argv)
     version = args.version.removeprefix("v")

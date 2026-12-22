@@ -89,6 +89,13 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.3.1" date="2026-12-22">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.1</url>
+      <description>
+        <p>Poster grids no longer leave a large empty area below the last row,
+        and series and universe cards fill the full window width.</p>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-12-19">
       <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.0</url>
       <description>
