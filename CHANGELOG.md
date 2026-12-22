@@ -5,6 +5,13 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Kaybolan işaretler**: sayfa yenilenirken bir filmi izlendi işaretleyip ya da
+  bir kişiyi takip edip hemen sayfadan çıkınca değişiklik kaydedilmiyordu. Favori,
+  hızlı ekleme ve Devam Et işaretleri de uygulama hemen kapatılırsa
+  kaybolabiliyordu. Art arda iki kişi takip edince ilki de silinebiliyordu.
+
 ## [1.3.1] - 2026-12-22
 
 ### Fixed

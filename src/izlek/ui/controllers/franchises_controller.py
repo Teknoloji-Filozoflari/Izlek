@@ -392,7 +392,8 @@ class FranchisesController(QObject):
                 return
             self._read_and_emit(generation, "done")
 
-        self._future = self._executor.submit(work)
+        # Not kept in _future: refreshing or leaving must not drop what the user did.
+        self._executor.submit(work)
 
     def _start(self, *, force: bool, remote: bool = True) -> None:
         if self._closed:
@@ -543,7 +544,8 @@ class FranchisesController(QObject):
             return
         self._closed = True
         self.cancelPending()
-        self._executor.shutdown(wait=True, cancel_futures=True)
+        # Edits still waiting are saved before closing.
+        self._executor.shutdown(wait=True)
         if self._own_images and self._images is not None:
             self._images.close()
         for images in self._retired_images:
