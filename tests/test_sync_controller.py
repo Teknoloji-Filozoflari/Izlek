@@ -17,7 +17,6 @@ from sync_support import Device, HttpServer, MemoryServer
 from test_awards_ui import _items, _wait_for
 from test_metadata_fill import Client
 
-
 # Continues as soon as the work is done; only a real hang uses all of it. A build
 # machine with a slow disk needs more than five seconds for a first link.
 PATIENCE = 30_000
