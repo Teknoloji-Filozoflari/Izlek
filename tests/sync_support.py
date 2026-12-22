@@ -1,6 +1,9 @@
 """An in-memory server and devices for synchronisation tests."""
 
 import json
+from dataclasses import asdict
+
+import httpx
 
 from izlek.db.engine import create_session_factory, initialize_database
 from izlek.db.models import MediaType
@@ -13,7 +16,7 @@ from izlek.repositories.local import (
 from izlek.services.custom_lists import CustomListsService
 from izlek.services.tags import TagsService
 from izlek.sync.engine import SyncEngine
-from izlek.sync.protocol import RemoteRecord, SyncResponse
+from izlek.sync.protocol import Change, RemoteRecord, SyncRequest, SyncResponse
 from izlek.sync.records import read_records
 
 
@@ -125,3 +128,58 @@ class Device:
             for number in numbers:
                 episode = repo.upsert(row.id, number)
                 repo.set_watched(episode.id, watched)
+
+
+class HttpServer:
+    """The server's HTTP answers in memory, as an ``httpx.MockTransport`` handler."""
+
+    def __init__(self, memory=None):
+        self.memory = memory or MemoryServer()
+        self.password = "gizli-parola"
+        self.tokens = {}
+        self.down = False
+        self.requests = 0
+
+    def __call__(self, request):
+        self.requests += 1
+        if self.down:
+            raise httpx.ConnectError("kapalı")
+        path = request.url.path
+        body = json.loads(request.content) if request.content else {}
+        if path == "/api/v1/info":
+            return httpx.Response(200, json={"app": "izlek-server", "protocol": 1})
+        if path == "/api/v1/devices" and request.method == "POST":
+            if body["password"] != self.password:
+                return self._refuse("password")
+            token = f"anahtar-{len(self.tokens)}-{self.requests}"
+            self.tokens[token] = body["name"]
+            return httpx.Response(201, json={"token": token})
+        token = request.headers.get("authorization", "").removeprefix("Bearer ")
+        if token not in self.tokens:
+            return self._refuse("signed_out")
+        if request.method == "DELETE":
+            self.tokens.pop(path.rpartition("/")[2], None)
+            return httpx.Response(204)
+        if path == "/api/v1/devices":
+            rows = [
+                {
+                    "id": key,
+                    "name": name,
+                    "last_seen_at": "2026-12-22T10:00:00Z",
+                    "current": key == token,
+                }
+                for key, name in self.tokens.items()
+            ]
+            return httpx.Response(200, json={"devices": rows})
+        answer = self.memory.exchange(
+            SyncRequest(
+                body["library_id"],
+                body["cursor"],
+                tuple(Change(**change) for change in body["changes"]),
+            )
+        )
+        return httpx.Response(200, json=asdict(answer))
+
+    @staticmethod
+    def _refuse(code):
+        return httpx.Response(401, json={"code": code, "error": code})

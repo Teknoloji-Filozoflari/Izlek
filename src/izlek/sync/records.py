@@ -30,6 +30,7 @@ from izlek.db.models import (
     UserMedia,
     utc_now,
 )
+from izlek.services.metadata_fill import person_placeholder
 from izlek.services.metadata_retention import placeholder_title
 from izlek.sync.merge import DEFAULTS, Record, is_default
 
@@ -434,8 +435,10 @@ class _Writer:
                     self.session.delete(person)
                 continue
             if person is None:
-                # The People page fetches the name and credits, as after an import.
-                person = FollowedPerson(tmdb_id=tmdb_id, name=f"Kişi #{tmdb_id}")
+                # The name is fetched later, the works when the People page opens.
+                person = FollowedPerson(
+                    tmdb_id=tmdb_id, name=person_placeholder(tmdb_id)
+                )
                 self.session.add(person)
             person.role = value["role"]
             person.followed_at = _parse(value["followed_at"]) or utc_now()

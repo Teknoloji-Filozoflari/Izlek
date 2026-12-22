@@ -37,8 +37,8 @@ _PRIVATE_NETWORKS = [
 class ServerError(RuntimeError):
     """A readable problem; ``code`` tells the interface what to offer.
 
-    Codes: address, unreachable, not_izlek, protocol, password, too_many,
-    signed_out, server.
+    Codes: address, unreachable, not_izlek, outdated_app, outdated_server,
+    password, too_many, signed_out, server.
     """
 
     def __init__(self, code: str, message: str) -> None:
@@ -140,7 +140,7 @@ class _Client:
     def outdated(server_protocol: Any) -> ServerError:
         newer = str(server_protocol).isdigit() and int(server_protocol) > PROTOCOL
         return ServerError(
-            "protocol",
+            "outdated_app" if newer else "outdated_server",
             "Sunucu daha yeni; İzlek'i güncelle."
             if newer
             else "Sunucunun sürümü eski; sunucuyu güncelle.",

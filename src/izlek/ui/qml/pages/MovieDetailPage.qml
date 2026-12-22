@@ -11,6 +11,7 @@ Rectangle {
     property string pageTitle: (i18n.revision, i18n.t("page.movie_detail"))
     property int mediaId: 0
     readonly property bool filterPopupOpen: personalReview.filterPopupOpen
+    readonly property bool reviewDraft: personalReview.dirty
     readonly property var providerGroups: controller.detail.providers || ({})
     signal backRequested()
     signal movieSelected(int itemId)

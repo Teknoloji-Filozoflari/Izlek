@@ -5,8 +5,6 @@ kullanmak isteyenler içindir: her cihaz kendi tam kopyasını tutar, sunucu
 aralarındaki değişiklikleri taşır. Sunucu kapalıyken de İzlek'i kullanmaya
 devam edersin.
 
-> Masaüstünde sunucuya bağlanma ekranı 1.4.0 ile gelecek.
-
 ## Gerekenler
 
 - Sürekli açık bir Linux bilgisayar: ev sunucusu, Raspberry Pi (64 bit) veya VPS
@@ -33,6 +31,12 @@ Alan adı kullanacaksan önce adı sunucunun IP adresine yönlendir ve 80 ile 44
 portlarını aç. İnternete açık çıplak bir IP adresi kabul edilmez: parolan ve
 notların yolda okunabilirdi. Yerel kurulumda 8095 portunu modeminden internete
 açma.
+
+## Cihazı bağla
+
+İzlek'te **Ayarlar → Sunucu**'ya adresi ve parolayı yaz, **Bağlan**'a bas. Her
+bilgisayarda bir kez yapman yeter. Ayrıntılar:
+[kullanım rehberi](user-guide.md#kendi-sunucunla-eşitleme).
 
 ## Parola
 

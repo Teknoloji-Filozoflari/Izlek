@@ -65,7 +65,8 @@ def test_connecting_returns_the_device_key():
     ([(404, {})], "not_izlek"),
     ([(200, {"app": "başka"})], "not_izlek"),
     ([(302, {})], "not_izlek"),
-    ([(200, {**INFO, "protocol": 2})], "protocol"),
+    ([(200, {**INFO, "protocol": 2})], "outdated_app"),
+    ([(200, {**INFO, "protocol": 0})], "outdated_server"),
     ([(200, INFO), (401, {"code": "password", "error": "Yanlış"})], "password"),
     ([(200, INFO), (429, {"code": "too_many", "error": "Bekle"})], "too_many"),
 ])

@@ -225,6 +225,27 @@ Import öncesinde dosya doğrulanır ve medya/liste özeti gösterilir. Aynı TM
 
 **Ayarlar → Otomatik yedek** kartı varsayılan olarak açıktır: kütüphanen her gün (ya da haftada bir) kendiliğinden İzlek JSON dosyasına yedeklenir. Uygulama açıldıktan kısa süre sonra ve açık kaldıkça saatte bir son yedeğin tarihine bakılır. Son 5, 10 ya da 30 yedek tutulur; daha eskisi yeni yedek alınınca silinir. Klasör varsayılan olarak veri dizinindeki `yedekler` klasörüdür; **Değiştir** ile bulutla eşitlenen bir klasör seçersen yedekler diğer cihazlarına da gider. Kütüphane son yedekten beri değişmediyse yeni dosya yazılmaz, son yedeğin tarihi güncellenir. Her içe aktarmadan hemen önce ayrı bir yedek alınır (sayıya dahil değildir, en yeni 3'ü tutulur); bu yedek alınamazsa içe aktarma yapılmaz. **Şimdi yedekle** ile istediğin an yedek alabilir, listedeki **Geri yükle** ile bir yedeğin özetini görüp kütüphanenle birleştirebilirsin; geri yükleme bir şey silmez. Yalnız İzlek'in yazdığı `izlek-yedek-*.json` dosyaları silinir, klasördeki başka dosyalara dokunulmaz.
 
+## Kendi sunucunla eşitleme
+
+İsteğe bağlıdır. Önce [sunucuyu kur](server.md), sonra **Ayarlar → Sunucu**'ya
+adresi ve parolayı yazıp **Bağlan**'a bas. İlk bağlantıda önce yedek alınır,
+ardından iki kütüphane birleştirilir; hiçbir şey silinmez.
+
+- Uygulama açılınca, bir değişiklikten birkaç saniye sonra, pencere öne gelince
+  ve 5 dakikada bir eşitlenir. **Şimdi eşitle** beklemeden başlatır.
+- Sunucuya ulaşılamazsa İzlek çalışmaya devam eder; değişiklikler bekler.
+- Aynı puan ya da not iki cihazda farklı değiştiyse kartta **İncele** çıkar.
+  Seçene kadar ikisi de korunur.
+- Bir seferde çok sayıda kayıt silinecekse eşitleme durur ve sana sorar.
+- Diğer cihazdan gelen başlıkların adı ve afişi TMDB'den tamamlanır; bunun için
+  bu cihazda da TMDB anahtarın kayıtlı olmalı.
+- Not yazarken otomatik eşitleme, sen kaydedene kadar bekler.
+- **Bağlı cihazlar** listesinden kaybettiğin bir cihazı çıkarabilirsin.
+  **Bağlantıyı kes** yalnız eşitlemeyi durdurur, kayıtları silmez.
+
+Tema, dil, TMDB anahtarı ve yedek ayarları eşitlenmez; her cihazın kendisine
+aittir.
+
 ## Meta veri kaynakları ve izleme bölgesi
 
 **Ayarlar → İzleme bölgesi** Nerede İzlenir verisinin ülke kodunu seçer (varsayılan Türkiye). **Ayarlar → Meta veri kaynakları** TMDb'yi varsayılan katalog olarak tutar; Trakt, TVmaze ve OMDb isteğe bağlıdır. Her kaynakta yalnız uygulamanın ihtiyaç duyduğu yetenekler (arama, keşfet, detay, sezon, kişi, görsel, fragman, sağlayıcı, başlık zenginleştirme) açılıp kapatılabilir. OMDb yalnızca kişisel / ticari olmayan kullanım onayıyla etkinleştirilir. Ayrıntılar [METADATA_SOURCES.md](METADATA_SOURCES.md) belgesindedir.

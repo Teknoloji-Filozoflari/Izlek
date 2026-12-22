@@ -18,6 +18,8 @@ class KeyringBackend(Protocol):
 
     def set_password(self, service: str, username: str, password: str) -> None: ...
 
+    def delete_password(self, service: str, username: str) -> None: ...
+
 
 @dataclass(frozen=True)
 class StoredToken:
@@ -39,12 +41,16 @@ def _system_keyring() -> KeyringBackend | None:
 class TokenStore:
     """Keep tokens out of the repository, SQLite database, and QSettings."""
 
+    service = SERVICE
+    account = ACCOUNT
+    filename = "tmdb-token"
+
     def __init__(
         self,
         fallback_path: Path | None = None,
         keyring_backend: KeyringBackend | None = None,
     ) -> None:
-        self.path = fallback_path or app_paths().config / "tmdb-token"
+        self.path = fallback_path or app_paths().config / self.filename
         self.keyring = (
             keyring_backend if keyring_backend is not None else _system_keyring()
         )
@@ -53,14 +59,14 @@ class TokenStore:
         if self.path.is_file():
             # Windows protects profile files through ACLs, not POSIX mode bits.
             if sys.platform != "win32" and self.path.stat().st_mode & 0o077:
-                raise PermissionError("TMDb token dosyası izinleri güvenli değil")
+                raise PermissionError(f"{self.filename} dosyası izinleri güvenli değil")
             token = self.path.read_text(encoding="utf-8").strip()
             if not token:
                 return None
             if self.keyring is None:
                 return StoredToken(token, "file")
             try:
-                self.keyring.set_password(SERVICE, ACCOUNT, token)
+                self.keyring.set_password(self.service, self.account, token)
             except Exception:
                 return StoredToken(token, "file")
             self.path.unlink()
@@ -68,7 +74,7 @@ class TokenStore:
 
         if self.keyring is not None:
             try:
-                token = self.keyring.get_password(SERVICE, ACCOUNT)
+                token = self.keyring.get_password(self.service, self.account)
             except Exception:
                 token = None
             if token:
@@ -81,7 +87,7 @@ class TokenStore:
             raise ValueError("Boş veya boşluk içeren token kaydedilemez")
         if self.keyring is not None:
             try:
-                self.keyring.set_password(SERVICE, ACCOUNT, token)
+                self.keyring.set_password(self.service, self.account, token)
             except Exception:
                 pass
             else:
@@ -89,7 +95,9 @@ class TokenStore:
                 return "keyring"
 
         self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        fd, temp_name = tempfile.mkstemp(prefix=".tmdb-token-", dir=self.path.parent)
+        fd, temp_name = tempfile.mkstemp(
+            prefix=f".{self.filename}-", dir=self.path.parent
+        )
         try:
             with os.fdopen(fd, "w", encoding="utf-8") as handle:
                 handle.write(token)
@@ -99,3 +107,24 @@ class TokenStore:
             if os.path.exists(temp_name):
                 os.unlink(temp_name)
         return "file"
+
+
+class ServerKeyStore(TokenStore):
+    """The user's own server: its address and this device's key as one value."""
+
+    service = "izlek.server"
+    account = "device_key"
+    filename = "server-key"
+
+    def forget(self) -> None:
+        self.path.unlink(missing_ok=True)
+        if self.keyring is not None:
+            try:
+                self.keyring.delete_password(self.service, self.account)
+            except Exception:
+                # Nothing was stored, or the keyring is locked: overwrite it.
+                try:
+                    if self.keyring.get_password(self.service, self.account):
+                        self.keyring.set_password(self.service, self.account, "")
+                except Exception:
+                    pass

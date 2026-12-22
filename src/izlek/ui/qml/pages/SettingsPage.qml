@@ -15,6 +15,7 @@ Rectangle {
     property var metadataModelController
     property var awardsModelController
     property var backupModelController
+    property var serverModelController
     property bool editingToken: false
     property int regionComboIndex: 0
     color: Tokens.Theme.background
@@ -465,6 +466,13 @@ Rectangle {
                             IzlekButton { objectName: "discardImportButton"; text: page.tr("common.cancel"); variant: "secondary"; onClicked: { dataCard.unmatchedOpen = false; dataCard.transfer.clearPreview() } }
                         }
                     }
+                }
+            }
+
+            Card { objectName: "serverSettingsCard"; title: page.tr("server.title"); visible: !!page.serverModelController
+                ServerPanel {
+                    Layout.fillWidth: true
+                    controller: page.serverModelController
                 }
             }
 

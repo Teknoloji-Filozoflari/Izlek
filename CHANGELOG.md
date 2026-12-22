@@ -5,6 +5,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Kendi sunucunla eşitleme**: Ayarlar → Sunucu'dan kendi kurduğun sunucuya
+  bağlan, kütüphanen bilgisayarların arasında kendiliğinden eşitlensin. Sunucu
+  kapalıyken de çalışmaya devam edersin; değişiklikler bağlantı gelince gider.
+  Aynı puanı ya da notu iki cihazda farklı değiştirdiysen hangisinin kalacağını
+  sen seçersin. Sunucu isteğe bağlıdır. Kurulum: [docs/server.md](docs/server.md)
+
 ### Fixed
 
 - **Kaybolan işaretler**: sayfa yenilenirken bir filmi izlendi işaretleyip ya da

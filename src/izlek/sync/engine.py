@@ -68,6 +68,15 @@ class SyncReport:
     conflicts: int
     # False when other devices kept writing; the next run continues.
     finished: bool
+    # Titles whose records or episodes changed here, such as "movie:603".
+    titles: frozenset[str] = frozenset()
+
+
+def _title_of(key: str) -> str | None:
+    kind, _, rest = key.partition(":")
+    if kind == "episode":
+        return "tv:" + rest.split(":")[0]
+    return rest if kind == "title" else None
 
 
 @dataclass(frozen=True)
@@ -122,10 +131,11 @@ class SyncEngine:
         if not self._running.acquire(blocking=False):
             raise SyncBusyError("Eşitleme zaten sürüyor.")
         try:
-            sent = received = 0
+            sent = 0
+            changed: list[str] = []
             finished = False
             for _round in range(MAX_ROUNDS):
-                received += self._pull(allow_mass_delete)
+                changed += self._pull(allow_mass_delete)
                 changes = self._outgoing(allow_mass_delete)
                 if not changes:
                     finished = True
@@ -137,7 +147,13 @@ class SyncEngine:
                 open_count = session.scalar(
                     select(func.count()).select_from(SyncConflict)
                 )
-            return SyncReport(sent, received, open_count or 0, finished)
+            return SyncReport(
+                sent,
+                len(changed),
+                open_count or 0,
+                finished,
+                frozenset(filter(None, map(_title_of, changed))),
+            )
         finally:
             self._running.release()
 
@@ -155,7 +171,7 @@ class SyncEngine:
             state = self._state(session)
             return state.library_id, state.cursor
 
-    def _pull(self, allow_mass_delete: bool) -> int:
+    def _pull(self, allow_mass_delete: bool) -> list[str]:
         library_id, cursor = self._linked()
         incoming: dict[str, RemoteRecord] = {}
         relinked = False
@@ -228,7 +244,8 @@ class SyncEngine:
 
     def _merge(
         self, incoming: dict[str, RemoteRecord], cursor: int, allow_mass_delete: bool
-    ) -> int:
+    ) -> list[str]:
+        """Return the keys that changed on this device."""
         with self._factory.begin() as session:
             # Take the write lock before reading, so an edit cannot slip between
             # the comparison and the write.
@@ -241,7 +258,7 @@ class SyncEngine:
                 if record.key not in base or base[record.key].version < record.version
             ]
             if not news:
-                return 0
+                return []
             total = sum(row.value is not None for row in base.values())
             local, waiting = self._local(session, base)
             edited_shows = {
@@ -255,7 +272,7 @@ class SyncEngine:
                 key for key in local if key not in base or base[key].value is None
             }
             desired: dict[str, Record | None] = {}
-            deleted = received = 0
+            deleted = 0
             for record in news:
                 key, theirs, kind = record.key, record.value, kind_of(record.key)
                 validate(key, theirs)
@@ -285,7 +302,6 @@ class SyncEngine:
                     fresh.add(key)
                 if merged.value != mine:
                     desired[key] = merged.value
-                    received += 1
                     deleted += merged.value is None
             if not allow_mass_delete:
                 self._guard(deleted, total, on_server=False)
@@ -293,7 +309,7 @@ class SyncEngine:
                 self._settle_names(kind, local, desired, fresh)
             apply_records(session, desired, waiting)
             self._update_shows(session, desired, edited_shows)
-            return received
+            return list(desired)
 
     @staticmethod
     def _settle_names(
@@ -378,6 +394,19 @@ class SyncEngine:
                 SyncPending(key=change.key, value=change.value) for change in changes
             )
             return changes
+
+    def waiting(self) -> int:
+        """Count records the server has not seen, without asking it or writing."""
+        with self._factory() as session:
+            base = {row.key: row for row in session.scalars(select(SyncBase))}
+            local, _waiting = self._local(session, base)
+            count = sum(
+                kind_of(key) is not None
+                and local.get(key) != (base[key].value if key in base else None)
+                for key in local.keys() | base.keys()
+            )
+            session.rollback()
+            return count
 
     def _push(self, changes: list[Change]) -> int:
         """Send changes; outdated ones come back with the next pull."""
