@@ -117,6 +117,8 @@ export function waitingCount(reader: Reader): number {
 }
 
 export function openConflicts(reader: Reader): OpenConflict[] {
+  // Asked after every change, and there is almost never one.
+  if (!reader.entries("conflict").length) return [];
   const base = new Map(reader.entries<Base>("base"));
   return [...localView(reader, base).waiting].sort().map((id) => {
     const [key = "", field = ""] = id.split("|");

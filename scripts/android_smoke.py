@@ -47,6 +47,7 @@ def adb(*arguments: str, check: bool = True) -> str:
 class Phone:
     def __init__(self, pictures: Path) -> None:
         self.pictures = pictures
+        self.last = ""
 
     def nodes(self) -> list[ElementTree.Element]:
         """What is on the screen; empty while Android is still moving things."""
@@ -75,7 +76,9 @@ class Phone:
         self.picture("bulunamadi")
         labels = (node.get("resource-id") or node.get("text") for node in self.nodes())
         seen = [label for label in labels if label]
-        raise AssertionError(f"{name} ekranda yok; görünenler: {seen}")
+        raise AssertionError(
+            f"{name} ekranda yok; son dokunuş: {self.last}; görünenler: {seen}"
+        )
 
     @staticmethod
     def answer_system(nodes: list[ElementTree.Element]) -> None:
@@ -90,7 +93,9 @@ class Phone:
         adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
 
     def tap(self, name: str, scroll: bool = False) -> None:
-        self.press(self.find(name, scroll=scroll))
+        node = self.find(name, scroll=scroll)
+        self.press(node)
+        self.last = f"{name} {node.get('bounds')}"
         time.sleep(0.8)
 
     def write(self, name: str, text: str) -> None:

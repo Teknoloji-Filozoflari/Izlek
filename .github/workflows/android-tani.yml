@@ -1,0 +1,52 @@
+name: Android tanı
+on:
+  push:
+    paths: [".github/workflows/android-tani.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  emulator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {api-level: 24, target: default, n: 0}
+          - {api-level: 35, target: google_apis, n: 1}
+          - {api-level: 35, target: google_apis, n: 2}
+          - {api-level: 35, target: google_apis, n: 3}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: python -m pip install -e '.[dev]' ./server
+      - uses: actions/download-artifact@v4
+        with: {name: deneme-android, path: apk, run-id: 51113175809, github-token: "${{ github.token }}"}
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python -W ignore scripts/android_smoke.py "$(ls apk/*.apk)" pictures
+      - if: always()
+        run: |
+          python -m pip install -q pillow
+          python - <<'P'
+          import base64, io, pathlib
+          from PIL import Image
+          for path in sorted(pathlib.Path("pictures").glob("*.png")):
+              image = Image.open(path).convert("RGB"); image.thumbnail((900, 900))
+              out = io.BytesIO(); image.save(out, "JPEG", quality=60)
+              text = base64.b64encode(out.getvalue()).decode()
+              for at in range(0, len(text), 4000):
+                  print("RESIM", path.stem, text[at:at + 4000])
+          P
