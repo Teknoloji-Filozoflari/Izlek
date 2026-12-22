@@ -148,7 +148,7 @@ def _wait_for(application, predicate, attempts=400):
         if predicate():
             return
         QTest.qWait(10)
-    raise AssertionError("TV library did not load")
+    raise AssertionError("TV library did not load or settle")
 
 
 def test_shows_page_combines_statuses_progress_and_compact_sections(
@@ -197,7 +197,8 @@ def test_shows_page_combines_statuses_progress_and_compact_sections(
         assert continue_section is not None and continue_section.isVisible()
         assert continue_strip is not None and continue_strip.isVisible()
         assert continue_strip.property("count") == len(continuing.items)
-        assert continue_strip.height() == 158
+        # The strip gets its height in the layout pass after it becomes visible.
+        _wait_for(application, lambda: continue_strip.height() == 158)
         grid_frame = window.findChild(QQuickItem, "libraryGridFrame")
         assert continue_section.y() < grid_frame.y()
         assert not tabs.isVisible()
