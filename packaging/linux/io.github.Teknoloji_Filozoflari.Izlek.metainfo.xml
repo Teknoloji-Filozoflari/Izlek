@@ -89,8 +89,16 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.4.0" date="2026-12-22">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0</url>
+      <description>
+        <p>Keep your library in sync across your computers with your own,
+        optional server. Marks made just before leaving a page or closing the
+        application are no longer lost.</p>
+      </description>
+    </release>
     <release version="1.3.1" date="2026-12-22">
-      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.1</url>
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0</url>
       <description>
         <p>Poster grids no longer leave a large empty area below the last row,
         and series and universe cards fill the full window width.</p>

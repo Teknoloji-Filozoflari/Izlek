@@ -9,7 +9,7 @@ Snapcraft ve LXD build ortamı hazırlanmış bir makinede proje kökünden:
 
 ```bash
 snapcraft
-sudo snap install --dangerous ./izlek_1.3.1_amd64.snap
+sudo snap install --dangerous ./izlek_1.4.0_amd64.snap
 izlek
 ```
 
@@ -48,7 +48,7 @@ Referanslar: [Snap build action](https://github.com/canonical/action-build),
 ## Hazır paket
 
 [GitHub sürümlerinden](https://github.com/Teknoloji-Filozoflari/Izlek/releases)
-Snap asset'i yüklendiyse `izlek_1.3.1_amd64.snap` indirilebilir. Store
+Snap asset'i yüklendiyse `izlek_1.4.0_amd64.snap` indirilebilir. Store
 imzası bulunmadığından yukarıdaki `--dangerous` kurulum komutunu kullanın.
 Snap tag akışına otomatik eklenmez; **Snap package** workflow_dispatch
 çıktısı doğrulandıktan sonra release'e yüklenir.
