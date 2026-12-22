@@ -159,6 +159,12 @@ def serve(folder: Path) -> tuple[uvicorn.Server, threading.Thread]:
     return server, thread
 
 
+def online() -> bool:
+    """Whether the emulator's own network is up; it starts after the screen."""
+    probe = f"echo | nc -w 2 10.0.2.2 {PORT} >/dev/null 2>&1 && echo acik"
+    return "acik" in adb("shell", probe, check=False)
+
+
 def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.open()
     phone.picture("1-ilk-acilis")
@@ -174,6 +180,23 @@ def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.tap("tab-movies")
     phone.tap("card-movie:603")
     print("Tamam: bilgisayardaki film telefona geldi", flush=True)
+    import os
+    if os.environ.get("TEKRAR"):
+        missed = 0
+        for at in range(25):
+            phone.back()
+            phone.tap("tab-shows"); phone.tap("tab-movies")
+            node = phone.find("card-movie:603")
+            phone.press(node)
+            try:
+                phone.find("status-WATCHED", 12)
+            except AssertionError as exc:
+                missed += 1
+                phone.picture(f"kayip-{at}")
+                after = phone.find("card-movie:603")
+                print("KAYIP", at, node.get("bounds"), after.get("bounds"), flush=True)
+                phone.press(after); phone.find("status-WATCHED")
+        print("Tamam: tekrar, kayıp:", missed, flush=True)
 
     # Without a TMDb token everything personal still works.
     phone.tap("status-WATCHED")
@@ -252,6 +275,7 @@ def main() -> None:
         desktop.title(603, name="Matrix")
         desktop.edit(603, status=TrackingStatus.PLANNED)
         desktop.sync()
+        until("emülatörün ağı açık", online, 120)
         try:
             walk(phone, desktop, stop, lambda: running.append(serve(folder)))
         except BaseException:
