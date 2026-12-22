@@ -1,8 +1,16 @@
 # Ortak eşitleme örnekleri
 
-`merge.json`, masaüstünün (`src/izlek/sync/merge.py`) ve telefon uygulamasının
-aynı birleştirme sonucunu vermesini sağlar. İki tarafın testleri de bu dosyayı
-okur; bir kural değişirse önce örnek değişir.
+Masaüstü ve telefon uygulamasının aynı sonucu vermesini sağlar. İki tarafın
+testleri de bu dosyaları okur; bir kural değişirse önce örnek değişir.
+
+| Dosya | Kural |
+| --- | --- |
+| `merge.json` | iki cihazdaki değişikliğin birleşmesi |
+| `shows.json` | dizi durumu, sıradaki bölüm ve yaklaşan bölümler |
+| `backup.json` | İzlek JSON yedeğinin geri yüklenmesi |
+| `address.json` | yazılan sunucu adresinin anlaşılması |
+
+## `merge.json`
 
 Her örnek:
 

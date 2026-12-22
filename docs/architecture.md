@@ -300,13 +300,29 @@ GitHub kaynaklarında yalnız README'nin kullandığı altı demo ekran görünt
 tutulur. Yerel çalışma raporları ve HANDOFF Git dışında kalır. Installer
 payload'ı yalnız uygulama kaynaklarını/bağımlılıklarını ve lisansı içerir.
 
+## Telefon uygulaması
+
+`mobile/`, Expo ve React Native ile yazılmış ayrı bir istemcidir; Python kodu
+içermez. Üç katmanı vardır:
+
+- `src/core/`: veri, eşitleme, dizi kuralları, yedek ve TMDb. React ve Android
+  bilmez, Node ile test edilir.
+- `src/app/`: `session.ts` ekranların konuştuğu tek nesnedir; `device.ts`
+  veritabanı, Keystore ve dosyaları sağlar (`device.web.ts` tarayıcı denemesi).
+- `src/ui/`: ekranlar. Metinler masaüstünün dil dosyalarından okunur; telefona
+  özel olanlar `phone` bölümündedir.
+
+Kişisel veri eşitleme kayıtlarının kendisidir, ayrı tablolara çevrilmez. TMDb
+bilgisi ayrı durur ve silinebilir. Masaüstüyle aynı kalması gereken her kural
+`sync-spec/` örnekleriyle iki tarafta da sınanır.
+
 ## Eşitleme temeli
 
 `src/izlek/sync/`, kişisel kayıtları isteğe bağlı bir sunucuyla eşitleyen
 çekirdektir; Qt bilmez, ağa yalnız `http.py` üzerinden çıkar. `records.py` veritabanını taşınabilir kayıtlara çevirir ve geri yazar,
 `merge.py` üç yönlü birleştirme kurallarını tutar, `engine.py` tek eşitlemeyi
 `protocol.Transport` üzerinden yürütür. Kurallar telefon uygulamasıyla
-`sync-spec/merge.json` örnekleri üzerinden paylaşılır. Yazma yollarına değişiklik
+`sync-spec/` örnekleri üzerinden paylaşılır. Yazma yollarına değişiklik
 günlüğü eklenmez: fark, `sync_base` tablosundaki son ortak hâlden çıkarılır.
 Kararlar: [tasarım belgesi](superpowers/specs/2026-12-22-telefon-ve-esitleme-design.md).
 

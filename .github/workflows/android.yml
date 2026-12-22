@@ -1,0 +1,176 @@
+name: Android
+
+# Tests the phone app, builds one APK and tries that same file on two emulators.
+# On a release tag it is signed with the permanent key when these repository
+# secrets exist: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+# ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Otherwise the APK is only a trial and
+# is not attached to the release. See docs/releases.md.
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "mobile/**"
+      - "sync-spec/**"
+      - "server/izlek_server/**"
+      - "src/izlek/i18n/locales/**"
+      - "src/izlek/sync/**"
+      - "scripts/android_smoke.py"
+      - "scripts/phone_smoke.py"
+      - ".github/workflows/android.yml"
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          npm ci --prefix mobile
+          python -m pip install -e '.[dev]' ./server
+      - name: Check types and run the tests
+        working-directory: mobile
+        run: |
+          npm run typecheck
+          npm test
+      - name: Sync two phones and a desktop through the real server
+        run: |
+          for seed in 1 2 3; do python -W ignore scripts/phone_smoke.py "$seed"; done
+
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      signed: ${{ steps.sign.outputs.signed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+          cache-dependency-path: mobile/package-lock.json
+      - name: Build
+        working-directory: mobile
+        env:
+          CI: "1"
+          EXPO_NO_TELEMETRY: "1"
+        run: |
+          npm ci
+          npx expo prebuild --platform android --no-install
+          # Compiling every module needs more than the template allows.
+          sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g/' android/gradle.properties
+          cd android
+          ./gradlew assembleRelease --no-daemon --console=plain \
+            -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
+      - name: Sign
+        id: sign
+        env:
+          KEYSTORE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.ANDROID_KEYSTORE_BASE64 || '' }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          built=mobile/android/app/build/outputs/apk/release/app-release.apk
+          version=$(node -p "require('./mobile/app.json').expo.version")
+          mkdir apk
+          if [ -n "$KEYSTORE" ]; then
+            printf %s "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/izlek.jks"
+            apk="apk/izlek-$version-android.apk"
+            "$tools/zipalign" -P 16 -f 4 "$built" "$apk"
+            "$tools/apksigner" sign --ks "$RUNNER_TEMP/izlek.jks" \
+              --ks-pass env:STORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
+              --key-pass env:KEY_PASSWORD "$apk"
+            rm "$RUNNER_TEMP/izlek.jks" "$apk.idsig" 2>/dev/null || true
+            echo "signed=true" >> "$GITHUB_OUTPUT"
+          else
+            apk="apk/deneme-$version.apk"
+            cp "$built" "$apk"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Kalıcı imza anahtarı kullanılmadı; bu APK yalnızca deneme içindir."
+          fi
+          "$tools/apksigner" verify --print-certs "$apk"
+          "$tools/aapt2" dump badging "$apk" | tee badging.txt
+          grep -q "package: name='io.github.teknoloji_filozoflari.izlek' versionCode='[0-9]*' versionName='$version'" badging.txt
+          grep -q "application-label:'İzlek'" badging.txt
+          grep -Eq "(minSdkVersion|sdkVersion):'24'" badging.txt
+          "$tools/aapt2" dump permissions "$apk"
+          "$tools/aapt2" dump xmltree --file AndroidManifest.xml "$apk" | grep -E 'allowBackup.*=false'
+          ls -lh apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.sign.outputs.signed == 'true' && 'izlek-android' || 'deneme-android' }}
+          path: apk/
+          if-no-files-found: error
+
+  emulator:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api-level: 24
+            target: default
+          - api-level: 35
+            target: google_apis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: python -m pip install -e '.[dev]' ./server
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build.outputs.signed == 'true' && 'izlek-android' || 'deneme-android' }}
+          path: apk
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Use the app like a person
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api-level }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python -W ignore scripts/android_smoke.py "$(ls apk/*.apk)" pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekranlar-android-${{ matrix.api-level }}
+          path: pictures/
+          if-no-files-found: ignore

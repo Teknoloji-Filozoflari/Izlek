@@ -246,6 +246,8 @@ ardından iki kütüphane birleştirilir; hiçbir şey silinmez.
 Tema, dil, TMDB anahtarı ve yedek ayarları eşitlenmez; her cihazın kendisine
 aittir.
 
+Telefon uygulaması aynı sunucuya bağlanır: [telefonda İzlek](android.md).
+
 ## Meta veri kaynakları ve izleme bölgesi
 
 **Ayarlar → İzleme bölgesi** Nerede İzlenir verisinin ülke kodunu seçer (varsayılan Türkiye). **Ayarlar → Meta veri kaynakları** TMDb'yi varsayılan katalog olarak tutar; Trakt, TVmaze ve OMDb isteğe bağlıdır. Her kaynakta yalnız uygulamanın ihtiyaç duyduğu yetenekler (arama, keşfet, detay, sezon, kişi, görsel, fragman, sağlayıcı, başlık zenginleştirme) açılıp kapatılabilir. OMDb yalnızca kişisel / ticari olmayan kullanım onayıyla etkinleştirilir. Ayrıntılar [METADATA_SOURCES.md](METADATA_SOURCES.md) belgesindedir.

@@ -1,5 +1,6 @@
 """Release asset naming, bundle trimming and macOS packaging checks."""
 
+import json
 import runpy
 import shutil
 import subprocess
@@ -124,6 +125,27 @@ def test_prepare_release_renames_sums_and_writes_notes(tmp_path):
     notes = (out / "RELEASE_NOTES.md").read_text(encoding="utf-8")
     assert notes.startswith("## İndir")
     assert f"/releases/download/{tag}/Izlek-macOS-AppleSilicon.dmg" in notes
+
+
+def test_android_is_offered_only_when_it_was_signed_for_this_version(tmp_path):
+    assert prepare_release.downloads(tmp_path, "2.0.0") == prepare_release.DOWNLOADS
+    apk = tmp_path / "izlek-2.0.0-android.apk"
+    apk.write_bytes(b"apk")
+    offered = prepare_release.downloads(tmp_path, "2.0.0")
+    assert offered[0].stable_name == "Izlek-Android.apk"
+    with pytest.raises(SystemExit, match="uyuşmuyor"):
+        prepare_release.downloads(tmp_path, "2.0.1")
+
+
+def test_android_version_is_written_the_same_everywhere():
+    app = json.loads((PROJECT_ROOT / "mobile/app.json").read_text("utf-8"))["expo"]
+    package = json.loads((PROJECT_ROOT / "mobile/package.json").read_text("utf-8"))
+    assert app["version"] == package["version"]
+    major, minor, patch = map(int, app["version"].split("."))
+    # Android compares this number; it has to grow with every release.
+    code = major * 10_000 + minor * 100 + patch
+    assert app["android"]["versionCode"] == code
+    assert app["android"]["allowBackup"] is False
 
 
 def test_prepare_release_rejects_checksum_mismatch(tmp_path):
