@@ -57,6 +57,24 @@ Wayland ve X11 oturumlarında `App info not found for 'izlek'` portal uyarısı 
 
 Bu komut `$XDG_DATA_HOME` (varsayılan `~/.local/share`) altına `applications/izlek.desktop` ile `icons/hicolor/scalable/apps/izlek.svg` yazar. Masaüstü menüsünden **İzlek** başlatılabilir. Var olan, bu geliştirme betiğinin oluşturmadığı bir `izlek.desktop` dosyasını değiştirmez. Kurulumdan sonra Wayland ve X11 testlerini yeniden çalıştırın; test artık QML ve diğer Qt uyarılarını ayrı raporlar.
 
+## Telefon uygulaması
+
+Node 22.18+ gerekir:
+
+```bash
+cd mobile
+npm ci
+npm test && npm run typecheck
+npm run web && node ../scripts/phone_walk.mjs /tmp/izlek-telefon
+python ../scripts/phone_smoke.py
+```
+
+`phone_walk.mjs` uygulamayı tarayıcıda, uydurma TMDb yanıtları ve gerçek sunucuyla
+gezer, ekran görüntülerini klasöre yazar (Playwright gerekir). `phone_smoke.py`
+iki telefonu, masaüstünü ve sunucuyu rastgele değişikliklerle eşitler. APK'yı
+GitHub Actions derler (`android.yml`) ve `scripts/android_smoke.py` ile
+öykünücüde dener; `mobile/android/` üretilen klasördür, depoya girmez.
+
 ## TMDb API istemcisi
 
 `izlek.tmdb.client.TmdbClient(token=...)` arayüzden bağımsız olarak configuration, film/dizi araması, film/dizi detayı ve dizi sezonu uç noktalarını çağırır. Yanıtlar `izlek.tmdb.models` içindeki Pydantic modellerine çevrilir. İstemciyi ağ çağrıları için UI thread'i dışında kullanın. Timeout, HTTP ve bozuk yanıt hataları `izlek.tmdb.client` içindeki güvenli domain exceptionlarına dönüşür. Bir 429 yanıtında en fazla bir kez, en çok iki saniyelik beklemeyle tekrar denenir. Testler gerçek TMDb'ye bağlanmaz; `httpx.MockTransport` kullanır.

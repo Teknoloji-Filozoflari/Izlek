@@ -20,6 +20,35 @@ yanıtlarını mock'lar.
 4. Token, SQLite verisi, cache veya başka kişisel bilgi içermezken imzalı ya da
    normal bir `vX.Y.Z` git tag'i oluşturup remote'a push edin.
 
+## Android imza anahtarı
+
+Telefon, bir uygulamayı ancak aynı anahtarla imzalanmış yenisiyle günceller. Bu
+yüzden APK yalnız kalıcı anahtar varken sürüme eklenir; anahtar yoksa derleme
+`deneme-*.apk` olarak kalır ve sürüm masaüstü dosyalarıyla çıkar. Anahtar bir kez,
+kendi bilgisayarında üretilir:
+
+```bash
+keytool -genkeypair -keystore izlek.jks -alias izlek \
+  -keyalg RSA -keysize 4096 -validity 20000
+base64 -w0 izlek.jks
+```
+
+Depodaki **Settings → Secrets and variables → Actions** altına eklenir:
+
+| Secret | Değer |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `base64` komutunun çıktısı |
+| `ANDROID_KEYSTORE_PASSWORD` | anahtar dosyasının parolası |
+| `ANDROID_KEY_ALIAS` | `izlek` |
+| `ANDROID_KEY_PASSWORD` | anahtarın parolası (PKCS12'de dosyanınkiyle aynı) |
+
+`izlek.jks` dosyasını ve parolasını iki ayrı güvenli yerde sakla. Kaybolursa
+kullanıcılar bir daha güncelleme alamaz; uygulamayı kaldırıp yeniden kurmaları
+gerekir. Dosya depoya eklenmez.
+
+Sürüm yükseltirken `mobile/app.json` içindeki `version` ile `versionCode`
+(`1.5.0` → `10500`) ve `mobile/package.json` da güncellenir.
+
 ## Otomatik akış
 
 `Release desktop artifacts` workflow'u şu derlemeleri çağırır; her biri kendi
@@ -32,6 +61,7 @@ kalite ve açılış kontrollerinden geçer:
 | `rpm.yml` | RPM (Fedora 43 x86_64) | fedora:43 container |
 | `windows.yml` | Inno Setup EXE (x64) | windows-2022 |
 | `macos.yml` | DMG, Apple Silicon ve Intel | macos-15, macos-15-intel |
+| `android.yml` | APK (Android 7+), iki öykünücüde denenir | ubuntu-24.04 |
 
 Ardından `scripts/prepare_release.py`:
 

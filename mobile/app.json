@@ -1,13 +1,16 @@
 {
   "expo": {
-    "name": "İzlek",
+    "name": "Izlek",
     "slug": "izlek",
     "version": "1.5.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0C1018",
     "icon": "./assets/icon.png",
-    "platforms": ["android", "web"],
+    "platforms": [
+      "android",
+      "web"
+    ],
     "android": {
       "package": "io.github.teknoloji_filozoflari.izlek",
       "versionCode": 10500,
@@ -30,8 +33,22 @@
       "favicon": "./assets/icon.png"
     },
     "plugins": [
+      "./plugins/appName.js",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0C1018",
+          "image": "./assets/icon-foreground.png",
+          "imageWidth": 200
+        }
+      ],
       "expo-sqlite",
-      ["expo-secure-store", { "configureAndroidBackup": false }],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": false
+        }
+      ],
       "expo-localization",
       "expo-sharing",
       "expo-status-bar",

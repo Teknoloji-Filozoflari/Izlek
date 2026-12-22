@@ -5,6 +5,13 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Android uygulaması**: dizilerin, filmlerin, listelerin ve yaklaşan bölümler
+  telefonunda. Bölüm, puan ve not işaretlemek için sunucu ya da internet
+  gerekmez. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
+  dosyasıyla taşınır. Android 7 ve üstü. Rehber: [docs/android.md](docs/android.md)
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

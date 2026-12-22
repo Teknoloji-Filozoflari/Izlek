@@ -47,6 +47,7 @@ tmdb-token
 # Local working notes; publish only maintained user/developer documentation.
 /AGENTS.md
 /docs/*.md
+!/docs/android.md
 !/docs/architecture.md
 !/docs/components.md
 !/docs/development.md

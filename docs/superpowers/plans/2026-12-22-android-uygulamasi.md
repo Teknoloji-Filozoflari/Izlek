@@ -29,11 +29,11 @@
 
 ### Tasks
 
-- [ ] 1. `core/{json,store,sql}.ts`: `Store.write(tx)` ya hep ya hiç; test: hata hiçbir şey yazmaz, yeniden açınca veri durur
-- [ ] 2. `core/{merge,records,engine,server}.ts`; test: `sync-spec/merge.json`, `sync-spec/address.json`, iki telefon + gerçek `izlek_server` + masaüstü motoru
-- [ ] 3. `core/{shows,library,backup,tmdb}.ts`; test: `sync-spec/shows.json`, `sync-spec/backup.json` iki tarafta
-- [ ] 4. `src/app/`: durum, otomatik eşitleme, bilgi tamamlama
-- [ ] 5. `src/ui/`: ekranlar, 8 dil, açık/koyu
-- [ ] 6. Tarayıcıda sahte TMDb ile gezinti ve ekran görüntüleri
-- [ ] 7. `.github/workflows/android.yml`: test, APK, öykünücüde gerçek sunucuyla deneme; sürüme ekleme
-- [ ] 8. Belgeler
+- [x] 1. `core/{json,store,sql}.ts`: `Store.write(tx)` ya hep ya hiç; test: hata hiçbir şey yazmaz, yeniden açınca veri durur
+- [x] 2. `core/{merge,records,engine,server}.ts`; test: `sync-spec/merge.json`, `sync-spec/address.json`, iki telefon + gerçek `izlek_server` + masaüstü motoru
+- [x] 3. `core/{shows,library,backup,tmdb}.ts`; test: `sync-spec/shows.json`, `sync-spec/backup.json` iki tarafta
+- [x] 4. `src/app/`: durum, otomatik eşitleme, bilgi tamamlama
+- [x] 5. `src/ui/`: ekranlar, 8 dil, açık/koyu
+- [x] 6. Tarayıcıda sahte TMDb ile gezinti ve ekran görüntüleri
+- [x] 7. `.github/workflows/android.yml`: test, APK, öykünücüde gerçek sunucuyla deneme; sürüme ekleme
+- [x] 8. Belgeler

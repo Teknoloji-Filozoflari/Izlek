@@ -120,7 +120,8 @@ TVmaze, OMDb'ye) istek atılır. TMDB tokenın sistem anahtarlığında saklanı
 Dosya yerleri: [kullanım rehberi](docs/user-guide.md#verilerin-nerede).
 
 **Telefonda var mı?**
-Henüz yok; İzlek şimdilik masaüstü uygulaması.
+1.5.0 ile geliyor: Android 7 ve üstü için APK, sunucusuz da çalışır. Ayrıntılar:
+[telefonda İzlek](docs/android.md).
 
 ## Kaynak koddan çalıştır
 
@@ -138,7 +139,8 @@ python scripts/run_dev.py
 verisine dokunmaz. Lint ve testler için `python scripts/quality.py` (gerçek
 token gerekmez).
 
-Birden çok cihaz için: [kendi sunucun](docs/server.md)
+Birden çok cihaz için: [kendi sunucun](docs/server.md) ·
+[telefonda İzlek](docs/android.md)
 
 Geliştirici belgeleri: [geliştirme](docs/development.md) ·
 [mimari](docs/architecture.md) · [QML bileşenleri](docs/components.md) ·
