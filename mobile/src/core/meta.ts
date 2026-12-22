@@ -36,7 +36,7 @@ export type Meta = {
   fetchedAt: string | null;
 };
 
-export type Card = { id: number; kind: MediaKind; title: string; poster: string | null; year: string; vote: number };
+export type Card = { id: number; kind: MediaKind; title: string; localTitle?: string; poster: string | null; year: string; vote: number };
 export type Person = { id: number; name: string; role: string; photo: string | null };
 
 /** Read only when a title is opened. */

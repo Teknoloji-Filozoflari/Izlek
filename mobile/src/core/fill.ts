@@ -45,7 +45,7 @@ export function putCard(tx: Tx, card: Card): void {
   const media = `${card.kind}:${card.id}`;
   if (metaOf(tx, media)) return;
   putMeta(tx, media, {
-    ...emptyMeta(card.title), poster: card.poster, date: card.year ? `${card.year}-01-01` : null, vote: card.vote,
+    ...emptyMeta(card.title), localTitle: card.localTitle ?? card.title, poster: card.poster, date: card.year ? `${card.year}-01-01` : null, vote: card.vote,
     fetchedAt: new Date().toISOString(),
   });
 }

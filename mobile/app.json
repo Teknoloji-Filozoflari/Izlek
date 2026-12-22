@@ -1,11 +1,51 @@
 {
-  "plugins": [
-    "expo-sqlite",
-    "expo-secure-store",
-    "expo-sharing",
-    "expo-localization",
-    "expo-status-bar",
-    "expo-build-properties",
-    "expo-image"
-  ]
+  "expo": {
+    "name": "İzlek",
+    "slug": "izlek",
+    "version": "1.5.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0C1018",
+    "icon": "./assets/icon.png",
+    "platforms": ["android", "web"],
+    "android": {
+      "package": "io.github.teknoloji_filozoflari.izlek",
+      "versionCode": 10500,
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.VIBRATE"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#18232A",
+        "foregroundImage": "./assets/icon-foreground.png",
+        "monochromeImage": "./assets/icon-monochrome.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/icon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      ["expo-secure-store", { "configureAndroidBackup": false }],
+      "expo-localization",
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-image",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 24,
+            "useLegacyPackaging": true,
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ]
+  }
 }

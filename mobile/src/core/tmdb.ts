@@ -33,10 +33,13 @@ const day = (value: Json | undefined): string | null =>
   typeof value === "string" && /^\d{4}-\d\d-\d\d/.test(value) ? value.slice(0, 10) : null;
 
 export function cardOf(kind: MediaKind, item: Obj): Card {
+  const local = text(item["title"]) || text(item["name"]);
+  const title = text(item["original_title"]) || text(item["original_name"]) || local;
   return {
     id: number(item["id"]),
     kind,
-    title: text(item["original_title"]) || text(item["original_name"]) || text(item["title"]) || text(item["name"]),
+    title,
+    ...(local && local !== title ? { localTitle: local } : {}),
     poster: text(item["poster_path"]) || null,
     year: (day(item["release_date"]) ?? day(item["first_air_date"]) ?? "").slice(0, 4),
     vote: number(item["vote_average"]),

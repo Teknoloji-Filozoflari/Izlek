@@ -31,8 +31,12 @@ jobs:
   flatpak:
     uses: ./.github/workflows/flatpak.yml
 
+  android:
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+
   publish:
-    needs: [appimage, deb, rpm, windows, macos, flatpak]
+    needs: [appimage, deb, rpm, windows, macos, flatpak, android]
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

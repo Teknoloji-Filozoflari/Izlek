@@ -70,6 +70,15 @@ DOWNLOADS = (
     ),
 )
 
+# Attached only when the build had the permanent signing key; a phone refuses to
+# update an app to one that was signed with another key.
+ANDROID = Download(
+    "izlek-{version}-android.apk",
+    "Izlek-Android.apk",
+    "Android 7+",
+    "Telefon ve tablet",
+)
+
 # Checksum files produced next to installers by the build scripts.
 VERIFIED_BY_SIDECAR = ("windows-x64-setup.exe", ".dmg", ".AppImage", ".flatpak")
 
@@ -104,14 +113,26 @@ def size_label(path: Path) -> str:
     return f"{path.stat().st_size / 2**20:.0f} MB"
 
 
-def download_table(tag: str, upload: Path) -> str:
+def downloads(built: Path, version: str) -> tuple[Download, ...]:
+    """What this release offers; the phone app is optional but never outdated."""
+    found = [path.name for path in built.glob("izlek-*-android.apk")]
+    if not found:
+        return DOWNLOADS
+    if found != [ANDROID.pattern.format(version=version)]:
+        raise SystemExit(f"Android sürümü {version} ile uyuşmuyor: {found}")
+    return (ANDROID, *DOWNLOADS)
+
+
+def download_table(
+    tag: str, upload: Path, offered: tuple[Download, ...] = DOWNLOADS
+) -> str:
     rows = [
         "## İndir",
         "",
         "| Sistem | Dosya | Kimin için | Boyut |",
         "| --- | --- | --- | --- |",
     ]
-    for item in DOWNLOADS:
+    for item in offered:
         url = f"{REPOSITORY}/releases/download/{tag}/{item.stable_name}"
         rows.append(
             f"| **{item.platform}** | [{item.stable_name}]({url}) | "
@@ -146,7 +167,8 @@ def prepare(tag: str, built: Path, out: Path, ref: str | None = None) -> Path:
     upload = out / "upload"
     shutil.rmtree(out, ignore_errors=True)
     upload.mkdir(parents=True)
-    for item in DOWNLOADS:
+    offered = downloads(built, version)
+    for item in offered:
         source = find_built(built, item.pattern.format(version=version))
         shutil.copy2(source, upload / item.stable_name)
 
@@ -163,7 +185,8 @@ def prepare(tag: str, built: Path, out: Path, ref: str | None = None) -> Path:
     sums = [f"{sha256(path)}  {path.name}" for path in sorted(upload.iterdir())]
     (upload / "SHA256SUMS").write_text("\n".join(sums) + "\n", encoding="utf-8")
 
-    body = download_table(tag, upload) + "\n" + notes.read_text(encoding="utf-8")
+    table = download_table(tag, upload, offered)
+    body = table + "\n" + notes.read_text(encoding="utf-8")
     (out / "RELEASE_NOTES.md").write_text(body, encoding="utf-8")
     for path in sorted(upload.iterdir()):
         print(f"{path.name}\t{size_label(path)}")
