@@ -222,6 +222,8 @@ def test_series_page_in_the_shell(monkeypatch, tmp_path):
         application.processEvents()
         assert window.property("currentIndex") == 8
         assert _wait_for(lambda: len(_items(window, "seriesGrid")) == 1, 2000)
+        # Loading rebuilds the cards and rows; a click in the middle is lost.
+        assert _settle(controller)
         grid = _items(window, "seriesGrid")[0]
         assert _wait_for(lambda: len(grid.childItems()) >= 2, 3000)
         card = [item for item in grid.childItems() if item.property("item")][0]
