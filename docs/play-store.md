@@ -94,6 +94,7 @@ Temkinli seçimler. Geliştiriciye veri gelmese de Play, telefondan çıkan veri
 | Kullanıcı verisi topluyor mu? | Evet | Arama kelimeleri TMDb'ye, notlar isteğe bağlı sunucuya gider |
 | Uygulama içi arama geçmişi | Toplanır; isteğe bağlı; uygulama işlevi | Arama TMDb'de yapılır |
 | Kullanıcının oluşturduğu diğer içerik | Toplanır; isteğe bağlı; uygulama işlevi | Not, puan ve listeler yalnız kullanıcının kendi sunucusuna gider |
+| Ödül verisi indirme (Wikidata) | Ayrıca beyan edilmez | Yalnız düğmeye basınca hazır ödül sorguları gider; kütüphane, arama ve token gitmez |
 | Aktarımda şifreleniyor mu? | **Hayır** | Ev ağındaki sunucuya HTTP ile bağlanılabilir |
 | Hesap oluşturuluyor mu? | Hayır | Hesap yok |
 | Reklam veya analiz amacı | Hayır | Böyle bir araç yok |

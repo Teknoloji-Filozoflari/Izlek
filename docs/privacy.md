@@ -19,16 +19,19 @@ Android'in bulut yedeği kapalıdır.
 | Nereye | Ne gider | Ne zaman |
 | --- | --- | --- |
 | TMDb (`api.themoviedb.org`, `image.tmdb.org`) | Arama kelimelerin, açtığın ve kütüphanendeki yapımların numaraları, dil seçimin, TMDb tokenın; her bağlantıda olduğu gibi IP adresin | Token eklediysen |
+| Wikidata (`query.wikidata.org`) | Ödül listeleri için hazır sorgular, uygulamanın adı ve IP adresin | Yalnız "Ödülleri güncelle" dediğinde |
 | Kendi kurduğun sunucu | İzlediklerin, puanların, notların, listelerin, etiketlerin, takip ettiğin kişiler ve telefonunun modeli; bağlanırken sunucu parolan | Yalnız sunucu bağladıysan |
 | Seçtiğin uygulama | Yedek dosyan | Yalnız "Dosya olarak gönder" dediğinde |
 
-Puanların, notların ve listelerin TMDb'ye gönderilmez. TMDb kendi
-[gizlilik politikasını](https://www.themoviedb.org/privacy-policy) uygular.
+Puanların, notların ve listelerin TMDb'ye gönderilmez. Wikidata'ya kütüphanen,
+aramaların ve tokenın gönderilmez. TMDb kendi
+[gizlilik politikasını](https://www.themoviedb.org/privacy-policy), Wikidata ise
+[Wikimedia'nınkini](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy) uygular.
 Fragman, TMDb ve kaynak kod düğmeleri tarayıcını ya da ilgili uygulamayı açar;
 orada o sitenin kuralları geçerlidir.
 
-TMDb'ye bağlantı her zaman şifrelidir (HTTPS). Kendi sunucuna internetten yalnız
-HTTPS ile bağlanılır. Ev ağındaki veya VPN'deki bir adrese şifresiz HTTP ile de
+TMDb'ye ve Wikidata'ya bağlantı her zaman şifrelidir (HTTPS). Kendi sunucuna
+internetten yalnız HTTPS ile bağlanılır. Ev ağındaki veya VPN'deki bir adrese şifresiz HTTP ile de
 bağlanılabilir.
 
 ## Saklama ve silme
@@ -73,15 +76,18 @@ Android cloud backup is turned off.
 | To | What | When |
 | --- | --- | --- |
 | TMDb (`api.themoviedb.org`, `image.tmdb.org`) | Your search words, the ids of titles you open or keep in your library, your language, your TMDb token and, as with any connection, your IP address | If you added a token |
+| Wikidata (`query.wikidata.org`) | Ready-made queries for the award lists, the app's name and your IP address | Only when you tap "Update awards" |
 | A server you set up yourself | What you watched, your ratings, notes, lists, tags, people you follow and your phone's model; your server password while connecting | Only if you connected a server |
 | An app you choose | Your backup file | Only when you share it |
 
-Your ratings, notes and lists are not sent to TMDb. TMDb applies its own
-[privacy policy](https://www.themoviedb.org/privacy-policy). The trailer, TMDb and
+Your ratings, notes and lists are not sent to TMDb. Your library, searches and
+token are not sent to Wikidata. TMDb applies its own
+[privacy policy](https://www.themoviedb.org/privacy-policy) and Wikidata applies
+[Wikimedia's](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy). The trailer, TMDb and
 source code buttons open your browser or the matching app, where that site's
 rules apply.
 
-Connections to TMDb are always encrypted (HTTPS). Your own server is reached over
+Connections to TMDb and Wikidata are always encrypted (HTTPS). Your own server is reached over
 the internet only with HTTPS. An address on your home network or VPN can also be
 reached with unencrypted HTTP.
 
