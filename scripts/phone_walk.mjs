@@ -232,6 +232,7 @@ try {
   await one.tap("tab-movies");
   await one.tap("card-movie:21");
   await one.tap("status-WATCHED");
+  await one.picture("06-film");
   await one.back();
   await one.picture("06-filmler");
   await one.tap("tab-upcoming");

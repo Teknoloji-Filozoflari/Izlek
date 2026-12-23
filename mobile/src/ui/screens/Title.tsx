@@ -129,7 +129,7 @@ function Action({ icon, label, onPress, on, testID }: { icon: IconName; label: s
       accessibilityState={on === undefined ? {} : { selected: on }}
       testID={testID}
       onPress={onPress}
-      style={({ pressed }) => ({ flex: 1, minHeight: TOUCH, alignItems: "center", justifyContent: "center", gap: 2, paddingHorizontal: 2, opacity: pressed ? 0.65 : 1 })}
+      style={({ pressed }) => ({ flex: 1, minHeight: TOUCH, alignItems: "center", gap: 2, paddingHorizontal: 2, paddingTop: 5, opacity: pressed ? 0.65 : 1 })}
     >
       <Icon name={icon} size={20} color={on ? colors.accent : colors.textSoft} filled={on ?? false} />
       <Text numberOfLines={2} tone={on ? "accent" : "soft"} style={{ fontSize: 12, lineHeight: 15, fontWeight: "600", textAlign: "center" }}>{label}</Text>
