@@ -5,6 +5,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-23
+
 ### Added
 
 - **Android uygulaması**: dizilerin, filmlerin, listelerin ve yaklaşan bölümler
@@ -388,6 +390,7 @@ paketlerinde yer alır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
+[1.5.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0
 [1.3.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.0
