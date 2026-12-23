@@ -99,6 +99,16 @@ export function IconButton({ icon, label, onPress, color, filled, testID, select
   );
 }
 
+/** Filled with a tick when watched, an empty ring when not. */
+export function Ring({ on }: { on: boolean }) {
+  const colors = useTheme();
+  return (
+    <View style={{ width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: on ? colors.accent : colors.textMuted, backgroundColor: on ? colors.accent : "transparent", alignItems: "center", justifyContent: "center" }}>
+      {on ? <Icon name="check" color={colors.accentText} size={18} /> : null}
+    </View>
+  );
+}
+
 /** A row of choices of which one is on. */
 export function Chips<T extends string>({ items, value, onChange }: {
   items: { value: T; label: string }[]; value: T; onChange: (value: T) => void;
