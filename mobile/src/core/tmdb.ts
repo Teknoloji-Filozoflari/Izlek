@@ -10,6 +10,16 @@ const TIMEOUT_MS = 12_000;
 /** TMDb adds at most twenty parts to one answer. */
 const PARTS = 20;
 
+/** The desktop hides titles that only a few people have rated. */
+const MIN_VOTES = 100;
+const LAST_PAGE = 500;
+
+/** Scores are tenths, so 65 is 6.5; `0` and `""` mean all. */
+export type Filters = { year: number; genre: number; country: string; min: number; max: number };
+export const NO_FILTERS: Filters = { year: 0, genre: 0, country: "", min: 0, max: 100 };
+export type Role = "actor" | "director";
+export type Found = { cards: Card[]; more: boolean };
+
 export type TmdbCode = "token" | "network" | "busy" | "missing" | "failed";
 
 export class TmdbError extends Error {
@@ -127,6 +137,11 @@ function detailFrom(kind: MediaKind, detail: Obj, language: string, region: stri
   };
 }
 
+const found = (kind: MediaKind, page: number, answer: Obj): Found => ({
+  cards: list(answer["results"]).map((item) => cardOf(kind, item)).filter((card) => card.id > 0 && card.title),
+  more: page < Math.min(number(answer["total_pages"]), LAST_PAGE),
+});
+
 export class Tmdb {
   private readonly token: string;
   private readonly language: string;
@@ -180,14 +195,44 @@ export class Tmdb {
     if (answer["success"] !== true) throw new TmdbError("token");
   }
 
-  async search(kind: MediaKind, words: string, page = 1): Promise<{ cards: Card[]; more: boolean }> {
-    const answer = await this.get(`/search/${kind}`, {
+  async search(kind: MediaKind, words: string, page = 1): Promise<Found> {
+    return found(kind, page, await this.get(`/search/${kind}`, {
       query: words, page: String(page), language: this.language, include_adult: "false",
-    });
-    return {
-      cards: list(answer["results"]).map((item) => cardOf(kind, item)).filter((card) => card.id > 0 && card.title),
-      more: page < number(answer["total_pages"]),
-    };
+    }));
+  }
+
+  /** Popular titles that match the filters. */
+  async discover(kind: MediaKind, filters: Filters, page = 1): Promise<Found> {
+    return found(kind, page, await this.get(`/discover/${kind}`, {
+      page: String(page), language: this.language, sort_by: "popularity.desc", "vote_count.gte": String(MIN_VOTES),
+      "vote_average.gte": (filters.min / 10).toFixed(1), "vote_average.lte": (filters.max / 10).toFixed(1),
+      ...(filters.year ? { [kind === "movie" ? "primary_release_year" : "first_air_date_year"]: String(filters.year) } : {}),
+      ...(filters.genre ? { with_genres: String(filters.genre) } : {}),
+      ...(filters.country ? { with_origin_country: filters.country } : {}),
+    }));
+  }
+
+  /** Those known for the asked role come first; nobody is left out. */
+  async people(words: string, role: Role): Promise<Person[]> {
+    const answer = await this.get("/search/person", { query: words, page: "1", language: this.language, include_adult: "false" });
+    const known = role === "actor" ? "Acting" : "Directing";
+    return list(answer["results"])
+      .sort((a, b) => Number(a["known_for_department"] !== known) - Number(b["known_for_department"] !== known))
+      .map((item) => ({
+        id: number(item["id"]), name: text(item["name"]), photo: text(item["profile_path"]) || null,
+        role: list(item["known_for"]).map((work) => text(work["title"]) || text(work["name"])).filter(Boolean).join(", "),
+      }))
+      .filter((person) => person.id > 0 && person.name);
+  }
+
+  /** What someone acted in or directed, newest first. */
+  async works(person: number, kind: MediaKind, role: Role): Promise<Card[]> {
+    const answer = await this.get(`/person/${person}/${kind}_credits`, { language: this.language });
+    const items = role === "actor" ? list(answer["cast"]) : list(answer["crew"]).filter((item) => item["job"] === "Director");
+    const dated = new Map(items.map((item) => [number(item["id"]), { card: cardOf(kind, item), date: day(item["release_date"]) ?? day(item["first_air_date"]) ?? "" }]));
+    return [...dated.values()]
+      .sort((a, b) => (a.date === b.date ? b.card.id - a.card.id : a.date < b.date ? 1 : -1))
+      .map(({ card }) => card).filter((card) => card.id > 0 && card.title);
   }
 
   /** A title with everything its page shows, and all episodes of a show. */

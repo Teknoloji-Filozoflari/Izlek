@@ -109,32 +109,63 @@ export function Ring({ on }: { on: boolean }) {
   );
 }
 
-/** A row of choices of which one is on. */
-export function Chips<T extends string>({ items, value, onChange }: {
-  items: { value: T; label: string }[]; value: T; onChange: (value: T) => void;
-}) {
+interface Choice<T> { items: { value: T; label: string }[]; value: T; onChange: (value: T) => void }
+
+function Options<T extends string | number>({ items, value, onChange }: Choice<T>) {
   const colors = useTheme();
+  return items.map((item) => {
+    const on = item.value === value;
+    return (
+      <Pressable
+        key={item.value}
+        accessibilityRole="button"
+        accessibilityState={{ selected: on }}
+        onPress={() => onChange(item.value)}
+        hitSlop={{ top: 6, bottom: 6 }}
+        style={pressed({
+          minHeight: 38, justifyContent: "center", paddingHorizontal: 15, borderRadius: 19, borderWidth: 1,
+          borderColor: on ? colors.accent : colors.border, backgroundColor: on ? colors.accentSurface : "transparent",
+        })}
+      >
+        <Text size="small" tone={on ? "accent" : "soft"} style={{ fontWeight: "600" }}>{item.label}</Text>
+      </Pressable>
+    );
+  });
+}
+
+/** A row of choices of which one is on. */
+export function Chips<T extends string>(props: Choice<T>) {
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: SPACE }} style={{ flexGrow: 0 }} keyboardShouldPersistTaps="handled">
-      {items.map((item) => {
-        const on = item.value === value;
-        return (
-          <Pressable
-            key={item.value}
-            accessibilityRole="button"
-            accessibilityState={{ selected: on }}
-            onPress={() => onChange(item.value)}
-            hitSlop={{ top: 6, bottom: 6 }}
-            style={pressed({
-              minHeight: 38, justifyContent: "center", paddingHorizontal: 15, borderRadius: 19, borderWidth: 1,
-              borderColor: on ? colors.accent : colors.border, backgroundColor: on ? colors.accentSurface : "transparent",
-            })}
-          >
-            <Text size="small" tone={on ? "accent" : "soft"} style={{ fontWeight: "600" }}>{item.label}</Text>
-          </Pressable>
-        );
-      })}
+      <Options {...props} />
     </ScrollView>
+  );
+}
+
+/** The same choices, all visible at once. */
+export function Choices<T extends string | number>(props: Choice<T>) {
+  return <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}><Options {...props} /></View>;
+}
+
+export function SearchBox({ label, value, onChange, testID }: { label: string; value: string; onChange: (text: string) => void; testID: string }) {
+  const colors = useTheme();
+  return (
+    <View style={{ marginHorizontal: SPACE, flexDirection: "row", alignItems: "center", backgroundColor: colors.surface, borderRadius: RADIUS, borderWidth: 1, borderColor: colors.border, paddingLeft: 14 }}>
+      <Icon name="search" color={colors.textMuted} size={20} />
+      <TextInput
+        testID={testID}
+        accessibilityLabel={label}
+        placeholder={label}
+        placeholderTextColor={colors.textMuted}
+        value={value}
+        onChangeText={onChange}
+        maxLength={200}
+        autoCorrect={false}
+        returnKeyType="search"
+        style={{ flex: 1, minWidth: 0, minHeight: 50, paddingHorizontal: 12, fontSize: 16, color: colors.text }}
+      />
+      {value ? <IconButton icon="close" label={t("common.clear")} onPress={() => onChange("")} /> : null}
+    </View>
   );
 }
 
@@ -251,7 +282,10 @@ export function Page({ children, testID }: { children: ReactNode; testID?: strin
 }
 
 /** A sheet that rises from the bottom edge. */
-export function Sheet({ open, title, onClose, children }: { open: boolean; title: string; onClose: () => void; children: ReactNode }) {
+/** `footer` stays in sight while the rest scrolls. */
+export function Sheet({ open, title, onClose, children, footer }: {
+  open: boolean; title: string; onClose: () => void; children: ReactNode; footer?: ReactNode;
+}) {
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -263,7 +297,8 @@ export function Sheet({ open, title, onClose, children }: { open: boolean; title
             <Text size="title" style={{ flex: 1 }}>{title}</Text>
             <IconButton icon="close" label={t("common.close")} onPress={onClose} />
           </View>
-          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 8 }}>{children}</ScrollView>
+          <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 8 }} style={{ flexShrink: 1 }}>{children}</ScrollView>
+          {footer ? <View style={{ flexDirection: "row", gap: 10, paddingHorizontal: 20, paddingTop: 10 }}>{footer}</View> : null}
         </View>
       </KeyboardAvoidingView>
     </Modal>

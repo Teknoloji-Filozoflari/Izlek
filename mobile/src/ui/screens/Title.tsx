@@ -9,7 +9,7 @@ import { localDay } from "../../core/json.ts";
 import {
   allLists, createList, mediaOf, nameOf, NameError, setEpisode, setEpisodeFavorite, setFavorite, setInList, setNote, setRating, setStatus,
 } from "../../core/library.ts";
-import { metaOf, type Card as MediaCard, type Detail, type SeasonMeta } from "../../core/meta.ts";
+import { metaOf, type Card as MediaCard, type Detail, type Person, type SeasonMeta } from "../../core/meta.ts";
 import { NOTE_LIMIT, titleOf, type Status } from "../../core/records.ts";
 import { episodesByShow, knownEpisodes, progressOf, type Known } from "../../core/shows.ts";
 import { putCard } from "../../core/fill.ts";
@@ -290,6 +290,7 @@ export function TitleScreen({ route }: { route: RouteProp<Screens, "Title"> }) {
     meta?.date?.slice(0, 4) ?? "", kind === "movie" && meta?.runtime ? minutesText(meta.runtime) : "",
     meta?.vote ? `TMDb ${meta.vote.toFixed(1)}` : "",
   ].filter(Boolean).join(" · ");
+  const openPerson = (person: Person) => (nav as unknown as { push(screen: "Person", params: Screens["Person"]): void }).push("Person", { id: person.id, name: person.name, role: "actor", kind });
   const openSimilar = (card: MediaCard) => {
     store.write((tx) => putCard(tx, card));
     (nav as unknown as { push(screen: "Title", params: Screens["Title"]): void }).push("Title", { kind: card.kind, id: card.id });
@@ -373,11 +374,11 @@ export function TitleScreen({ route }: { route: RouteProp<Screens, "Title"> }) {
           {section(t("detail.cast"))}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 12, paddingHorizontal: SPACE }}>
             {detail.cast.map((person, at) => (
-              <View key={`${person.id}:${at}`} style={{ width: 92, gap: 4 }}>
+              <Pressable key={`${person.id}:${at}`} accessibilityRole="button" accessibilityLabel={`${person.name}, ${person.role}`} testID={`cast-${person.id}`} onPress={() => openPerson(person)} style={({ pressed }) => ({ width: 92, gap: 4, opacity: pressed ? 0.7 : 1 })}>
                 <Poster path={person.photo} name={person.name} width={92} size="w185" />
                 <Text size="small" numberOfLines={2} style={{ fontWeight: "600" }}>{person.name}</Text>
                 <Text size="small" tone="muted" numberOfLines={2}>{person.role}</Text>
-              </View>
+              </Pressable>
             ))}
           </ScrollView>
         </>

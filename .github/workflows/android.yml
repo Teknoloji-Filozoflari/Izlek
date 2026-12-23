@@ -14,6 +14,7 @@ on:
       - "sync-spec/**"
       - "server/izlek_server/**"
       - "src/izlek/i18n/locales/**"
+      - "src/izlek/resources/awards/**"
       - "src/izlek/sync/**"
       - "scripts/android_smoke.py"
       - "scripts/phone_smoke.py"

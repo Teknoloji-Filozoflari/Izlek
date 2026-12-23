@@ -9,7 +9,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 - **Android uygulaması**: dizilerin, filmlerin, listelerin ve yaklaşan bölümler
   telefonunda. Bölüm, puan ve not işaretlemek için sunucu ya da internet
-  gerekmez. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
+  gerekmez. Yapımları ada, oyuncuya ya da yönetmene göre arayabilir, popüler
+  olanları süzebilir ve ödüllere bakabilirsin. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
   dosyasıyla taşınır. Android 7 ve üstü. Rehber: [docs/android.md](docs/android.md)
 
 ### Fixed

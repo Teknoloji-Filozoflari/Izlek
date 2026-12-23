@@ -18,7 +18,7 @@ export interface Disk {
 }
 
 /** Large values that are read when needed instead of being kept in memory. */
-const ON_DEMAND = ["detail"];
+const ON_DEMAND = ["detail", "awards"];
 
 export interface Reader {
   get<T extends Json>(space: string, key: string): T | undefined;
