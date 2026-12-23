@@ -93,7 +93,7 @@ class Phone:
         for node in nodes:
             if node.get("resource-id") == "android:id/aerr_wait":
                 print(f"Sistem penceresi: {title}", flush=True)
-                assert "İzlek" not in title, title
+                assert "zlek" not in title, title  # Izlek or İzlek
                 Phone.press(node)
 
     @staticmethod
