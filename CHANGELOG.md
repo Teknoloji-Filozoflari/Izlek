@@ -11,6 +11,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   telefonunda. Bölüm, puan ve not işaretlemek için sunucu ya da internet
   gerekmez. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
   dosyasıyla taşınır. Android 7 ve üstü. Rehber: [docs/android.md](docs/android.md)
+- **Gizlilik politikası**: telefonda Daha → Hakkında'dan açılır.
+  Metin: [docs/privacy.md](docs/privacy.md)
 
 ### Fixed
 

@@ -5,6 +5,9 @@ name: Android
 # secrets exist: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
 # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Otherwise the APK is only a trial and
 # is not attached to the release. See docs/releases.md.
+#
+# With the key the build also makes an app bundle (.aab) for Google Play. It is
+# kept as the separate artifact "play-android" and never joins the release.
 
 on:
   push:
@@ -85,7 +88,7 @@ jobs:
           # Compiling every module needs more than the template allows.
           sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g/' android/gradle.properties
           cd android
-          ./gradlew assembleRelease --no-daemon --console=plain \
+          ./gradlew assembleRelease bundleRelease --no-daemon --console=plain \
             -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64
       - name: Sign
         id: sign
@@ -107,6 +110,17 @@ jobs:
             "$tools/apksigner" sign --ks "$RUNNER_TEMP/izlek.jks" \
               --ks-pass env:STORE_PASSWORD --ks-key-alias "$KEY_ALIAS" \
               --key-pass env:KEY_PASSWORD "$apk"
+            # Gradle signed the bundle with the trial key; Play accepts one signer only.
+            mkdir play
+            bundle="play/izlek-$version-play.aab"
+            cp mobile/android/app/build/outputs/bundle/release/app-release.aab "$bundle"
+            zip -q -d "$bundle" 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/MANIFEST.MF'
+            jarsigner -keystore "$RUNNER_TEMP/izlek.jks" -storepass:env STORE_PASSWORD \
+              -keypass:env KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 \
+              "$bundle" "$KEY_ALIAS" > /dev/null
+            jarsigner -verify -verbose -certs "$bundle" > bundle.txt
+            grep -q "jar verified" bundle.txt
+            if grep -q "Android Debug" bundle.txt; then echo "::error::AAB deneme anahtarıyla imzalı"; exit 1; fi
             rm "$RUNNER_TEMP/izlek.jks" "$apk.idsig" 2>/dev/null || true
             echo "signed=true" >> "$GITHUB_OUTPUT"
           else
@@ -127,6 +141,12 @@ jobs:
         with:
           name: ${{ steps.sign.outputs.signed == 'true' && 'izlek-android' || 'deneme-android' }}
           path: apk/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: steps.sign.outputs.signed == 'true'
+        with:
+          name: play-android
+          path: play/
           if-no-files-found: error
 
   emulator:
