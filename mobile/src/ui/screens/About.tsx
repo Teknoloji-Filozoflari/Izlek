@@ -6,6 +6,8 @@ import { useSession } from "../context.tsx";
 import { t } from "../i18n.ts";
 import { Button, Card, Page, Text } from "../parts.tsx";
 
+const PRIVACY = "https://github.com/Teknoloji-Filozoflari/Izlek/blob/main/docs/privacy.md";
+
 const open = (url: string) => () => void Linking.openURL(url).catch(() => undefined);
 
 export function AboutScreen() {
@@ -16,6 +18,7 @@ export function AboutScreen() {
         <Text size="title">{t("settings.about_version", { version: session.version })}</Text>
         <Text tone="soft">{t("phone.tag_note")}</Text>
         <Button label={t("phone.source")} onPress={open("https://github.com/Teknoloji-Filozoflari/Izlek")} />
+        <Button label={t("phone.privacy")} testID="privacy" onPress={open(PRIVACY)} />
       </Card>
       <Card>
         <SvgXml xml={TMDB_LOGO} width={190} height={25} accessibilityLabel="TMDB" />

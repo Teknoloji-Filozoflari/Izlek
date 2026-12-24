@@ -57,3 +57,5 @@ Kütüphane uygulamanın kendi veritabanındadır. TMDb tokenı ve sunucu anahta
 Android'in güvenli kasasında tutulur; sunucu parolası saklanmaz. Android'in bulut
 yedeği kapalıdır, bu yüzden **uygulamayı kaldırınca veriler silinir**. Telefondaki
 otomatik yedekler de uygulamayla birlikte gider; önemli olanı dosya olarak gönder.
+
+Neyin nereye gönderildiği: [gizlilik politikası](privacy.md).

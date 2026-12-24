@@ -14,6 +14,8 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
   gerekmez. Yapımları ada, oyuncuya ya da yönetmene göre arayabilir, popüler
   olanları süzebilir ve ödüllere bakabilirsin. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
   dosyasıyla taşınır. Android 7 ve üstü. Rehber: [docs/android.md](docs/android.md)
+- **Gizlilik politikası**: telefonda Daha → Hakkında'dan açılır.
+  Metin: [docs/privacy.md](docs/privacy.md)
 
 ### Fixed
 

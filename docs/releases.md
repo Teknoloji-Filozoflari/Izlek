@@ -49,6 +49,20 @@ gerekir. Dosya depoya eklenmez.
 Sürüm yükseltirken `mobile/app.json` içindeki `version` ile `versionCode`
 (`1.5.0` → `10500`) ve `mobile/package.json` da güncellenir.
 
+## Google Play paketi
+
+Play, APK değil uygulama paketi (`.aab`) ister. Kalıcı anahtar tanımlıysa `v*`
+tag'inin `Android` işi onu da üretir: **Actions → çalışma → play-android**
+altından `izlek-X.Y.Z-play.aab` indirilir ve Play Console'a elle yüklenir. GitHub
+sürümüne eklenmez.
+
+İlk yüklemede **Play App Signing** için Google'ın yeni anahtar üretmesini değil,
+kendi `izlek.jks` anahtarını kullanmayı seç. Yoksa Play'deki uygulama ile
+GitHub'daki `Izlek-Android.apk` farklı imzalanır ve biri ötekinin üstüne
+kurulamaz. Play'e her yüklemede `versionCode` büyümelidir.
+
+Mağaza metni ve formlar: [play-store.md](play-store.md).
+
 ## Otomatik akış
 
 `Release desktop artifacts` workflow'u şu derlemeleri çağırır; her biri kendi
@@ -61,7 +75,7 @@ kalite ve açılış kontrollerinden geçer:
 | `rpm.yml` | RPM (Fedora 43 x86_64) | fedora:43 container |
 | `windows.yml` | Inno Setup EXE (x64) | windows-2022 |
 | `macos.yml` | DMG, Apple Silicon ve Intel | macos-15, macos-15-intel |
-| `android.yml` | APK (Android 7+), iki öykünücüde denenir | ubuntu-24.04 |
+| `android.yml` | APK (Android 7+), iki öykünücüde denenir; anahtar varsa Play için AAB | ubuntu-24.04 |
 
 Ardından `scripts/prepare_release.py`:
 

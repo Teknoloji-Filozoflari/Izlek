@@ -893,6 +893,7 @@
     "waiting": "{count} cambios pendientes de enviar",
     "tag_note": "Las etiquetas, personas y estadísticas están en İzlek del ordenador; este teléfono también las conserva.",
     "source": "Código fuente y licencia (GPL-3.0)",
+    "privacy": "Política de privacidad",
     "favorites": "Favoritos",
     "token_wrong": "TMDb no aceptó este token. Asegúrate de haber copiado el “Read Access Token” largo.",
     "list_delete_help": "Sus títulos siguen en tu biblioteca.",

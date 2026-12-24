@@ -184,6 +184,8 @@ def test_people_page_in_the_shell(monkeypatch, tmp_path):
         QTest.keyClick(window, Qt.Key.Key_9, Qt.KeyboardModifier.ControlModifier)
         application.processEvents()
         assert window.property("currentIndex") == 9
+        # The buttons are off while the page loads; a click then is lost.
+        assert _settle(controller)
         grid = _items(window, "peopleGrid")[0]
         assert _wait_for(lambda: len(grid.childItems()) >= 2, 3000)
         card = [item for item in grid.childItems() if item.property("item")][0]

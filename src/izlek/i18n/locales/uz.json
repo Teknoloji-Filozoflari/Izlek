@@ -893,6 +893,7 @@
     "waiting": "{count} ta oʻzgarish yuborilishini kutmoqda",
     "tag_note": "Teglar, shaxslar va statistika kompyuterdagi İzlek’da; bu telefonda ham saqlanadi.",
     "source": "Manba kodi va litsenziya (GPL-3.0)",
+    "privacy": "Maxfiylik siyosati",
     "favorites": "Sevimlilar",
     "token_wrong": "TMDb bu tokenni qabul qilmadi. Uzun “Read Access Token” qiymatini nusxalaganingni tekshir.",
     "list_delete_help": "Ichidagi asarlar kutubxonangda qoladi.",

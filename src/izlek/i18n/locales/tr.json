@@ -893,6 +893,7 @@
     "waiting": "{count} değişiklik gönderilmeyi bekliyor",
     "tag_note": "Etiketler, kişiler ve istatistikler bilgisayardaki İzlek’tedir; bu telefonda da korunur.",
     "source": "Kaynak kod ve lisans (GPL-3.0)",
+    "privacy": "Gizlilik politikası",
     "favorites": "Favoriler",
     "token_wrong": "TMDb bu tokenı kabul etmedi. Uzun olan “Read Access Token” değerini kopyaladığından emin ol.",
     "list_delete_help": "İçindeki yapımlar kütüphanende kalır.",
