@@ -17,6 +17,7 @@ const PACKS: { [code: string]: () => Pack } = {
 export const LANGUAGES = Object.keys(PACKS);
 
 let current = "tr";
+export const language = (): string => current;
 
 /** The chosen language, else the phone's, else English. */
 export function chooseLanguage(chosen: string): string {
@@ -46,6 +47,14 @@ export function dayText(day: string | null): string {
   if (!date) return t("episode.no_date");
   const values = { day: Number(date), month: t(`awards.month.${Number(month)}`), year };
   return Number(year) === new Date().getFullYear() ? t("upcoming.date", values) : t("people.date", values);
+}
+
+/** `2024-03-10`, `2024-05` or only a year, always with the year. */
+export function dateText(value: string): string {
+  const [year = "", month = "", day = ""] = value.split("-");
+  if (!month) return year;
+  const name = t(`awards.month.${Number(month)}`);
+  return day ? t("people.date", { day: Number(day), month: name, year }) : `${name} ${year}`;
 }
 
 /** A stored UTC moment as "bugün 14:05" or "3 Mart 09:10". */

@@ -898,6 +898,10 @@
     "token_wrong": "TMDb bu tokeni kabul etmedi. Uzyn “Read Access Token” bahasyny göçürendigiňi barla.",
     "list_delete_help": "Içindäki eserler kitaphanaňda galýar.",
     "episodes_loading": "Bölümler ýüklenýär…",
-    "details_failed": "Jikme-jiklikler häzir alynmady. Ýagdaý, baha we bellik ýene-de saklanýar."
+    "details_failed": "Jikme-jiklikler häzir alynmady. Ýagdaý, baha we bellik ýene-de saklanýar.",
+    "popular": "Meşhur",
+    "hide_saved": "Kitaphanamdakylary gizle",
+    "person_name": "Adamyň adyny ýaz",
+    "added": "Kitaphanaňa goşuldy"
   }
 }

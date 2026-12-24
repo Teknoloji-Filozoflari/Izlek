@@ -10,6 +10,7 @@ import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-cont
 
 import appJson from "../../app.json";
 import { copies, deviceName, openDisk, secrets } from "../app/device";
+import type { Snapshot } from "../core/awards.ts";
 import { Session } from "../app/session.ts";
 import { NewerDataError } from "../core/sql.ts";
 import { Store } from "../core/store.ts";
@@ -19,11 +20,13 @@ import { Icon, type IconName } from "./icons.tsx";
 import type { Screens } from "./nav.ts";
 import { Empty, NoticeBar } from "./parts.tsx";
 import { AboutScreen } from "./screens/About.tsx";
+import { AwardScreen, AwardsScreen } from "./screens/Awards.tsx";
 import { BackupScreen } from "./screens/Backup.tsx";
 import { ConflictsScreen } from "./screens/Conflicts.tsx";
 import { LibraryScreen } from "./screens/Library.tsx";
 import { ListScreen, ListsScreen } from "./screens/Lists.tsx";
 import { MoreScreen } from "./screens/More.tsx";
+import { PersonScreen } from "./screens/Person.tsx";
 import { SearchScreen } from "./screens/Search.tsx";
 import { ServerScreen } from "./screens/Server.tsx";
 import { SettingsScreen } from "./screens/Settings.tsx";
@@ -112,6 +115,9 @@ function Root() {
         <Stack.Navigator screenOptions={{ headerShadowVisible: false, headerTitleStyle: { fontSize: 18, fontWeight: "700" }, headerBackButtonDisplayMode: "minimal" }}>
           <Stack.Screen name="Tabs" component={Tabs} options={{ headerShown: false }} />
           <Stack.Screen name="Title" component={TitleScreen} options={{ title: "" }} />
+          <Stack.Screen name="Person" component={PersonScreen} options={({ route }) => ({ title: route.params.name })} />
+          <Stack.Screen name="Awards" component={AwardsScreen} options={{ title: t("page.awards") }} />
+          <Stack.Screen name="Award" component={AwardScreen} options={{ title: "" }} />
           <Stack.Screen name="Lists" component={ListsScreen} options={{ title: t("lists.title") }} />
           <Stack.Screen name="List" component={ListScreen} options={{ title: "" }} />
           <Stack.Screen name="Server" component={ServerScreen} options={{ title: t("server.title") }} />
@@ -132,6 +138,7 @@ function start(): Session | "newer" | "broken" {
     return new Session({
       store: new Store(openDisk()), secrets, copies, version: appJson.expo.version, deviceName: deviceName(),
       region: region(), tmdbLanguage,
+      awards: () => require("../../../src/izlek/resources/awards/awards.json") as Snapshot,
     });
   } catch (error) {
     // The library is left untouched for an updated app or a restart.

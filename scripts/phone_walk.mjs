@@ -38,6 +38,8 @@ const MOVIES = [
   { id: 22, name: "Gece Treni", original: "Night Train", hue: 340, genre: "Gerilim" },
   { id: 23, name: "Yarın Belki", original: "Maybe Tomorrow", hue: 45, genre: "Komedi" },
 ];
+const PEOPLE = [["Ada Yalın", "Acting"], ["Mert Koray", "Acting"], ["Selin Uçar", "Acting"], ["Can Eren", "Acting"], ["Deniz Aral", "Directing"]]
+  .map(([name, known_for_department], at) => ({ id: at + 1, name, known_for_department, profile_path: `/f${at}.jpg`, known_for: [{ name: "Kuzey Feneri" }, { title: "Uzak Kıyılar" }] }));
 const card = (item, tv) => ({
   id: item.id, vote_average: 7.8, poster_path: `/p${item.id}.jpg`,
   ...(tv ? { original_name: item.original, name: item.name, first_air_date: day(item.first) }
@@ -76,6 +78,21 @@ async function tmdb(route) {
   if (route.request().headers()["authorization"] !== "Bearer sahte-token") return send({}, 401);
   const [, , first, second] = url.pathname.split("/");
   if (first === "authentication") return send({ success: true });
+  if (first === "discover") {
+    assert.equal(url.searchParams.get("sort_by"), "popularity.desc");
+    const genre = url.searchParams.get("with_genres");
+    const all = second === "tv" ? SHOWS : MOVIES;
+    return send({ page: 1, total_pages: 1, results: (genre ? all.slice(0, 2) : all).map((item) => card(item, second === "tv")) });
+  }
+  if (first === "person") {
+    const tv = url.pathname.endsWith("tv_credits");
+    const all = (tv ? SHOWS : MOVIES).map((item) => card(item, tv));
+    return send({ cast: all, crew: all.map((item) => ({ ...item, job: "Director" })) });
+  }
+  if (first === "search" && second === "person") {
+    const words = url.searchParams.get("query").toLocaleLowerCase("tr");
+    return send({ page: 1, total_pages: 1, results: PEOPLE.filter((person) => person.name.toLocaleLowerCase("tr").includes(words)) });
+  }
   if (first === "search") {
     const words = url.searchParams.get("query").toLocaleLowerCase("tr");
     const all = (second === "tv" ? SHOWS : MOVIES).filter((item) => `${item.name} ${item.original}`.toLocaleLowerCase("tr").includes(words));
@@ -91,6 +108,21 @@ function image(route) {
   const [width, height] = kind === "b" ? [780, 439] : [342, 513];
   const body = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><defs><linearGradient id="g" x2="0.6" y2="1"><stop stop-color="hsl(${hue} 45% 52%)"/><stop offset="1" stop-color="hsl(${hue + 40} 50% 18%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><circle cx="${width * 0.68}" cy="${height * 0.3}" r="${height * 0.11}" fill="hsl(${hue} 70% 82%)"/><path d="M0 ${height * 0.78} Q ${width * 0.3} ${height * 0.6} ${width * 0.6} ${height * 0.8} T ${width} ${height * 0.7} V ${height} H 0Z" fill="hsl(${hue + 40} 45% 11%)"/></svg>`;
   return route.fulfill({ contentType: "image/svg+xml", body });
+}
+
+/** Wikidata's four answers, enough for one ceremony. */
+let wikidataUp = false;
+function wikidata(route) {
+  const headers = { "access-control-allow-origin": "*", "access-control-allow-headers": "*" };
+  if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers });
+  if (!wikidataUp) return route.fulfill({ status: 400, headers, body: "" });
+  const query = decodeURIComponent(route.request().postData());
+  const wd = "http://www.wikidata.org/entity/";
+  const rows = query.includes("schema:about") ? [{ title: "Academy Awards", item: `${wd}Q19020` }]
+    : query.includes("FILTER EXISTS") ? [{ award: `${wd}Q19020`, cat: `${wd}Q102427`, en: "Academy Award for Best Picture" }]
+      : query.includes("pq:P585") ? MOVIES.map((item, at) => ({ cat: `${wd}Q102427`, subject: `${wd}Q${item.id}`, result: at ? "nominee" : "winner", time: "2024-01-01T00:00:00Z" }))
+        : MOVIES.map((item) => ({ item: `${wd}Q${item.id}`, en: item.original, tr: item.name, title: item.original, movie: String(item.id) }));
+  return route.fulfill({ headers, json: { results: { bindings: rows.map((row) => Object.fromEntries(Object.entries(row).map(([name, value]) => [name, { value }]))) } } });
 }
 
 // Server ------------------------------------------------------------------------
@@ -133,6 +165,7 @@ async function phone(scheme = "dark", size = { width: 393, height: 852 }) {
   });
   await context.route("https://api.themoviedb.org/**", tmdb);
   await context.route("https://image.tmdb.org/**", image);
+  await context.route("https://query.wikidata.org/**", wikidata);
   await context.route("http://192.168.1.20:8095/**", izlek);
   const page = await context.newPage();
   page.setDefaultTimeout(6000);
@@ -177,6 +210,33 @@ try {
   await token(one);
 
   await one.tap("tab-search");
+  await one.id("result-14").waitFor();
+  await one.picture("02-kesfet");
+  await one.tap("filters");
+  await one.page.getByRole("button", { name: "Dram", exact: true }).click();
+  await one.tap("filter-min-more");
+  await one.id("filter-year").fill("20");
+  assert.equal(await one.id("filter-apply").isDisabled(), true);
+  await one.id("filter-year").fill("");
+  await one.picture("02-filtreler");
+  await one.tap("filter-apply");
+  await one.id("result-14").waitFor({ state: "detached" });
+  await one.id("result-11").waitFor();
+  await one.picture("02-filtreli");
+  await one.tap("filters");
+  await one.tap("filter-clear");
+  await one.id("result-14").waitFor();
+  await one.page.getByRole("button", { name: "Yönetmene göre" }).click();
+  await one.id("search").fill("a");
+  await one.text("Aramak için en az 2 karakter yazın.").waitFor();
+  await one.id("search").fill("ar");
+  await one.id("person-5").waitFor();
+  await one.picture("02-kisiler");
+  await one.tap("person-5");
+  await one.id("result-11").waitFor();
+  await one.picture("02-kisi");
+  await one.back();
+  await one.page.getByRole("button", { name: "Başlığa göre" }).click();
   for (const [words, ids] of [["north", [11]], ["last", [12]], ["glass", [13]], ["rüz", [14]]]) {
     await one.id("search").fill(words);
     for (const id of ids) await one.tap(`add-${id}`);
@@ -197,13 +257,23 @@ try {
   await one.tap("season-1");
   await one.tap("episode-1-1");
   await one.id("progress").filter({ hasText: "1 / 16" }).waitFor();
-  await one.tap("season-mark-1");
+  await one.tap("season-all-1");
+  await one.id("progress").filter({ hasText: "8 / 16" }).waitFor();
+  assert.equal(await one.id("season-mark-1").getAttribute("aria-checked"), "true");
+  assert.equal(await one.id("season-mark-2").getAttribute("aria-checked"), "false");
+  await one.tap("season-mark-2");
+  await one.id("progress").filter({ hasText: "16 / 16" }).waitFor();
+  await one.tap("season-mark-2");
   await one.id("progress").filter({ hasText: "8 / 16" }).waitFor();
   await one.tap("rate-9");
   await one.tap("favorite");
   await one.id("note").fill("Fener sahnesi harika.");
   await one.id("season-2").scrollIntoViewIfNeeded();
   await one.picture("04-bolumler");
+  await one.id("season-1").evaluate((row) => row.scrollIntoView({ block: "center" }));
+  await one.picture("04-sezon-acik");
+  await one.tap("season-1");
+  await one.picture("04-sezonlar");
   await one.back();
   await one.tap("card-tv:12");
   await one.id("progress").waitFor();
@@ -222,6 +292,7 @@ try {
   await one.tap("tab-movies");
   await one.tap("card-movie:21");
   await one.tap("status-WATCHED");
+  await one.picture("06-film");
   await one.back();
   await one.picture("06-filmler");
   await one.tap("tab-upcoming");
@@ -229,6 +300,60 @@ try {
 
   await one.tap("tab-more");
   await one.picture("08-daha");
+  await one.tap("more-awards");
+  await one.id("award-0").waitFor();
+  await one.picture("16-oduller");
+  await one.tap("awards-suggest");
+  await one.picture("16-kararsizim");
+  await one.tap("awards-filters");
+  await one.picture("16-odul-filtre");
+  await one.tap("choose-award");
+  await one.picture("16-odul-sec");
+  await one.tap("option-oscar");
+  await one.tap("choose-category");
+  await one.id("option-all").waitFor();
+  await one.page.getByRole("button", { name: "Filtreler" }).last().click();
+  await one.page.getByRole("button", { name: "Adaylar da" }).click();
+  await one.tap("awards-done");
+  await one.picture("16-oscar");
+  await one.id("awards-search").fill("anora");
+  await one.tap("award-0");
+  await one.id("award-page").waitFor();
+  await one.picture("16-odul");
+  await one.tap("award-open");
+  await one.text("Bu başlık TMDb’de bulunamadı.").waitFor();
+  await one.back();
+  await one.tap("awards-filters");
+  await one.tap("awards-clear");
+  await one.tap("awards-update");
+  await one.id("awards-update-state").waitFor();
+  await one.id("awards-update").waitFor();
+  assert.ok((await one.id("awards-count").textContent()).length > 0);
+  wikidataUp = true;
+  await one.tap("awards-update");
+  await one.id("awards-update-state").waitFor({ state: "detached", timeout: 15000 });
+  await one.text("Uzak Kıyılar").waitFor();
+  await one.tap("awards-filters");
+  await one.tap("awards-data");
+  await one.id("awards-update").waitFor();
+  await one.picture("16-guncel");
+  await one.page.getByRole("button", { name: "Filtreler" }).last().click();
+  await one.tap("awards-done");
+  await one.tap("award-0");
+  await one.tap("award-add");
+  await one.text("Kütüphanene eklendi").waitFor();
+  await one.tap("award-open");
+  await one.id("status-WATCHED").waitFor();
+  await one.tap("cast-1");
+  await one.id("person-page").waitFor();
+  await one.tap("hide-saved");
+  await one.id("result-21").waitFor({ state: "detached" });
+  await one.tap("hide-saved");
+  await one.id("result-21").waitFor();
+  await one.back();
+  await one.back();
+  await one.back();
+  await one.back();
   await one.tap("more-lists");
   await one.tap("new-list");
   await one.id("list-name").fill("Kış akşamları");
@@ -309,6 +434,22 @@ try {
     await small.tap("tab-shows");
     await small.page.waitForTimeout(150);
     if (code === "ru") await small.picture("12-rusca-diziler");
+    await small.tap("tab-search");
+    await small.id("result-14").waitFor();
+    if (code === "ru") await small.picture("12-rusca-arama");
+    await small.tap("filters");
+    await small.id("filter-apply").waitFor();
+    if (code === "ru") await small.picture("12-rusca-filtre");
+    await small.tap("filter-clear");
+    await small.tap("tab-more");
+    await small.tap("more-awards");
+    await small.tap("award-0");
+    await small.id("award-page").waitFor();
+    if (code === "ru") await small.picture("12-rusca-odul");
+    await small.back();
+    if (code === "ru") await small.picture("12-rusca-oduller");
+    await small.back();
+    await small.tap("tab-shows");
     await small.tap("card-tv:11");
     await small.id("progress").waitFor();
     if (code === "ru" || code === "uz") await small.picture(`13-${code}-dizi`);

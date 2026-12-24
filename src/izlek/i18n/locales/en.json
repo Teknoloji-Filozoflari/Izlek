@@ -898,6 +898,10 @@
     "token_wrong": "TMDb did not accept this token. Make sure you copied the long “Read Access Token”.",
     "list_delete_help": "The titles in it stay in your library.",
     "episodes_loading": "Loading episodes…",
-    "details_failed": "Details could not be loaded now. Status, rating and note are still saved."
+    "details_failed": "Details could not be loaded now. Status, rating and note are still saved.",
+    "popular": "Popular",
+    "hide_saved": "Hide what is in my library",
+    "person_name": "Type a person's name",
+    "added": "Added to your library"
   }
 }

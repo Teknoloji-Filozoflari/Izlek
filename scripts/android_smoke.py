@@ -82,9 +82,18 @@ class Phone:
 
     @staticmethod
     def answer_system(nodes: list[ElementTree.Element]) -> None:
-        """A slow emulator may ask whether to wait for one of its own apps."""
+        """A slow emulator may ask whether to wait for one of its own apps.
+
+        The same question about İzlek itself is a fault.
+        """
+        title = " ".join(
+            node.get("text", "") for node in nodes
+            if node.get("resource-id") == "android:id/alertTitle"
+        )
         for node in nodes:
             if node.get("resource-id") == "android:id/aerr_wait":
+                print(f"Sistem penceresi: {title}", flush=True)
+                assert "zlek" not in title, title  # Izlek or İzlek
                 Phone.press(node)
 
     @staticmethod
@@ -108,8 +117,10 @@ class Phone:
         self.tap(name)
         end = time.monotonic() + 15
         while time.monotonic() < end:
-            if any(node.get("resource-id") == wanted for node in self.nodes()):
+            nodes = self.nodes()
+            if any(node.get("resource-id") == wanted for node in nodes):
                 return
+            self.answer_system(nodes)
         print(f"Dokunuş kayboldu: {name}", flush=True)
         self.tap(name)
         self.find(wanted)
@@ -184,7 +195,7 @@ def online() -> bool:
 def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.open()
     phone.picture("1-ilk-acilis")
-    phone.tap("tab-more")
+    phone.tap_until("tab-more", "more-server")
     phone.tap("more-server")
     phone.write("server-address", f"10.0.2.2:{PORT}")
     phone.write("server-password", PASSWORD)
@@ -279,6 +290,7 @@ def main() -> None:
             walk(phone, desktop, stop, lambda: running.append(serve(folder)))
         except BaseException:
             phone.picture("hata")
+            print(adb("logcat", "-d", "-s", "ActivityManager:E", check=False)[-6000:])
             log = adb("logcat", "-d", "*:W", "ReactNativeJS:V", check=False)
             print(log[-12000:])
             raise

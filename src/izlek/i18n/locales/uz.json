@@ -898,6 +898,10 @@
     "token_wrong": "TMDb bu tokenni qabul qilmadi. Uzun “Read Access Token” qiymatini nusxalaganingni tekshir.",
     "list_delete_help": "Ichidagi asarlar kutubxonangda qoladi.",
     "episodes_loading": "Qismlar yuklanmoqda…",
-    "details_failed": "Tafsilotlarni hozir olib boʻlmadi. Holat, baho va qayd baribir saqlanadi."
+    "details_failed": "Tafsilotlarni hozir olib boʻlmadi. Holat, baho va qayd baribir saqlanadi.",
+    "popular": "Ommabop",
+    "hide_saved": "Kutubxonamdagilarni yashirish",
+    "person_name": "Shaxs ismini yozing",
+    "added": "Kutubxonangizga qoʻshildi"
   }
 }
