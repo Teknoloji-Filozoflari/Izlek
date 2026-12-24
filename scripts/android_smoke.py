@@ -34,20 +34,33 @@ PASSWORD = "gizli-parola"
 PORT = 8095
 
 
-def adb(*arguments: str, check: bool = True) -> str:
+def adb(*arguments: str, check: bool = True, timeout: float = 180) -> str:
     result = subprocess.run(
         ["adb", *arguments],
-        capture_output=True, text=True, errors="replace", timeout=180,
+        capture_output=True, text=True, errors="replace", timeout=timeout,
     )
     if check and result.returncode:
         raise SystemExit(f"adb {' '.join(arguments)}\n{result.stdout}{result.stderr}")
     return result.stdout
 
 
+def install(apk: Path) -> None:
+    """Installing takes seconds, but on a fresh emulator it once hung for good."""
+    try:
+        adb("install", str(apk), timeout=90)
+    except subprocess.TimeoutExpired:
+        print("Kurulum takıldı, bir kez daha deneniyor", flush=True)
+        adb("kill-server", check=False)
+        adb("wait-for-device")
+        adb("install", "-r", str(apk))
+
+
 class Phone:
     def __init__(self, pictures: Path) -> None:
         self.pictures = pictures
         self.last = ""
+        self.tapped = ""
+        self.waited: set[str] = set()
 
     def nodes(self) -> list[ElementTree.Element]:
         """What is on the screen; empty while Android is still moving things."""
@@ -64,13 +77,27 @@ class Phone:
     ) -> ElementTree.Element:
         """An element by its test name, which Android sees as its resource id."""
         end = time.monotonic() + seconds
+        covered = False
+        looks = 0
         while time.monotonic() < end:
             nodes = self.nodes()
-            for node in nodes:
-                visible = node.get("bounds") != "[0,0][0,0]"
-                if node.get("resource-id") == name and visible:
-                    return node
-            self.answer_system(nodes)
+            shown = {
+                node.get("resource-id"): node for node in reversed(nodes)
+                if node.get("bounds") != "[0,0][0,0]"
+            }
+            if name in shown:
+                return shown[name]
+            if self.answer_system(nodes):
+                covered, looks = True, 0
+                continue
+            # A system window can swallow the touch that should have led here. Its
+            # target is then still there; while scrolling it may be a finished mark.
+            if covered and not scroll and self.tapped in shown:
+                looks += 1
+                if looks == 2:
+                    print(f"Pencere dokunuşu yuttu: {self.tapped}", flush=True)
+                    self.press(shown[self.tapped])
+                    covered = False
             if scroll:
                 adb("shell", "input", "swipe", "500", "1200", "500", "700", "400")
         self.picture("bulunamadi")
@@ -80,21 +107,27 @@ class Phone:
             f"{name} ekranda yok; son dokunuş: {self.last}; görünenler: {seen}"
         )
 
-    @staticmethod
-    def answer_system(nodes: list[ElementTree.Element]) -> None:
-        """A slow emulator may ask whether to wait for one of its own apps.
+    def answer_system(self, nodes: list[ElementTree.Element]) -> bool:
+        """A slow emulator may ask what to do with one of its own apps: wait the
+        first time, then close it, because a frozen one asks forever.
 
         The same question about İzlek itself is a fault.
         """
-        title = " ".join(
-            node.get("text", "") for node in nodes
-            if node.get("resource-id") == "android:id/alertTitle"
-        )
-        for node in nodes:
-            if node.get("resource-id") == "android:id/aerr_wait":
-                print(f"Sistem penceresi: {title}", flush=True)
-                assert "zlek" not in title, title  # Izlek or İzlek
-                Phone.press(node)
+        shown = {node.get("resource-id"): node for node in nodes}
+        close = shown.get("android:id/aerr_close")
+        wait = shown.get("android:id/aerr_wait")
+        if close is None and wait is None:
+            return False
+        heading = shown.get("android:id/alertTitle")
+        title = heading.get("text", "") if heading is not None else ""
+        print(f"Sistem penceresi: {title}", flush=True)
+        assert "zlek" not in title, title  # Izlek or İzlek
+        if wait is not None and (close is None or title not in self.waited):
+            self.waited.add(title)
+            self.press(wait)
+        else:
+            self.press(close)
+        return True
 
     @staticmethod
     def press(node: ElementTree.Element) -> None:
@@ -109,6 +142,7 @@ class Phone:
             node = self.find(name)
         self.press(node)
         self.last = f"{name} {node.get('bounds')}"
+        self.tapped = name
         time.sleep(0.8)
 
     def tap_until(self, name: str, wanted: str) -> None:
@@ -267,7 +301,7 @@ def main() -> None:
     apk = Path(sys.argv[1])
     pictures = Path(sys.argv[2] if len(sys.argv) > 2 else "android-pictures")
     adb("uninstall", APP, check=False)
-    adb("install", str(apk))
+    install(apk)
     adb("logcat", "-c")
     phone = Phone(pictures)
     with tempfile.TemporaryDirectory() as work:
