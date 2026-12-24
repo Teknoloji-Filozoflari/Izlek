@@ -24,6 +24,7 @@ export function MoreScreen() {
       <Text size="hero" accessibilityRole="header">{t("phone.more")}</Text>
       <Group>
         <Row icon="list" title={t("nav.lists")} detail={t("backup.lists", { count: allLists(session.store).length })} testID="more-lists" onPress={() => nav.navigate("Lists")} />
+        <Row icon="trophy" title={t("page.awards")} testID="more-awards" onPress={() => nav.navigate("Awards")} />
       </Group>
       <Group>
         <Row icon="server" title={t("server.title")} detail={serverText} testID="more-server" onPress={() => nav.navigate("Server")} />

@@ -9,7 +9,7 @@ Kaldığın bölüm, listelerin ve notların bulutta değil, kendi bilgisayarın
 
 [![Son sürüm](https://img.shields.io/github/v/release/Teknoloji-Filozoflari/Izlek?label=S%C3%BCr%C3%BCm&color=62C7B4)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest)
 [![İndirme](https://img.shields.io/github/downloads/Teknoloji-Filozoflari/Izlek/total?label=%C4%B0ndirme&color=62C7B4)](https://github.com/Teknoloji-Filozoflari/Izlek/releases)
-[![Platform](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-62C7B4)](#hemen-indir)
+[![Platform](https://img.shields.io/badge/Windows%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Android-62C7B4)](#hemen-indir)
 [![CI](https://github.com/Teknoloji-Filozoflari/Izlek/actions/workflows/ci.yml/badge.svg)](https://github.com/Teknoloji-Filozoflari/Izlek/actions/workflows/ci.yml)
 [![Lisans](https://img.shields.io/badge/Lisans-GPL--3.0--or--later-blue)](LICENSE)
 
@@ -34,6 +34,7 @@ Bağlantılar her zaman en yeni sürümü indirir:
 | Sistem | İndir |
 | --- | --- |
 | **Windows** 10 / 11 (64 bit) | [⬇ Windows kurulumu (.exe)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Windows-x64-Setup.exe) |
+| **Android** 7+ | [⬇ Android uygulaması (.apk)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Android.apk) |
 | **macOS** 12+ · Apple Silicon (M1–M4) | [⬇ macOS Apple Silicon (.dmg)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-macOS-AppleSilicon.dmg) |
 | **macOS** 12+ · Intel | [⬇ macOS Intel (.dmg)](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-macOS-Intel.dmg) |
 | **Linux** · çoğu dağıtım | [⬇ AppImage](https://github.com/Teknoloji-Filozoflari/Izlek/releases/latest/download/Izlek-Linux-x86_64.AppImage) |
@@ -120,7 +121,7 @@ TVmaze, OMDb'ye) istek atılır. TMDB tokenın sistem anahtarlığında saklanı
 Dosya yerleri: [kullanım rehberi](docs/user-guide.md#verilerin-nerede).
 
 **Telefonda var mı?**
-1.5.0 ile geliyor: Android 7 ve üstü için APK, sunucusuz da çalışır. Ayrıntılar:
+Evet, Android 7 ve üstü için [APK](#hemen-indir); sunucusuz da çalışır. Ayrıntılar:
 [telefonda İzlek](docs/android.md).
 
 ## Kaynak koddan çalıştır

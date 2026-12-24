@@ -9,14 +9,16 @@ import { backupText, importBackup, readBackup, summaryOf, type Summary } from ".
 import {
   BackupFailedError, MassDeletionError, openConflicts, SyncBusyError, SyncEngine, syncState, waitingCount,
 } from "../core/engine.ts";
+import { AwardsCatalog, findCard, Watched, type RawRecord, type Snapshot } from "../core/awards.ts";
 import { due, isFresh, prune, putCard, putMeta } from "../core/fill.ts";
-import type { Obj } from "../core/json.ts";
+import { localDay, type Obj } from "../core/json.ts";
 import { IncompleteError, setSeason, setStatus, splitMedia } from "../core/library.ts";
-import { metaOf, type Card, type Detail } from "../core/meta.ts";
-import type { Status } from "../core/records.ts";
+import { metaOf, type Card, type Detail, type Person } from "../core/meta.ts";
+import type { Status, Title } from "../core/records.ts";
 import { ServerClient, ServerError, type Device, type ErrorCode } from "../core/server.ts";
 import type { Store, Tx } from "../core/store.ts";
-import { Tmdb, TmdbError, type TmdbCode } from "../core/tmdb.ts";
+import { Tmdb, TmdbError, type Filters, type Found, type Role, type TmdbCode } from "../core/tmdb.ts";
+import { CancelledError, fetchSnapshot, sparqlOver, WikidataError } from "../core/wikidata.ts";
 
 export interface Secrets {
   get(name: "tmdb" | "server"): Promise<string | null>;
@@ -55,6 +57,8 @@ export interface AppStatus {
   token: "none" | "ok" | "refused";
   fill: { done: number; total: number } | null;
   offline: boolean;
+  /** Step of the running download, else what the last one ended with. */
+  awards: { step: number; message: string };
   server: {
     address: string | null;
     busy: boolean;
@@ -83,13 +87,15 @@ export interface Parts {
   region: string;
   /** TMDb's code for the chosen language, such as `tr-TR`. */
   tmdbLanguage: () => string;
+  /** The award data that came with the app. */
+  awards: () => Snapshot;
 }
 
 export class Session {
   readonly store: Store;
   readonly version: string;
   status: AppStatus = {
-    ready: false, token: "none", fill: null, offline: false, notice: null,
+    ready: false, token: "none", fill: null, offline: false, notice: null, awards: { step: 0, message: "" },
     server: { address: null, busy: false, needsPassword: false, problem: null, deletion: null },
   };
   private readonly parts: Parts;
@@ -108,6 +114,8 @@ export class Session {
   private filling = false;
   /** Titles TMDb does not know; asked again only after a restart. */
   private readonly unknown = new Set<string>();
+  private catalog: AwardsCatalog | null = null;
+  private download: AbortController | null = null;
   private readonly loading = new Map<string, Promise<void>>();
   private readonly prepared: Promise<void>;
 
@@ -271,11 +279,27 @@ export class Session {
     return code;
   }
 
-  async search(kind: Card["kind"], words: string, page: number): Promise<{ cards: Card[]; more: boolean } | TmdbCode> {
+  search(kind: Card["kind"], words: string, page: number): Promise<Found | TmdbCode> {
+    return this.ask((tmdb) => tmdb.search(kind, words, page));
+  }
+
+  discover(kind: Card["kind"], filters: Filters, page: number): Promise<Found | TmdbCode> {
+    return this.ask((tmdb) => tmdb.discover(kind, filters, page));
+  }
+
+  people(words: string, role: Role): Promise<Person[] | TmdbCode> {
+    return this.ask((tmdb) => tmdb.people(words, role));
+  }
+
+  works(person: number, kind: Card["kind"], role: Role): Promise<Card[] | TmdbCode> {
+    return this.ask((tmdb) => tmdb.works(person, kind, role));
+  }
+
+  private async ask<T>(work: (tmdb: Tmdb) => Promise<T>): Promise<T | TmdbCode> {
     const tmdb = this.tmdb();
     if (!tmdb) return "token";
     try {
-      const found = await tmdb.search(kind, words, page);
+      const found = await work(tmdb);
       if (this.status.offline) this.change({ offline: false });
       return found;
     } catch (error) {
@@ -341,6 +365,69 @@ export class Session {
       this.filling = false;
       if (this.status.fill) this.change({ fill: null });
     }
+  }
+
+  // Awards --------------------------------------------------------------------
+
+  /** Downloaded data, unless the app came with something newer. */
+  awards(): AwardsCatalog {
+    if (this.catalog) return this.catalog;
+    const own = this.parts.awards();
+    try {
+      const saved = this.store.get<Snapshot & Obj>("awards", "snapshot");
+      if (saved && (saved.generated ?? "") >= (own.generated ?? "")) return (this.catalog = new AwardsCatalog(saved));
+    } catch {
+      // Unreadable data is replaced by the next download.
+    }
+    return (this.catalog = new AwardsCatalog(own));
+  }
+
+  watched(): Watched {
+    const watched = new Watched();
+    for (const [key, title] of this.store.entries<Title>("record")) {
+      if (!key.startsWith("title:") || title.status !== "WATCHED") continue;
+      const media = key.slice("title:".length);
+      const { kind, id } = splitMedia(media);
+      const meta = metaOf(this.store, media);
+      watched.add(kind, id, meta?.title ?? "", meta?.localTitle ?? "");
+    }
+    return watched;
+  }
+
+  /** The TMDb title of an award record, or the text of what went wrong. */
+  async awardCard(record: RawRecord): Promise<Card | string> {
+    if (record.tmdb_id) {
+      const { title, media, tmdb_id: id } = record;
+      return { id, kind: media, title: title.original || title.en || "", poster: null, year: "", vote: 0 };
+    }
+    if (!this.token) return "awards.no_token";
+    const found = await this.ask((tmdb) => findCard(record, async (words) => (await tmdb.search(record.media, words)).cards));
+    if (found === null) return "awards.not_found";
+    return typeof found === "string" ? (found === "token" ? "phone.token_refused" : "errors.network") : found;
+  }
+
+  async updateAwards(wait?: () => Promise<void>): Promise<void> {
+    if (this.download) return;
+    const stop = (this.download = new AbortController());
+    const step = (number: number) => this.change({ awards: { step: number, message: "" } });
+    let message = "";
+    try {
+      const snapshot = await fetchSnapshot(this.parts.awards(), sparqlOver(stop.signal, wait), localDay(), step, wait);
+      if (stop.signal.aborted) throw new CancelledError();
+      const catalog = new AwardsCatalog(snapshot);
+      this.store.write((tx) => tx.set("awards", "snapshot", snapshot as unknown as Obj));
+      this.catalog = catalog;
+    } catch (error) {
+      message = error instanceof CancelledError ? "awards.update.cancelled"
+        : error instanceof WikidataError ? "awards.update.failed_network" : "awards.update.failed_data";
+    } finally {
+      this.download = null;
+      this.change({ awards: { step: 0, message } });
+    }
+  }
+
+  stopAwards(): void {
+    this.download?.abort();
   }
 
   // Backups -------------------------------------------------------------------

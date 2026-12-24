@@ -897,6 +897,10 @@
     "token_wrong": "TMDb bu tokenı kabul etmedi. Uzun olan “Read Access Token” değerini kopyaladığından emin ol.",
     "list_delete_help": "İçindeki yapımlar kütüphanende kalır.",
     "episodes_loading": "Bölümler yükleniyor…",
-    "details_failed": "Ayrıntılar şu an alınamadı. Durum, puan ve not yine de kaydedilir."
+    "details_failed": "Ayrıntılar şu an alınamadı. Durum, puan ve not yine de kaydedilir.",
+    "popular": "Popüler",
+    "hide_saved": "Kütüphanemdekileri gizle",
+    "person_name": "Kişi adı yaz",
+    "added": "Kütüphanene eklendi"
   }
 }

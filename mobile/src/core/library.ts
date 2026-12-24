@@ -207,6 +207,12 @@ export function genresOf(reader: Reader, kind: MediaKind): [number, string][] {
 }
 
 /** Every title that personal data mentions. */
+/** Kept on purpose: followed, favourite or in a list. */
+export function isSaved(reader: Reader, media: string): boolean {
+  const { status, favorite } = titleOf(reader, media);
+  return status !== null || favorite || allLists(reader).some(({ list }) => list.items.some((item) => item.media === media));
+}
+
 export function mentioned(reader: Reader): Set<string> {
   const result = new Set<string>();
   for (const [key, value] of reader.entries<Obj>("record")) {

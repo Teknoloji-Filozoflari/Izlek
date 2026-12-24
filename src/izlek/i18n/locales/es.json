@@ -897,6 +897,10 @@
     "token_wrong": "TMDb no aceptó este token. Asegúrate de haber copiado el “Read Access Token” largo.",
     "list_delete_help": "Sus títulos siguen en tu biblioteca.",
     "episodes_loading": "Cargando episodios…",
-    "details_failed": "Ahora no se pudieron cargar los detalles. El estado, la puntuación y la nota se guardan igualmente."
+    "details_failed": "Ahora no se pudieron cargar los detalles. El estado, la puntuación y la nota se guardan igualmente.",
+    "popular": "Populares",
+    "hide_saved": "Ocultar lo que ya tengo",
+    "person_name": "Escribe el nombre de una persona",
+    "added": "Añadido a tu biblioteca"
   }
 }

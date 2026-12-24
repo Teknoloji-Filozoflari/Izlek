@@ -1,8 +1,10 @@
 /** The session with a TMDb and a server that answer from memory. */
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { afterEach, test, type TestContext } from "node:test";
 
+import type { Snapshot } from "../src/core/awards.ts";
 import type { Json, Obj } from "../src/core/json.ts";
 import { setFavorite, setStatus } from "../src/core/library.ts";
 import { metaOf } from "../src/core/meta.ts";
@@ -11,6 +13,7 @@ import { continueWatching } from "../src/core/shows.ts";
 import { MemoryDisk, Store } from "../src/core/store.ts";
 import { Session, type Copies, type Secrets } from "../src/app/session.ts";
 
+const bundled = JSON.parse(readFileSync(new URL("../../src/izlek/resources/awards/awards.json", import.meta.url), "utf8")) as Snapshot;
 type Handler = (url: URL, init: RequestInit) => [status: number, body: Json] | null;
 let handler: Handler = () => null;
 let asked: string[] = [];
@@ -64,7 +67,7 @@ function open(t: TestContext, { secrets = {}, copyFails = false }: { secrets?: {
   };
   const session = new Session({
     store: new Store(new MemoryDisk()), secrets: store, copies, version: "1.5.0", deviceName: "Telefon", region: "TR",
-    tmdbLanguage: () => "tr-TR",
+    tmdbLanguage: () => "tr-TR", awards: () => bundled,
   });
   t.after(() => session.background());
   return { session, saved, files };
@@ -244,4 +247,105 @@ test("a broken file is refused before the user is asked", async (t) => {
   assert.equal(files.size, 0);
   assert.equal(session.restore(document), true);
   assert.equal(files.size, 1);
+});
+
+const work = (id: number, date: string, extra: Obj = {}): Obj => ({ id, original_title: `Film ${id}`, title: `Film ${id}`, release_date: date, ...extra });
+
+test("filters become the desktop's Discover question", async (t) => {
+  const { session } = open(t, { secrets: { tmdb: "t" } });
+  let asked: URL | null = null;
+  handler = (url) => {
+    if (!url.pathname.startsWith("/3/discover/")) return [200, { success: true }];
+    asked = url;
+    return [200, { results: [work(1, "2020-01-01")], total_pages: 9000 }];
+  };
+  await session.foreground();
+  const found = await session.discover("movie", { year: 2020, genre: 28, country: "KR", min: 65, max: 90 }, 500);
+  assert.ok(typeof found !== "string");
+  assert.equal(found.more, false);
+  assert.equal(found.cards[0]?.title, "Film 1");
+  const params = Object.fromEntries((asked as unknown as URL).searchParams);
+  assert.deepEqual(params, {
+    page: "500", language: "tr-TR", sort_by: "popularity.desc", "vote_count.gte": "100", "vote_average.gte": "6.5", "vote_average.lte": "9.0",
+    primary_release_year: "2020", with_genres: "28", with_origin_country: "KR",
+  });
+  await session.discover("tv", { year: 2019, genre: 0, country: "", min: 0, max: 100 }, 1);
+  const tv = (asked as unknown as URL).searchParams;
+  assert.equal(tv.get("first_air_date_year"), "2019");
+  assert.ok(!tv.has("with_genres") && !tv.has("with_origin_country"));
+});
+
+test("people are ordered by role and their titles by date", async (t) => {
+  const { session } = open(t, { secrets: { tmdb: "t" } });
+  handler = (url) => {
+    if (url.pathname === "/3/search/person") return [200, { results: [
+      { id: 1, name: "Oyuncu", known_for_department: "Acting", profile_path: null, known_for: [{ title: "Bir" }, { name: "İki" }] } as Obj,
+      { id: 2, name: "Yönetmen", known_for_department: "Directing", profile_path: "/y.jpg" } as Obj,
+    ] }];
+    if (url.pathname === "/3/person/2/movie_credits") return [200, {
+      cast: [work(9, "2024-01-01")],
+      crew: [work(5, "2010-01-01", { job: "Director" }), work(6, "2022-01-01", { job: "Director" }), work(6, "2022-01-01", { job: "Director" }), work(7, "2023-01-01", { job: "Writer" }), work(8, "", { job: "Director" })],
+    }];
+    return [200, { success: true }];
+  };
+  await session.foreground();
+  const people = await session.people("yön", "director");
+  assert.ok(typeof people !== "string");
+  assert.deepEqual(people.map((person) => person.id), [2, 1]);
+  assert.equal(people[1]?.role, "Bir, İki");
+  const ids = async (role: "actor" | "director") => {
+    const works = await session.works(2, "movie", role);
+    return typeof works === "string" ? works : works.map((card) => card.id);
+  };
+  assert.deepEqual(await ids("director"), [6, 5, 8]);
+  assert.deepEqual(await ids("actor"), [9]);
+  handler = () => null;
+  assert.equal(await ids("actor"), "network");
+});
+
+test("an award record leads to its title, or says why not", async (t) => {
+  const { session } = open(t, { secrets: { tmdb: "t" } });
+  const record = session.awards().query({ media: "movie", award: "oscar", category: "", kind: "", nominees: false, text: "oppenheimer", hideWatched: false })[0];
+  assert.ok(record);
+  assert.equal(await session.awardCard(record), "awards.no_token");
+  handler = (url) => (url.pathname === "/3/search/movie"
+    ? [200, { results: [{ id: 872585, original_title: "Oppenheimer", title: "Oppenheimer", release_date: "2023-07-19" }] }] : [200, { success: true }]);
+  await session.foreground();
+  const card = await session.awardCard(record);
+  assert.ok(typeof card !== "string");
+  assert.equal(card.id, 872585);
+  session.edit((tx) => setStatus(tx, "movie:872585", "WATCHED"));
+  session.add(card, "WATCHED");
+  assert.ok(session.watched().has(record));
+  handler = () => [200, { results: [] }];
+  assert.equal(await session.awardCard(record), "awards.not_found");
+  handler = () => null;
+  assert.equal(await session.awardCard(record), "errors.network");
+});
+
+test("downloaded awards replace the sample; a failed download changes nothing", async (t) => {
+  const { session } = open(t);
+  const row = (fields: { [name: string]: string }): Json => Object.fromEntries(Object.entries(fields).map(([name, value]) => [name, { value }]));
+  const wd = "http://www.wikidata.org/entity/";
+  const sent = (rows: { [name: string]: string }[]): [number, Json] => [200, { results: { bindings: rows.map(row) } }];
+  handler = () => [400, {}];
+  await session.updateAwards(async () => {});
+  assert.deepEqual(session.status.awards, { step: 0, message: "awards.update.failed_network" });
+  assert.equal(session.awards().sample, true);
+  handler = (_, init) => {
+    const query = decodeURIComponent(String(init.body));
+    if (query.includes("schema:about")) return sent([{ title: "Academy Awards", item: `${wd}Q19020` }]);
+    if (query.includes("FILTER EXISTS")) return sent([{ award: `${wd}Q19020`, cat: `${wd}Q102427`, en: "Academy Award for Best Picture" }]);
+    if (query.includes("pq:P585")) return sent([{ cat: `${wd}Q102427`, subject: `${wd}Q10`, result: "winner", time: "2024-01-01T00:00:00Z" }]);
+    return sent([{ item: `${wd}Q10`, en: "Oppenheimer", movie: "872585" }]);
+  };
+  await session.updateAwards(async () => {});
+  assert.deepEqual(session.status.awards, { step: 0, message: "" });
+  assert.equal(session.awards().sample, false);
+  assert.equal(session.awards().records.length, 1);
+  const again = session.updateAwards(async () => {});
+  session.stopAwards();
+  await again;
+  assert.equal(session.status.awards.message, "awards.update.cancelled");
+  assert.equal(session.awards().records.length, 1);
 });

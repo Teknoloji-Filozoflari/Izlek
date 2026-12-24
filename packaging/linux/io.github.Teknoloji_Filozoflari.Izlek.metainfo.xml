@@ -89,6 +89,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.5.0" date="2026-12-23">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.5.0</url>
+      <description>
+        <p>İzlek is now also available for Android phones and can share its
+        library with the desktop through your own server. Adding a title from
+        the Awards page and leaving at once no longer loses it.</p>
+      </description>
+    </release>
     <release version="1.4.0" date="2026-12-22">
       <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0</url>
       <description>

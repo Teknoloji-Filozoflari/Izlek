@@ -897,6 +897,10 @@
     "token_wrong": "TMDb bu tokeni qəbul etmədi. Uzun “Read Access Token” dəyərini kopyaladığına əmin ol.",
     "list_delete_help": "İçindəki yapımlar kitabxananda qalır.",
     "episodes_loading": "Bölümlər yüklənir…",
-    "details_failed": "Təfərrüatlar indi alına bilmədi. Status, qiymət və qeyd yenə də saxlanılır."
+    "details_failed": "Təfərrüatlar indi alına bilmədi. Status, qiymət və qeyd yenə də saxlanılır.",
+    "popular": "Populyar",
+    "hide_saved": "Kitabxanamdakıları gizlət",
+    "person_name": "Şəxsin adını yaz",
+    "added": "Kitabxanana əlavə edildi"
   }
 }

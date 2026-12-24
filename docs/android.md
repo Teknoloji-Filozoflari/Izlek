@@ -36,11 +36,20 @@ cihazda farklı değiştirdiysen hangisinin kalacağını sana sorar.
 Evdeki sunucuya `http://` ile, internetteki sunucuya yalnızca `https://` ile
 bağlanır.
 
+## Arama ve ödüller
+
+- **Ara** açılınca popüler yapımlar gelir. **Filtreler** ile tür, ülke, yıl ve
+  puana göre daraltırsın. **Oyuncuya göre** ve **Yönetmene göre** kişileri arar;
+  kişiye dokununca yapımları açılır. Yapım sayfasındaki oyunculara da dokunulur.
+- **Daha → Ödüller** ödül alan yapımları gösterir. Uygulamayla küçük bir örnek
+  gelir; tamamı için **Ödülleri güncelle**'ye bas. Veri Wikidata'dan iner, hesap
+  gerekmez ve birkaç dakika sürebilir. Bitene kadar uygulamayı açık tut.
+
 ## Telefonda olmayanlar
 
-Etiketler, kişiler, istatistikler, ödüller, seriler ve Keşfet masaüstündedir.
-Etiketlerin ve takip ettiğin kişiler telefonda da saklanır, eşitlemede ve yedekte
-kaybolmaz. Trakt, Letterboxd ve IMDb dosyaları masaüstünden içe aktarılır.
+Etiketler, kişi takibi, istatistikler ve seriler masaüstündedir. Etiketlerin ve
+takip ettiğin kişiler telefonda da saklanır, eşitlemede ve yedekte kaybolmaz.
+Trakt, Letterboxd ve IMDb dosyaları masaüstünden içe aktarılır.
 
 ## Verilerin nerede
 

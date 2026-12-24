@@ -5,11 +5,14 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-23
+
 ### Added
 
 - **Android uygulaması**: dizilerin, filmlerin, listelerin ve yaklaşan bölümler
   telefonunda. Bölüm, puan ve not işaretlemek için sunucu ya da internet
-  gerekmez. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
+  gerekmez. Yapımları ada, oyuncuya ya da yönetmene göre arayabilir, popüler
+  olanları süzebilir ve ödüllere bakabilirsin. Kendi sunucuna bağlarsan masaüstüyle eşitlenir; bağlamazsan yedek
   dosyasıyla taşınır. Android 7 ve üstü. Rehber: [docs/android.md](docs/android.md)
 
 ### Fixed
@@ -387,6 +390,7 @@ paketlerinde yer alır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
+[1.5.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.5.0
 [1.4.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0
 [1.3.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.4.0
 [1.3.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.3.0
