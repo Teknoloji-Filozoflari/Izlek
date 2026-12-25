@@ -2,9 +2,10 @@
 
     python scripts/android_smoke.py izlek.apk [picture folder]
 
-The server runs here on a temporary folder; the emulator reaches this computer
-as 10.0.2.2. A desktop library is synchronised through the same server. The app
-is reinstalled and its data deleted, so never use a phone that is in use.
+The server runs here on a temporary folder; adb carries port 8095 of the emulator
+to it. The emulator's own network sometimes never starts, so it is turned off. A
+desktop library is synchronised through the same server. The app is reinstalled
+and its data deleted, so never use a phone that is in use.
 """
 
 from __future__ import annotations
@@ -209,7 +210,7 @@ def until(what: str, check, seconds: float = 40) -> None:
 def serve(folder: Path) -> tuple[uvicorn.Server, threading.Thread]:
     store = Store(folder / "server.sqlite3")
     server = uvicorn.Server(uvicorn.Config(
-        create_app(store, PASSWORD), host="0.0.0.0", port=PORT, log_level="warning"
+        create_app(store, PASSWORD), host="127.0.0.1", port=PORT, log_level="warning"
     ))
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
@@ -221,8 +222,9 @@ def serve(folder: Path) -> tuple[uvicorn.Server, threading.Thread]:
 
 
 def online() -> bool:
-    """Whether the emulator's own network is up; it starts after the screen."""
-    probe = f"echo | nc -w 2 10.0.2.2 {PORT} >/dev/null 2>&1 && echo acik"
+    """Whether the emulator reaches the server here through adb."""
+    adb("reverse", f"tcp:{PORT}", f"tcp:{PORT}", check=False)
+    probe = f"echo | nc -w 2 127.0.0.1 {PORT} >/dev/null 2>&1 && echo acik"
     return "acik" in adb("shell", probe, check=False)
 
 
@@ -231,7 +233,7 @@ def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.picture("1-ilk-acilis")
     phone.tap_until("tab-more", "more-server")
     phone.tap("more-server")
-    phone.write("server-address", f"10.0.2.2:{PORT}")
+    phone.write("server-address", f"127.0.0.1:{PORT}")
     phone.write("server-password", PASSWORD)
     adb("shell", "input", "keyevent", "111")
     phone.tap("server-connect", scroll=True)
@@ -302,6 +304,8 @@ def main() -> None:
     pictures = Path(sys.argv[2] if len(sys.argv) > 2 else "android-pictures")
     adb("uninstall", APP, check=False)
     install(apk)
+    for radio in ("wifi", "data"):
+        adb("shell", "svc", radio, "disable", check=False)
     adb("logcat", "-c")
     phone = Phone(pictures)
     with tempfile.TemporaryDirectory() as work:
@@ -319,7 +323,7 @@ def main() -> None:
         desktop.title(603, name="Matrix")
         desktop.edit(603, status=TrackingStatus.PLANNED)
         desktop.sync()
-        until("emülatörün ağı açık", online, 120)
+        until("emülatör sunucuya ulaşıyor", online, 120)
         try:
             walk(phone, desktop, stop, lambda: running.append(serve(folder)))
         except BaseException:
