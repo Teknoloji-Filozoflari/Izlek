@@ -235,7 +235,7 @@ Button {
     background: Rectangle {
         color: card.hovered ? Tokens.Theme.hoverSurface : "transparent"
         radius: Tokens.Theme.radiusMd
-        border.width: card.activeFocus || card.selected || card.reorderDragging ? 2 : 0
+        border.width: card.activeFocus || card.selected || card.reorderDragging ? Tokens.Theme.focusWidth : 0
         border.color: card.activeFocus || card.selected || card.reorderDragging ? Tokens.Theme.accent : Tokens.Theme.border
     }
 }

@@ -18,7 +18,7 @@ Rectangle {
     property var serverModelController
     property bool editingToken: false
     property int regionComboIndex: 0
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
     Component.onCompleted: {
         personalController.refreshHidden()
         syncRegionCombo()
@@ -44,8 +44,9 @@ Rectangle {
         property string title
         default property alias content: body.data
         Layout.fillWidth: true
-        color: Tokens.Theme.surface
+        color: Tokens.Theme.panel
         radius: Tokens.Theme.radiusLg
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         implicitHeight: body.implicitHeight + 2 * Tokens.Theme.spaceLg
         ColumnLayout {
@@ -179,6 +180,7 @@ Rectangle {
                         implicitHeight: sourceColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
                         color: Tokens.Theme.surfaceElevated
                         radius: Tokens.Theme.radiusMd
+                        border.width: Tokens.Theme.lineWidth
                         border.color: Tokens.Theme.border
                         ColumnLayout {
                             id: sourceColumn
@@ -256,7 +258,7 @@ Rectangle {
                                         color: Tokens.Theme.surface
                                         radius: Tokens.Theme.radiusSm
                                         border.color: credentialField.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-                                        border.width: credentialField.activeFocus ? 2 : 1
+                                        border.width: credentialField.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
                                     }
                                 }
                                 IzlekButton {
@@ -279,15 +281,8 @@ Rectangle {
                 }
             }
 
-            Card { objectName: "appearanceSettingsCard"; title: "Görünüm"
-                Label { Layout.fillWidth: true; text: "Açık veya koyu tema seçimi yerel ayarlarda saklanır; token veya kütüphane verisine dokunmaz."; color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
-                SegmentedControl {
-                    objectName: "themeModeControl"
-                    Layout.fillWidth: true
-                    options: ["Koyu", "Açık"]
-                    currentIndex: themeController.isLight ? 1 : 0
-                    onSelected: function(index) { themeController.setModeIndex(index) }
-                }
+            Card { objectName: "appearanceSettingsCard"; title: page.tr("appearance.title")
+                AppearancePanel { Layout.fillWidth: true }
             }
 
             Card { objectName: "dataSettingsCard"; title: page.tr("settings.data")
@@ -337,6 +332,7 @@ Rectangle {
                     implicitHeight: matchingColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
                     color: Tokens.Theme.surfaceElevated
                     radius: Tokens.Theme.radiusMd
+                    border.width: Tokens.Theme.lineWidth
                     border.color: Tokens.Theme.border
                     ColumnLayout {
                         id: matchingColumn
@@ -422,7 +418,7 @@ Rectangle {
                                     color: Tokens.Theme.surface
                                     radius: Tokens.Theme.radiusSm
                                     border.color: imdbListName.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-                                    border.width: imdbListName.activeFocus ? 2 : 1
+                                    border.width: imdbListName.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
                                 }
                             }
                         }
@@ -599,6 +595,7 @@ Rectangle {
                     implicitHeight: restoreColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
                     color: Tokens.Theme.surfaceElevated
                     radius: Tokens.Theme.radiusMd
+                    border.width: Tokens.Theme.lineWidth
                     border.color: Tokens.Theme.border
                     ColumnLayout {
                         id: restoreColumn

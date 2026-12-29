@@ -102,8 +102,9 @@ ColumnLayout {
         objectName: "monthlyStatistics"
         Layout.fillWidth: true
         implicitHeight: monthColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
-        color: Tokens.Theme.surface
+        color: Tokens.Theme.panel
         radius: Tokens.Theme.radiusLg
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         ColumnLayout {
             id: monthColumn
@@ -194,8 +195,9 @@ ColumnLayout {
             Layout.fillHeight: true
             Layout.preferredWidth: 1
             implicitHeight: genreColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 id: genreColumn
@@ -302,8 +304,9 @@ ColumnLayout {
             Layout.fillHeight: true
             Layout.preferredWidth: 1
             implicitHeight: topShowsColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 id: topShowsColumn
@@ -386,8 +389,9 @@ ColumnLayout {
         objectName: "recentHistoryStatistics"
         Layout.fillWidth: true
         implicitHeight: historyColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
-        color: Tokens.Theme.surface
+        color: Tokens.Theme.panel
         radius: Tokens.Theme.radiusLg
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         ColumnLayout {
             id: historyColumn

@@ -61,7 +61,7 @@ PosterCard {
         background: Rectangle {
             radius: Tokens.Theme.radiusSm
             color: quickButton.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surface
-            border.width: quickButton.activeFocus ? 2 : 1
+            border.width: quickButton.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
             border.color: card.libraryState === "added" ? Tokens.Theme.border
                           : Tokens.Theme.accent
         }

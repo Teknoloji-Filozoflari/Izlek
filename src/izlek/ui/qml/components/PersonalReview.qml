@@ -53,8 +53,9 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         implicitHeight: body.implicitHeight + 2 * Tokens.Theme.spaceMd
-        color: Tokens.Theme.surface
+        color: Tokens.Theme.panel
         radius: Tokens.Theme.radiusMd
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         ColumnLayout {
             id: body
@@ -95,6 +96,7 @@ ColumnLayout {
                     background: Rectangle {
                         color: Tokens.Theme.surfaceElevated
                         radius: Tokens.Theme.radiusSm
+                        border.width: note.activeFocus ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
                         border.color: note.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                     }
                 }

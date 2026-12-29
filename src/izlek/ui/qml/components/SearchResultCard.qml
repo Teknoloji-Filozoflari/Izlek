@@ -49,7 +49,7 @@ Button {
         color: card.hovered || card.activeFocus
                ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusSm
-        border.width: card.activeFocus ? 2 : 1
+        border.width: card.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
         border.color: card.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
     }
 }

@@ -21,7 +21,7 @@ SpinBox {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusSm
         border.color: control.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-        border.width: control.activeFocus ? 2 : 1
+        border.width: control.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
     }
     up.indicator: Rectangle {
         x: control.mirrored ? 0 : parent.width - width

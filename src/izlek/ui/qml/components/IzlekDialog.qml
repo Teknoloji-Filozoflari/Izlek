@@ -62,6 +62,7 @@ Dialog {
     background: Rectangle {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusMd
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
     }
 }

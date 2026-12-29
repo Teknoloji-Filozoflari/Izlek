@@ -15,6 +15,7 @@ from izlek.core.paths import app_paths
 from izlek.db.engine import initialize_database
 from izlek.metadata.registry import MetadataClientRegistry
 from izlek.metadata.settings import MetadataSettings
+from izlek.ui.background_provider import BackgroundProvider
 from izlek.ui.controllers.awards_controller import AwardsController
 from izlek.ui.controllers.backup_controller import BackupController
 from izlek.ui.controllers.cache_controller import CacheController
@@ -139,10 +140,14 @@ def create_application(
         return settings.value(key, default, type=value_type)
 
     engine = QQmlApplicationEngine()
-    theme = theme_controller or ThemeController(settings=settings, parent=engine)
+    pictures = app_paths().data / "appearance"
+    theme = theme_controller or ThemeController(
+        settings=settings, parent=engine, folder=pictures
+    )
     if theme.parent() is None:
         theme.setParent(engine)
     engine.rootContext().setContextProperty("themeController", theme)
+    engine.addImageProvider("appearance", BackgroundProvider(pictures))
     locale = locale_controller or LocaleController(parent=engine)
     if locale.parent() is None:
         locale.setParent(engine)

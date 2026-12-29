@@ -24,6 +24,7 @@ Item {
         radius: Tokens.Theme.radiusSm
         color: pointer.containsMouse || handle.dragging
                ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
+        border.width: handle.dragging ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
         border.color: handle.dragging ? Tokens.Theme.accent : Tokens.Theme.border
         Text {
             anchors.centerIn: parent

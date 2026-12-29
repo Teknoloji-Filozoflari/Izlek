@@ -15,7 +15,7 @@ Dialog {
     x: (parent.width - width) / 2
     y: (parent.height - height) / 2
     closePolicy: controller.batchBusy ? Popup.NoAutoClose : Popup.CloseOnEscape
-    background: Rectangle { color: Tokens.Theme.surface; radius: Tokens.Theme.radiusLg; border.color: Tokens.Theme.border }
+    background: Rectangle { color: Tokens.Theme.surface; radius: Tokens.Theme.radiusLg; border.width: Tokens.Theme.lineWidth; border.color: Tokens.Theme.border }
     function apply() { controller.batchApply(selectedIds, action.currentValue, Number(list.currentValue || 0)) }
     contentItem: ColumnLayout {
         spacing: Tokens.Theme.spaceMd

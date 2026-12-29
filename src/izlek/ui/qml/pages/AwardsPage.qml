@@ -18,7 +18,7 @@ Rectangle {
     readonly property bool hasDetail: !!detail.id
     signal mediaSelected(string kind, int tmdbId)
     signal settingsRequested()
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Component.onCompleted: controller.refresh()
     onVisibleChanged: if (visible) controller.refresh()
@@ -47,8 +47,9 @@ Rectangle {
     }
 
     component Panel: Rectangle {
-        color: Tokens.Theme.surfaceElevated
+        color: Tokens.Theme.panelElevated
         radius: Tokens.Theme.radiusMd
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
     }
 
@@ -78,8 +79,9 @@ Rectangle {
             objectName: "awardsFilters"
             Layout.preferredWidth: page.width >= 1060 ? 250 : 218
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 anchors.fill: parent
@@ -200,8 +202,9 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
 
             ColumnLayout {
@@ -503,7 +506,7 @@ Rectangle {
                                     height: 104
                                     radius: Tokens.Theme.radiusMd
                                     color: cardArea.containsMouse ? Tokens.Theme.hoverSurface
-                                                                  : Tokens.Theme.surfaceElevated
+                                                                  : Tokens.Theme.panelElevated
                                     border.color: page.detail.id === modelData.id ? Tokens.Theme.accent
                                                                                  : Tokens.Theme.border
                                     RowLayout {

@@ -10,7 +10,7 @@ Rectangle {
     property var statisticsModelController
     property var yearModelController
     signal yearReviewRequested()
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
     function refreshDashboard() {
         statisticsModelController.refresh()
         if (yearModelController)
@@ -39,7 +39,7 @@ Rectangle {
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
                     GradientStop { position: 0; color: Tokens.Theme.accentSurface }
-                    GradientStop { position: 1; color: Tokens.Theme.surfaceElevated }
+                    GradientStop { position: 1; color: Tokens.Theme.panelElevated }
                 }
                 RowLayout {
                     id: bannerRow

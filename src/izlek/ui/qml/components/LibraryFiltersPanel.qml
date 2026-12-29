@@ -11,8 +11,9 @@ Rectangle {
     readonly property bool filterPopupOpen: state.popup.visible || genre.popup.visible
     signal applied()
     implicitHeight: body.implicitHeight + 2 * Tokens.Theme.spaceMd
-    color: Tokens.Theme.surface
+    color: Tokens.Theme.panel
     radius: Tokens.Theme.radiusMd
+    border.width: Tokens.Theme.lineWidth
     border.color: Tokens.Theme.border
     ColumnLayout {
         id: body

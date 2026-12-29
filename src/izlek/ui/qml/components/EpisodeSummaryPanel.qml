@@ -24,7 +24,8 @@ Rectangle {
 
     implicitHeight: content.implicitHeight + 2 * Tokens.Theme.spaceMd
     radius: Tokens.Theme.radiusMd
-    color: Tokens.Theme.surface
+    color: Tokens.Theme.panel
+    border.width: Tokens.Theme.lineWidth
     border.color: Tokens.Theme.border
     Accessible.role: Accessible.Grouping
     Accessible.name: title

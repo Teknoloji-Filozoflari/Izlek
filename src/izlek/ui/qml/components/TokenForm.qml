@@ -53,7 +53,7 @@ ColumnLayout {
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
             radius: Tokens.Theme.radiusSm
-            border.width: tokenField.activeFocus ? 2 : 1
+            border.width: tokenField.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
             border.color: tokenField.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
         }
     }

@@ -20,7 +20,7 @@ Rectangle {
     signal directorSelected(int personId, string name)
     // Follow buttons need the People page's controller; galleries may run without it.
     property var followController: typeof peopleController !== "undefined" ? peopleController : null
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     ScrollView {
         objectName: "movieDetailScroll"
@@ -241,6 +241,7 @@ Rectangle {
                     implicitHeight: stripRow.implicitHeight + 2 * Tokens.Theme.spaceMd
                     radius: Tokens.Theme.radiusMd
                     color: Tokens.Theme.accentSurface
+                    border.width: Tokens.Theme.lineWidth
                     border.color: Tokens.Theme.border
                     RowLayout {
                         id: stripRow
@@ -505,6 +506,7 @@ Rectangle {
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
             radius: Tokens.Theme.radiusMd
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
         }
     }

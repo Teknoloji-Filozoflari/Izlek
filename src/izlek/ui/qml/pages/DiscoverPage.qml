@@ -58,7 +58,7 @@ Rectangle {
     }
     signal mediaSelected(string kind, int tmdbId)
     signal searchRequested()
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     function applyFilters() {
         controller.applyFilters(
@@ -158,8 +158,9 @@ Rectangle {
             objectName: "discoverFilters"
             Layout.preferredWidth: page.width >= 1060 ? 250 : 218
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 anchors.fill: parent
@@ -286,8 +287,9 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 anchors.fill: parent
@@ -457,6 +459,7 @@ Rectangle {
                             background: Rectangle {
                                 radius: Tokens.Theme.radiusSm
                                 color: personOption.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
+                                border.width: personOption.activeFocus ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
                                 border.color: personOption.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                             }
                         }

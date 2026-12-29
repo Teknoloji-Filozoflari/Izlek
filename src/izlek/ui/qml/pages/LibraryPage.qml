@@ -20,7 +20,7 @@ Rectangle {
         kind === "tv" ? (i18n.revision, i18n.t("library.empty_shows")) : (i18n.revision, i18n.t("library.empty_movies"))
     readonly property string mediaNoun: kind === "movie" ? "film" : "dizi"
     signal mediaSelected(int tmdbId)
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     function toggleSelection(itemId) {
         var next = selectedIds.slice()
@@ -260,11 +260,11 @@ Rectangle {
                     onClicked: page.mediaSelected(modelData.tmdb_id)
                     background: Rectangle {
                         color: resumeCard.hovered ? Tokens.Theme.hoverSurface
-                                                  : Tokens.Theme.surface
+                                                  : Tokens.Theme.panel
                         radius: Tokens.Theme.radiusLg
                         border.color: resumeCard.activeFocus ? Tokens.Theme.accent
                                                              : Tokens.Theme.hoverSurface
-                        border.width: resumeCard.activeFocus ? 2 : 1
+                        border.width: resumeCard.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
                     }
                     contentItem: RowLayout {
                         spacing: Tokens.Theme.spaceMd
@@ -468,8 +468,9 @@ Rectangle {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: Tokens.Theme.surface
+                color: Tokens.Theme.panel
                 radius: Tokens.Theme.radiusMd
+                border.width: Tokens.Theme.lineWidth
                 border.color: Tokens.Theme.border
                 Label {
                     anchors.centerIn: parent

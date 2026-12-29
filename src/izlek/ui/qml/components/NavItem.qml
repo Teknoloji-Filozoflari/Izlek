@@ -32,7 +32,7 @@ Button {
 
         Image {
             id: navIcon
-            source: control.iconSource
+            source: Tokens.Theme.icon(control.iconSource)
             sourceSize.width: 22
             sourceSize.height: 22
             Layout.preferredWidth: 22
@@ -58,7 +58,7 @@ Button {
         radius: Tokens.Theme.radiusMd
         color: control.selected ? Tokens.Theme.accentSurface
               : control.hovered ? Tokens.Theme.hoverSurface : "transparent"
-        border.width: control.activeFocus ? 2 : 0
+        border.width: control.activeFocus ? Tokens.Theme.focusWidth : 0
         border.color: Tokens.Theme.accent
         Behavior on color {
             ColorAnimation { duration: Tokens.Theme.animationFast }

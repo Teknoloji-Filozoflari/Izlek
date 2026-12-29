@@ -33,6 +33,7 @@ Popup {
     background: Rectangle {
         color: Tokens.Theme.surface
         radius: Tokens.Theme.radiusLg
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
     }
 
