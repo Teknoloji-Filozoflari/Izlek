@@ -60,7 +60,8 @@ ColumnLayout {
                 id: frame
                 Layout.fillWidth: true
                 implicitHeight: 76
-                radius: Tokens.Theme.radiusSm
+                // The picture inside has square corners.
+                radius: Math.min(8, Tokens.Theme.radiusSm)
                 color: tile.paper
                 border.width: tile.chosen ? 3 : tile.activeFocus ? 2 : 1
                 border.color: tile.chosen || tile.activeFocus ? Tokens.Theme.accent
@@ -184,7 +185,8 @@ ColumnLayout {
         }
         Label {
             Layout.preferredWidth: 48
-            text: level.unit === "%" ? "%" + level.stored : level.stored + " " + level.unit
+            text: level.unit !== "%" ? level.stored + " " + level.unit
+                : i18n.locale === "tr" ? "%" + level.stored : level.stored + "%"
             color: Tokens.Theme.textSecondary
         }
     }

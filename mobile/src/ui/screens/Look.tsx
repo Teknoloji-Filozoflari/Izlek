@@ -7,7 +7,7 @@ import { clearPhotos, pickPhoto } from "../../app/device";
 import type { Theme } from "../../app/session.ts";
 import { changedLook, cleanLook, colorOf, inksOf, oklch, paletteOf, RANGES, type Look } from "../appearance.ts";
 import { useSession } from "../context.tsx";
-import { t } from "../i18n.ts";
+import { language, t } from "../i18n.ts";
 import { Button, Card, Choices, Page, Picture, Text } from "../parts.tsx";
 import { OPTIONS, TOUCH, useTheme } from "../theme.ts";
 
@@ -57,7 +57,7 @@ function Slider({ label, value, top, step = 1, unit = "%", onChange, testID, tra
     if (rounded !== value) onChange(rounded);
   };
   const at = (x: number) => { if (width > KNOB) set(((x - KNOB / 2) / (width - KNOB)) * top); };
-  const shown = unit === "%" ? `%${value}` : unit ? `${value} ${unit}` : "";
+  const shown = unit === "%" ? (language() === "tr" ? `%${value}` : `${value}%`) : unit ? `${value} ${unit}` : "";
   return (
     <View>
       <View style={{ flexDirection: "row" }}>
