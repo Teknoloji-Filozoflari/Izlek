@@ -5,6 +5,18 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Görünümünü kendin seç**: masaüstünde ve telefonda Ayarlar → Görünüm'den
+  vurgu rengini, zemin tonunu, köşeleri ve kenar çizgisini değiştirebilirsin.
+  Arka plana 8 çizimden birini ya da kendi fotoğrafını koyabilir, karartmasını
+  ve panellerin saydamlığını ayarlayabilirsin. 8 hazır görünüm de var. Hiçbir
+  şey seçmezsen uygulama eskisi gibi görünür.
+
+### Fixed
+
+- **Açık tema**: masaüstünde menü ve arama ikonları neredeyse görünmüyordu.
+
 ## [1.5.0] - 2026-12-23
 
 ### Added

@@ -853,7 +853,6 @@
     "system": "Same as system",
     "theme_dark": "Dark",
     "theme_light": "Light",
-    "theme": "Appearance",
     "token_card_title": "Names and posters need TMDb",
     "token_card_help": "A TMDb account is free. Your library and marks work without it.",
     "token_open": "Open the TMDb page",

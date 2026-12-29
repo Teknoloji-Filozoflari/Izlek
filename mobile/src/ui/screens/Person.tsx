@@ -10,7 +10,7 @@ import type { TmdbCode } from "../../core/tmdb.ts";
 import { useSession } from "../context.tsx";
 import { t } from "../i18n.ts";
 import type { Screens } from "../nav.ts";
-import { Button, Chips, Empty, Text } from "../parts.tsx";
+import { Button, Chips, Empty, Screen, Text } from "../parts.tsx";
 import { SPACE, useTheme } from "../theme.ts";
 import { Result } from "./Result.tsx";
 import { TokenCard } from "./Token.tsx";
@@ -41,7 +41,7 @@ export function PersonScreen({ route }: { route: RouteProp<Screens, "Person"> })
   const shown = useMemo(() => (hide ? known?.filter((card) => !isSaved(store, `${card.kind}:${card.id}`)) : known), [known, hide, store, store.version]);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <FlatList
         testID="person-page"
         data={shown ?? []}
@@ -66,6 +66,6 @@ export function PersonScreen({ route }: { route: RouteProp<Screens, "Person"> })
         }
         contentContainerStyle={{ paddingTop: 4, paddingBottom: insets.bottom + 24 }}
       />
-    </View>
+    </Screen>
   );
 }

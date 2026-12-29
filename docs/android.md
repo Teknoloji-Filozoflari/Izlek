@@ -45,6 +45,13 @@ bağlanır.
   gelir; tamamı için **Ödülleri güncelle**'ye bas. Veri Wikidata'dan iner, hesap
   gerekmez ve birkaç dakika sürebilir. Bitene kadar uygulamayı açık tut.
 
+## Görünüm
+
+**Daha → Ayarlar → Görünüm**'den vurgu rengini, zemin tonunu, arka planı,
+köşeleri ve kenar çizgisini seçebilirsin. Seçenekler masaüstüyle aynıdır ama
+eşitlenmez: her cihazın görünümü kendisinindir. Fotoğraf seçmek için izin
+gerekmez; seçtiğin resmin bir kopyası uygulamanın içinde durur.
+
 ## Telefonda olmayanlar
 
 Etiketler, kişi takibi, istatistikler ve seriler masaüstündedir. Etiketlerin ve

@@ -853,7 +853,6 @@
     "system": "Igual que el sistema",
     "theme_dark": "Oscuro",
     "theme_light": "Claro",
-    "theme": "Apariencia",
     "token_card_title": "Los nombres y carteles necesitan TMDb",
     "token_card_help": "La cuenta de TMDb es gratuita. Tu biblioteca y tus marcas funcionan sin ella.",
     "token_open": "Abrir la página de TMDb",

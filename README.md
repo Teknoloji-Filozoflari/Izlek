@@ -69,7 +69,7 @@ Dağıtımına göre hangi paketi seçeceğin, adım adım kurulum ve dosya doğ
 | 📊 **İstatistik ve yılın özeti** | Toplam izleme süren, aylık grafik, en çok izlediğin diziler; paylaşılabilir yıl sonu kartı. |
 | 🏆 **Ödüller** | Oscar'dan Altın Portakal'a ödüllü yapımlar, kategori ve kazanan süzgeciyle. |
 | 🔁 **Taşı ve yedekle** | Trakt, Letterboxd ve IMDb'den içe aktar; otomatik JSON yedeği, tek tıkla geri yükleme. |
-| 🌙 **Sana göre** | Koyu ve açık tema; Türkçe, İngilizce ve 6 dil daha. Kayıtlı kütüphanen internetsiz de açılır. |
+| 🌙 **Sana göre** | Kendi rengin, arka planın ve çerçevelerin; koyu ve açık tema; Türkçe, İngilizce ve 6 dil daha. Kayıtlı kütüphanen internetsiz de açılır. |
 
 Tüm ayrıntılar: [kullanım rehberi](docs/user-guide.md).
 

@@ -11,6 +11,7 @@ and its data deleted, so never use a phone that is in use.
 from __future__ import annotations
 
 import re
+import struct
 import subprocess
 import sys
 import tempfile
@@ -197,6 +198,15 @@ class Phone:
         (self.pictures / f"{name}.png").write_bytes(shot.stdout)
 
 
+    def red_share(self) -> float:
+        """How much of the screen is redder than it is green."""
+        raw = subprocess.run(["adb", "exec-out", "screencap"], capture_output=True)
+        width, height = struct.unpack("<II", raw.stdout[:8])
+        pixels = raw.stdout[len(raw.stdout) - width * height * 4:]
+        pairs = list(zip(pixels[::4 * 37], pixels[1::4 * 37], strict=True))
+        return sum(red > green + 15 for red, green in pairs) / len(pairs)
+
+
 def until(what: str, check, seconds: float = 40) -> None:
     end = time.monotonic() + seconds
     while time.monotonic() < end:
@@ -292,6 +302,18 @@ def walk(phone: Phone, desktop: Device, stop, start) -> None:
     phone.tap("more-settings")
     phone.tap("language-tr", scroll=True)
     phone.back()
+
+    # The drawn backgrounds are resources that shrinking the app could drop.
+    phone.tap_until("more-settings", "settings-look")
+    phone.tap_until("settings-look", "preset-cinema")
+    phone.tap("preset-cinema")
+    phone.picture("5-gorunum")
+    phone.kill()
+    phone.open()
+    until("seçilen arka plan görünüyor", lambda: phone.red_share() > 0.2)
+    phone.picture("5-sinema")
+    phone.tap("tab-more")
+
     phone.tap("more-backup")
     phone.picture("5-yedek")
     phone.back()

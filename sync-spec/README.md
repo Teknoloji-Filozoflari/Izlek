@@ -9,6 +9,7 @@ testleri de bu dosyaları okur; bir kural değişirse önce örnek değişir.
 | `shows.json` | dizi durumu, sıradaki bölüm ve yaklaşan bölümler |
 | `backup.json` | İzlek JSON yedeğinin geri yüklenmesi |
 | `address.json` | yazılan sunucu adresinin anlaşılması |
+| `appearance.json` | seçilen görünümün renkleri (eşitlenmez, yalnız hesap aynıdır) |
 
 ## `merge.json`
 

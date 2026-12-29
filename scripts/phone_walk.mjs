@@ -421,6 +421,48 @@ try {
   await one.back();
   online = serverUp = true;
 
+  // The whole app takes the chosen look; the user's own photo goes when asked.
+  const chooseLook = async (name) => {
+    await one.tap("tab-more");
+    await one.tap("more-settings");
+    await one.tap("settings-look");
+    await one.tap(name);
+  };
+  for (const name of ["galaxy", "cinema", "day"]) {
+    await chooseLook(`preset-${name}`);
+    await one.picture(`13-${name}-ayar`);
+    await one.back();
+    await one.back();
+    await one.tap("tab-shows");
+    await one.picture(`13-${name}-diziler`);
+    await one.tap("card-tv:11");
+    await one.id("progress").waitFor();
+    await one.picture(`13-${name}-dizi`);
+    await one.back();
+  }
+  await chooseLook("accent-own");
+  await one.id("own-hue").click({ position: { x: 200, y: 24 } });
+  await one.tap("tone-ocean");
+  const pick = async (file) => {
+    const [chooser] = await Promise.all([one.page.waitForEvent("filechooser"), one.tap("pick-photo")]);
+    await chooser.setFiles(file);
+  };
+  await pick(join(root, "README.md"));
+  await one.text("Bu fotoğraf açılamadı. Başka bir dosya dene.").waitFor();
+  await pick(join(root, "docs/screenshots/hero.png"));
+  await one.id("background-photo").waitFor();
+  assert.match(await one.id("look-dim").evaluate((bar) => bar.previousSibling.textContent), /%45$/);
+  await one.id("look-blur").click({ position: { x: 100, y: 24 } });
+  await one.id("look-clear").click({ position: { x: 300, y: 24 } });
+  await one.picture("13-foto-ayar");
+  await one.tap("remove-photo");
+  await one.id("background-photo").waitFor({ state: "detached" });
+  await one.tap("look-reset");
+  await one.id("look-clear").waitFor({ state: "detached" });
+  await one.id("own-hue").waitFor({ state: "detached" });
+  await one.back();
+  await one.back();
+
   // Every page in every language and in a narrow window.
   const small = await phone("dark", { width: 320, height: 640 });
   await token(small);
@@ -430,6 +472,9 @@ try {
     await small.tap("tab-more");
     await small.tap("more-settings");
     await small.tap(`language-${code}`);
+    await small.tap("settings-look");
+    if (code === "ru") await small.picture("12-rusca-gorunum");
+    await small.back();
     await small.back();
     await small.tap("tab-shows");
     await small.page.waitForTimeout(150);

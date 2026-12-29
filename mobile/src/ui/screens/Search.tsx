@@ -9,7 +9,7 @@ import { useSession } from "../context.tsx";
 import { Icon } from "../icons.tsx";
 import { t } from "../i18n.ts";
 import { useNav } from "../nav.ts";
-import { Button, Chips, Empty, Poster, SearchBox, Text } from "../parts.tsx";
+import { Button, Chips, Empty, Poster, Screen, SearchBox, Text } from "../parts.tsx";
 import { SPACE, useTheme } from "../theme.ts";
 import { FilterSheet, filterTexts } from "./Filters.tsx";
 import { Result } from "./Result.tsx";
@@ -88,7 +88,7 @@ export function SearchScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background, paddingTop: insets.top + 8 }}>
+    <Screen style={{ paddingTop: insets.top + 8 }}>
       <View style={{ gap: 10, paddingBottom: 10 }}>
         <SearchBox testID="search" label={t(mode === "title" ? "search.placeholder" : "phone.person_name")} value={text} onChange={setText} />
         <Chips<Mode> value={mode} onChange={setMode} items={[{ value: "title", label: t("search.by_title") }, { value: "actor", label: t("search.by_actor") }, { value: "director", label: t("search.by_director") }]} />
@@ -129,6 +129,6 @@ export function SearchScreen() {
       />
       {/* TMDb cannot filter a search by name, so filters start a new list. */}
       <FilterSheet open={filtering} kind={kind} filters={filters} onClose={() => setFiltering(false)} onApply={(value) => { setText(""); setFilters(value); }} />
-    </View>
+    </Screen>
   );
 }

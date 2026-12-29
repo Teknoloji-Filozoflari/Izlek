@@ -853,7 +853,6 @@
     "system": "Sistemle aynı",
     "theme_dark": "Koyu",
     "theme_light": "Açık",
-    "theme": "Görünüm",
     "token_card_title": "Adlar ve afişler için TMDb gerekli",
     "token_card_help": "TMDb hesabı ücretsizdir. Kütüphanen ve işaretlerin onsuz da çalışır.",
     "token_open": "TMDb sayfasını aç",

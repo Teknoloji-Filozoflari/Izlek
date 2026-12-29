@@ -44,6 +44,10 @@ export interface Settings extends Obj {
   theme: "system" | "dark" | "light";
   days: number;
   includePlanned: boolean;
+  /** Colours, frames and background; `ui/appearance.ts` checks it. */
+  look: Obj | null;
+  /** File name of the user's own background. */
+  photo: string | null;
 }
 
 export type Theme = Settings["theme"];
@@ -76,7 +80,7 @@ const FOREGROUND_MS = 30_000;
 const KEEP_COPIES = 5;
 const AT_ONCE = 3;
 
-const DEFAULT_SETTINGS: Settings = { language: "", theme: "system", days: 30, includePlanned: false };
+const DEFAULT_SETTINGS: Settings = { language: "", theme: "system", days: 30, includePlanned: false, look: null, photo: null };
 
 export interface Parts {
   store: Store;

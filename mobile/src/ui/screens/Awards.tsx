@@ -14,7 +14,7 @@ import { useSession } from "../context.tsx";
 import { Icon } from "../icons.tsx";
 import { dateText, language, t } from "../i18n.ts";
 import { useNav, type Screens } from "../nav.ts";
-import { Button, Card, Chips, Choices, Empty, Group, IconButton, Page, Row, SearchBox, Sheet, Text } from "../parts.tsx";
+import { Button, Card, Chips, Choices, Empty, Group, IconButton, Page, Row, Screen, SearchBox, Sheet, Text } from "../parts.tsx";
 import { SPACE, useTheme } from "../theme.ts";
 
 const SHORT_LIST = 12;
@@ -216,7 +216,7 @@ export function AwardsScreen() {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <FlatList
         testID="awards-page"
         data={rows}
@@ -232,7 +232,7 @@ export function AwardsScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + 16 }}
       />
       <AwardFilters open={filtering} catalog={catalog} query={query} onClose={() => setFiltering(false)} onChange={change} />
-    </View>
+    </Screen>
   );
 }
 

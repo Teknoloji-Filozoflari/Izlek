@@ -8,8 +8,11 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { photoUri } from "../app/device";
 import { imageUrl } from "../core/tmdb.ts";
+import type { Colors } from "./appearance.ts";
 import { useSession } from "./context.tsx";
+import { DRAWINGS } from "./drawings.ts";
 import { Icon, type IconName } from "./icons.tsx";
 import { t } from "./i18n.ts";
 import { RADIUS, SPACE, TOUCH, useTheme, type Palette } from "./theme.ts";
@@ -66,7 +69,7 @@ export function Button({ label, onPress, kind = "plain", icon, busy, disabled, s
       testID={testID}
       style={pressed([
         {
-          minHeight: TOUCH, paddingHorizontal: 16, paddingVertical: 10, borderRadius: RADIUS, flexDirection: "row",
+          minHeight: TOUCH, paddingHorizontal: 16, paddingVertical: 10, borderRadius: colors.round(RADIUS), flexDirection: "row",
           alignItems: "center", justifyContent: "center", gap: 8, opacity: disabled ? 0.45 : 1,
           backgroundColor: main ? colors.accent : kind === "quiet" ? "transparent" : colors.elevated,
         },
@@ -123,7 +126,7 @@ function Options<T extends string | number>({ items, value, onChange }: Choice<T
         onPress={() => onChange(item.value)}
         hitSlop={{ top: 6, bottom: 6 }}
         style={pressed({
-          minHeight: 38, justifyContent: "center", paddingHorizontal: 15, borderRadius: 19, borderWidth: 1,
+          minHeight: 38, justifyContent: "center", paddingHorizontal: 15, borderRadius: colors.round(19), borderWidth: on ? Math.max(1, colors.line) : colors.line,
           borderColor: on ? colors.accent : colors.border, backgroundColor: on ? colors.accentSurface : "transparent",
         })}
       >
@@ -150,7 +153,7 @@ export function Choices<T extends string | number>(props: Choice<T>) {
 export function SearchBox({ label, value, onChange, testID }: { label: string; value: string; onChange: (text: string) => void; testID: string }) {
   const colors = useTheme();
   return (
-    <View style={{ marginHorizontal: SPACE, flexDirection: "row", alignItems: "center", backgroundColor: colors.surface, borderRadius: RADIUS, borderWidth: 1, borderColor: colors.border, paddingLeft: 14 }}>
+    <View style={{ marginHorizontal: SPACE, flexDirection: "row", alignItems: "center", backgroundColor: colors.panel, borderRadius: colors.round(RADIUS), borderWidth: colors.line, borderColor: colors.border, paddingLeft: 14 }}>
       <Icon name="search" color={colors.textMuted} size={20} />
       <TextInput
         testID={testID}
@@ -171,7 +174,7 @@ export function SearchBox({ label, value, onChange, testID }: { label: string; v
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   const colors = useTheme();
-  return <View style={[{ backgroundColor: colors.surface, borderRadius: RADIUS + 2, padding: SPACE, gap: 12 }, style]}>{children}</View>;
+  return <View style={[{ backgroundColor: colors.panel, borderWidth: colors.frame, borderColor: colors.border, borderRadius: colors.round(RADIUS + 2), padding: SPACE, gap: 12 }, style]}>{children}</View>;
 }
 
 /** A line that opens another screen or a choice. */
@@ -199,7 +202,7 @@ export function Row({ icon, title, detail, tone = "text", onPress, right, testID
 
 export function Group({ children }: { children: ReactNode }) {
   const colors = useTheme();
-  return <View style={{ backgroundColor: colors.surface, borderRadius: RADIUS + 2, overflow: "hidden" }}>{children}</View>;
+  return <View style={{ backgroundColor: colors.panel, borderWidth: colors.frame, borderColor: colors.border, borderRadius: colors.round(RADIUS + 2), overflow: "hidden" }}>{children}</View>;
 }
 
 export function Field({ label, style, ...rest }: TextInputProps & { label: string }) {
@@ -217,7 +220,7 @@ export function Field({ label, style, ...rest }: TextInputProps & { label: strin
         onBlur={(event) => { setFocused(false); rest.onBlur?.(event); }}
         style={[
           {
-            minHeight: TOUCH, borderRadius: RADIUS, borderWidth: 1, borderColor: focused ? colors.accent : colors.border,
+            minHeight: TOUCH, borderRadius: colors.round(RADIUS), borderWidth: focused ? Math.max(1, colors.line) : colors.line, borderColor: focused ? colors.accent : colors.border,
             backgroundColor: colors.elevated, color: colors.text, paddingHorizontal: 14, paddingVertical: 10, fontSize: 16,
           },
           style,
@@ -233,7 +236,7 @@ export function Poster({ path, name, width, size = "w342" }: { path: string | nu
   const [failed, setFailed] = useState(false);
   const url = imageUrl(path, size);
   useEffect(() => setFailed(false), [url]);
-  const box: ViewStyle = { width, height: Math.round(width * 1.5), borderRadius: 10, backgroundColor: colors.elevated, overflow: "hidden" };
+  const box: ViewStyle = { width, height: Math.round(width * 1.5), borderRadius: colors.round(10), backgroundColor: colors.elevated, overflow: "hidden" };
   if (!url || failed) {
     return (
       <View style={[box, { padding: 8, justifyContent: "flex-end", borderWidth: 1, borderColor: colors.border }]}>
@@ -268,16 +271,44 @@ export function Empty({ title, detail, children }: { title: string; detail?: str
   );
 }
 
+/** The layers of a drawn background, or the user's photo. */
+export function Picture({ id, inks, photo, blur = 0, small = false }: { id: string; inks: Colors; photo?: string | null; blur?: number; small?: boolean }) {
+  const fill = { position: "absolute", inset: 0 } as const;
+  if (id === "photo") return photo ? <Image source={photoUri(photo)} contentFit="cover" blurRadius={blur} accessible={false} style={{ position: "absolute", inset: -2 * blur }} /> : null;
+  return Object.entries(DRAWINGS[id]?.() ?? {}).map(([ink, [tall, little]]) => (
+    <Image key={ink} source={small ? little : tall} tintColor={inks[ink] ?? null} contentFit="cover" contentPosition={small ? "center" : "top"} accessible={false} style={fill} />
+  ));
+}
+
+/** The whole area of a screen, with the chosen background behind it. */
+export function Screen({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const colors = useTheme();
+  const { photo } = useSession().settings;
+  const { background, blur } = colors.look;
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      {background === "none" ? null : (
+        <View pointerEvents="none" importantForAccessibility="no-hide-descendants" style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+          <Picture id={background} inks={colors.inks} photo={photo} blur={blur} />
+          <View style={{ position: "absolute", inset: 0, backgroundColor: colors.background, opacity: colors.veil }} />
+        </View>
+      )}
+      <View style={[{ flex: 1 }, style]}>{children}</View>
+    </View>
+  );
+}
+
 /** A scrolling page with its own heading, for everything behind "Daha". */
 export function Page({ children, testID }: { children: ReactNode; testID?: string }) {
-  const colors = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top + 56} style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScrollView testID={testID} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: SPACE, gap: SPACE, paddingBottom: insets.bottom + 32, width: "100%", maxWidth: 640, alignSelf: "center" }}>
-        {children}
-      </ScrollView>
-    </KeyboardAvoidingView>
+    <Screen>
+      <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={insets.top + 56} style={{ flex: 1 }}>
+        <ScrollView testID={testID} keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: SPACE, gap: SPACE, paddingBottom: insets.bottom + 32, width: "100%", maxWidth: 640, alignSelf: "center" }}>
+          {children}
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </Screen>
   );
 }
 
@@ -292,7 +323,7 @@ export function Sheet({ open, title, onClose, children, footer }: {
     <Modal visible={open} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1, justifyContent: "flex-end" }}>
         <Pressable accessibilityLabel={t("common.close")} onPress={onClose} style={{ position: "absolute", inset: 0, backgroundColor: "rgba(4, 8, 14, 0.6)" }} />
-        <View style={{ backgroundColor: colors.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22, maxHeight: "80%", paddingBottom: insets.bottom + 12, width: "100%", maxWidth: 640, alignSelf: "center" }}>
+        <View style={{ backgroundColor: colors.surface, borderTopLeftRadius: colors.round(22), borderTopRightRadius: colors.round(22), maxHeight: "80%", paddingBottom: insets.bottom + 12, width: "100%", maxWidth: 640, alignSelf: "center" }}>
           <View style={{ flexDirection: "row", alignItems: "center", paddingLeft: 20, paddingRight: 8, paddingTop: 8 }}>
             <Text size="title" style={{ flex: 1 }}>{title}</Text>
             <IconButton icon="close" label={t("common.close")} onPress={onClose} />
@@ -336,7 +367,7 @@ export function NoticeBar() {
   if (!notice) return null;
   return (
     <View pointerEvents="box-none" style={{ position: "absolute", left: 12, right: 12, bottom: insets.bottom + 72, alignItems: "center" }}>
-      <Pressable accessibilityRole="alert" onPress={() => session.dismissNotice()} style={{ backgroundColor: colors.text, borderRadius: RADIUS, paddingHorizontal: 18, paddingVertical: 13, maxWidth: 560 }}>
+      <Pressable accessibilityRole="alert" onPress={() => session.dismissNotice()} style={{ backgroundColor: colors.text, borderRadius: colors.round(RADIUS), paddingHorizontal: 18, paddingVertical: 13, maxWidth: 560 }}>
         <NativeText style={[SIZES["body"], { color: colors.background }]}>{t(notice.key, notice.values)}</NativeText>
       </Pressable>
     </View>

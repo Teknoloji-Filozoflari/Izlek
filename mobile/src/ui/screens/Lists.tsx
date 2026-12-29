@@ -10,7 +10,7 @@ import type { Tx } from "../../core/store.ts";
 import { useSession } from "../context.tsx";
 import { t } from "../i18n.ts";
 import { useNav, type Screens } from "../nav.ts";
-import { Button, Confirm, Empty, Field, Group, IconButton, Page, Poster, Row, Sheet, Text } from "../parts.tsx";
+import { Button, Confirm, Empty, Field, Group, IconButton, Page, Poster, Row, Screen, Sheet, Text } from "../parts.tsx";
 import { SPACE, useTheme } from "../theme.ts";
 
 /** Ask for a list's name until it is one that can be used. */
@@ -82,7 +82,7 @@ export function ListScreen({ route }: { route: RouteProp<Screens, "List"> }) {
   useEffect(() => nav.setOptions({ title: name } as object), [nav, name]);
   if (!list) return <Empty title={t("phone.no_lists")} />;
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <FlatList
         data={list.items}
         keyExtractor={(item) => item.media}
@@ -124,6 +124,6 @@ export function ListScreen({ route }: { route: RouteProp<Screens, "List"> }) {
       />
       <NameSheet open={renaming} title={t("lists.rename")} start={name} onClose={() => setRenaming(false)} work={(tx, typed) => renameList(tx, id, typed)} />
       <Confirm open={deleting} title={t("lists.delete_title")} detail={t("phone.list_delete_help")} action={t("common.delete")} danger onClose={() => setDeleting(false)} onAccept={() => { session.edit((tx) => deleteList(tx, id)); nav.goBack(); }} />
-    </View>
+    </Screen>
   );
 }
