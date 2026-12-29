@@ -316,6 +316,21 @@ Kişisel veri eşitleme kayıtlarının kendisidir, ayrı tablolara çevrilmez. 
 bilgisi ayrı durur ve silinebilir. Masaüstüyle aynı kalması gereken her kural
 `sync-spec/` örnekleriyle iki tarafta da sınanır.
 
+## Görünüm
+
+Seçenekler, hazır görünümler ve iki uygulamanın temel renkleri
+`resources/appearance/appearance.json` dosyasındadır. Renkleri masaüstünde
+`ui/appearance.py`, telefonda `mobile/src/ui/appearance.ts` hesaplar;
+`sync-spec/appearance.json` ikisinin aynı kaldığını sınar. Masaüstünde
+`ThemeController` sonucu `Theme.qml`'e verir: sayfalar `page`, sayfadaki
+paneller `panel` ya da `panelElevated` rengini kullanır; pencereler ve menüler
+opak kalır.
+
+Arka plan çizimleri renksiz maskelerdir. `scripts/make_backgrounds.py` üretir,
+uygulamalar seçilen renge boyar. Masaüstünde bunu `BackgroundProvider` yapar ve
+yalnızca ana iş parçacığında çağrılmalıdır: Python sağlayıcısı başka iş
+parçacığında arayüzle kilitlenebilir.
+
 ## Eşitleme temeli
 
 `src/izlek/sync/`, kişisel kayıtları isteğe bağlı bir sunucuyla eşitleyen

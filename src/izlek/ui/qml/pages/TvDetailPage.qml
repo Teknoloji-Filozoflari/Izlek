@@ -59,7 +59,7 @@ Rectangle {
         background: Rectangle {
             radius: height / 2
             color: chip.down || chip.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
-            border.width: chip.activeFocus ? 2 : 1
+            border.width: chip.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
             border.color: chip.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
         }
     }
@@ -77,7 +77,7 @@ Rectangle {
     signal backRequested()
     signal tvSelected(int itemId)
     signal actorSelected(int personId, string name)
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     function confirmBulk(scope, watched) {
         bulkScope = scope
@@ -337,7 +337,7 @@ Rectangle {
                                 radius: Tokens.Theme.radiusSm
                                 color: tab.current ? Tokens.Theme.surfaceElevated
                                      : tab.hovered ? Tokens.Theme.hoverSurface : "transparent"
-                                border.width: tab.activeFocus ? 2 : 0
+                                border.width: tab.activeFocus ? Tokens.Theme.focusWidth : 0
                                 border.color: Tokens.Theme.accent
                                 Rectangle {
                                     anchors.left: parent.left
@@ -721,6 +721,7 @@ Rectangle {
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
             radius: Tokens.Theme.radiusMd
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
         }
     }

@@ -18,7 +18,7 @@ import { useSession } from "../context.tsx";
 import { dayText, t } from "../i18n.ts";
 import { Icon, type IconName } from "../icons.tsx";
 import { useNav, type Screens } from "../nav.ts";
-import { Button, Confirm, Field, IconButton, Poster, Progress, Ring, Row, Sheet, Text } from "../parts.tsx";
+import { Button, Confirm, Field, IconButton, Poster, Progress, Ring, Row, Screen, Sheet, Text } from "../parts.tsx";
 import { RADIUS, SPACE, TOUCH, useTheme } from "../theme.ts";
 
 const STATUSES: Status[] = ["PLANNED", "WATCHING", "WATCHED"];
@@ -61,7 +61,7 @@ function Note({ media }: { media: string }) {
       onBlur={() => { save(); setDraft(null); setActive(false); }}
       maxLength={NOTE_LIMIT}
       multiline
-      style={{ minHeight: active || (draft ?? saved) ? 72 : COMPACT, textAlignVertical: "top", backgroundColor: colors.surface, color: colors.text, borderRadius: RADIUS, paddingHorizontal: 14, paddingVertical: 10, fontSize: 15, lineHeight: 21 }}
+      style={{ minHeight: active || (draft ?? saved) ? 72 : COMPACT, textAlignVertical: "top", backgroundColor: colors.panel, color: colors.text, borderRadius: colors.round(RADIUS), paddingHorizontal: 14, paddingVertical: 10, fontSize: 15, lineHeight: 21 }}
     />
   );
 }
@@ -69,7 +69,7 @@ function Note({ media }: { media: string }) {
 function Rating({ value, onChange }: { value: number | null; onChange: (value: number | null) => void }) {
   const colors = useTheme();
   return (
-    <View style={{ flexDirection: "row", borderRadius: RADIUS, overflow: "hidden", backgroundColor: colors.surface }}>
+    <View style={{ flexDirection: "row", borderRadius: colors.round(RADIUS), overflow: "hidden", backgroundColor: colors.panel }}>
       <View style={{ width: 34, alignItems: "flex-end", justifyContent: "center", backgroundColor: value === null ? "transparent" : colors.accentSurface }}>
         <Icon name="star" size={18} color={value === null ? colors.textMuted : colors.accent} filled={value !== null} />
       </View>
@@ -261,7 +261,7 @@ export function TitleScreen({ route }: { route: RouteProp<Screens, "Title"> }) {
     const open = opened === season.number;
     const label = season.name || `${t("common.season")} ${season.number}`;
     return (
-      <View style={{ marginHorizontal: SPACE, marginTop: 6, backgroundColor: colors.surface, borderRadius: RADIUS, flexDirection: "row", alignItems: "center" }}>
+      <View style={{ marginHorizontal: SPACE, marginTop: 6, backgroundColor: colors.panel, borderRadius: colors.round(RADIUS), flexDirection: "row", alignItems: "center" }}>
         <Pressable accessibilityRole="button" accessibilityState={{ expanded: open }} testID={`season-${season.number}`} onPress={() => setOpened(open ? null : season.number)} style={({ pressed }) => ({ flex: 1, minHeight: 54, flexDirection: "row", alignItems: "center", gap: 12, paddingLeft: 14, opacity: pressed ? 0.65 : 1 })}>
           <Icon name={open ? "up" : "down"} color={colors.textSoft} size={20} />
           <View style={{ flex: 1, gap: 1, paddingVertical: 7 }}>
@@ -401,7 +401,7 @@ export function TitleScreen({ route }: { route: RouteProp<Screens, "Title"> }) {
   ) : null;
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <FlatList
         testID="title-page"
         data={kind === "tv" ? lines : []}
@@ -415,6 +415,6 @@ export function TitleScreen({ route }: { route: RouteProp<Screens, "Title"> }) {
       />
       <ListPicker media={media} open={lists} onClose={() => setLists(false)} />
       <Confirm open={removing} title={t("phone.remove_confirm")} detail={t("phone.remove_help")} action={t("lists.remove")} danger onClose={() => setRemoving(false)} onAccept={() => session.edit((tx) => setStatus(tx, media, null))} />
-    </View>
+    </Screen>
   );
 }

@@ -58,7 +58,7 @@ T.Button {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusSm
         border.color: control.activeFocus || picker.visible ? Tokens.Theme.accent : Tokens.Theme.border
-        border.width: control.activeFocus || picker.visible ? 2 : 1
+        border.width: control.activeFocus || picker.visible ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
         Text {
             x: parent.width - width - Tokens.Theme.spaceSm
             anchors.verticalCenter: parent.verticalCenter
@@ -84,6 +84,7 @@ T.Button {
         }
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             radius: Tokens.Theme.radiusSm
         }
@@ -101,6 +102,7 @@ T.Button {
                 background: Rectangle {
                     color: Tokens.Theme.surface
                     radius: Tokens.Theme.radiusSm
+                    border.width: filter.activeFocus ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
                     border.color: filter.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                 }
             }

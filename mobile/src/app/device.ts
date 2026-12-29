@@ -3,6 +3,7 @@
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import { Directory, File, Paths } from "expo-file-system";
+import { Image } from "expo-image";
 import * as SecureStore from "expo-secure-store";
 import * as Sharing from "expo-sharing";
 import { openDatabaseSync } from "expo-sqlite";
@@ -72,6 +73,37 @@ export async function pickText(): Promise<string | null> {
   try {
     if ((asset.size ?? file.size ?? 0) > MAX_FILE_BYTES) throw new Error("too large");
     return await file.text();
+  } finally {
+    file.delete();
+  }
+}
+
+// Kept next to the database, so it stays when the picked file goes.
+const pictures = () => new Directory(Paths.document, "gorunum");
+const MAX_PHOTO_BYTES = 40_000_000;
+
+export const photoUri = (name: string): string => new File(pictures(), name).uri;
+
+/** Remove the user's backgrounds except the one in use. */
+export function clearPhotos(keep: string | null): void {
+  const place = pictures();
+  if (!place.exists) return;
+  for (const item of place.list()) if (item.name !== keep) item.delete();
+}
+
+/** Keep a copy of a picture the user picks; `null` when nothing was picked. Fails for a file that is no picture. */
+export async function pickPhoto(): Promise<string | null> {
+  const picked = await DocumentPicker.getDocumentAsync({ type: "image/*", copyToCacheDirectory: true });
+  const asset = picked.assets?.[0];
+  if (picked.canceled || !asset) return null;
+  const file = new File(asset.uri);
+  try {
+    if ((asset.size ?? file.size ?? 0) > MAX_PHOTO_BYTES) throw new Error("too large");
+    await Image.loadAsync(file.uri, { maxWidth: 64, maxHeight: 64 });
+    const name = `foto-${Date.now()}`;
+    pictures().create({ intermediates: true, idempotent: true });
+    file.copySync(new File(pictures(), name));
+    return name;
   } finally {
     file.delete();
   }

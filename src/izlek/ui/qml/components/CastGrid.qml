@@ -24,10 +24,10 @@ Flow {
             Accessible.name: modelData.name + " yapımlarını göster"
             onClicked: grid.actorActivated(modelData.id, modelData.name)
             background: Rectangle {
-                color: actorCard.hovered ? Tokens.Theme.surfaceElevated : Tokens.Theme.surface
+                color: actorCard.hovered ? Tokens.Theme.surfaceElevated : Tokens.Theme.panel
                 radius: Tokens.Theme.radiusMd
                 border.color: actorCard.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-                border.width: actorCard.activeFocus ? 2 : 1
+                border.width: actorCard.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
             }
             contentItem: ColumnLayout {
                 spacing: Tokens.Theme.spaceXs

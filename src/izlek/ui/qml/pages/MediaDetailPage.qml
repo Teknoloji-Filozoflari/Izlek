@@ -9,7 +9,7 @@ Rectangle {
     property var controller
     property string pageTitle: (i18n.revision, i18n.t("page.media_detail"))
     signal backRequested()
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     ColumnLayout {
         anchors.fill: parent

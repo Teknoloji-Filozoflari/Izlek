@@ -14,6 +14,7 @@ import type { Snapshot } from "../core/awards.ts";
 import { Session } from "../app/session.ts";
 import { NewerDataError } from "../core/sql.ts";
 import { Store } from "../core/store.ts";
+import { cleanLook } from "./appearance.ts";
 import { SessionContext, useSession } from "./context.tsx";
 import { region, t, tmdbLanguage, chooseLanguage } from "./i18n.ts";
 import { Icon, type IconName } from "./icons.tsx";
@@ -26,6 +27,7 @@ import { ConflictsScreen } from "./screens/Conflicts.tsx";
 import { LibraryScreen } from "./screens/Library.tsx";
 import { ListScreen, ListsScreen } from "./screens/Lists.tsx";
 import { MoreScreen } from "./screens/More.tsx";
+import { LookScreen } from "./screens/Look.tsx";
 import { PersonScreen } from "./screens/Person.tsx";
 import { SearchScreen } from "./screens/Search.tsx";
 import { ServerScreen } from "./screens/Server.tsx";
@@ -33,7 +35,7 @@ import { SettingsScreen } from "./screens/Settings.tsx";
 import { TitleScreen } from "./screens/Title.tsx";
 import { TokenScreen } from "./screens/Token.tsx";
 import { UpcomingScreen } from "./screens/Upcoming.tsx";
-import { DARK, LIGHT, ThemeContext, useTheme } from "./theme.ts";
+import { DARK, OPTIONS, ThemeContext, themeOf, useTheme } from "./theme.ts";
 
 const PICTURES_MS = 180 * 86_400_000;
 const Tab = createBottomTabNavigator();
@@ -76,9 +78,13 @@ function Tabs() {
 function Root() {
   const session = useSession();
   const system = useColorScheme();
-  const { theme, language } = session.settings;
+  const { theme, language, look, photo } = session.settings;
   const dark = theme === "system" ? system !== "light" : theme === "dark";
-  const colors = dark ? DARK : LIGHT;
+  const colors = useMemo(() => {
+    const chosen = cleanLook(OPTIONS, look);
+    // The setting outlived the picture, as after clearing the app's files.
+    return themeOf(chosen.background === "photo" && !photo ? { ...chosen, background: "none" } : chosen, dark);
+  }, [look, photo, dark]);
   // Reading it here gives every screen below the new language at once.
   chooseLanguage(language);
   const navigation = useMemo(() => {
@@ -125,6 +131,7 @@ function Root() {
           <Stack.Screen name="Token" component={TokenScreen} options={{ title: t("token.heading") }} />
           <Stack.Screen name="Backup" component={BackupScreen} options={{ title: t("settings.data") }} />
           <Stack.Screen name="Settings" component={SettingsScreen} options={{ title: t("settings.title") }} />
+          <Stack.Screen name="Look" component={LookScreen} options={{ title: t("appearance.title") }} />
           <Stack.Screen name="About" component={AboutScreen} options={{ title: t("settings.about") }} />
         </Stack.Navigator>
         <NoticeBar />

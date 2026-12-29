@@ -10,7 +10,7 @@ Rectangle {
     property var controller
     readonly property bool filterPopupOpen: mediaPicker.visible
     signal mediaSelected(string kind, int tmdbId)
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Component.onCompleted: controller.refresh()
     onVisibleChanged: { if (visible) controller.refresh() }
@@ -23,8 +23,9 @@ Rectangle {
         Rectangle {
             Layout.preferredWidth: Math.min(280, page.width * 0.35)
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusMd
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 anchors.fill: parent
@@ -133,8 +134,9 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            color: Tokens.Theme.surface
+            color: Tokens.Theme.panel
             radius: Tokens.Theme.radiusMd
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             ColumnLayout {
                 anchors.fill: parent
@@ -399,6 +401,7 @@ Rectangle {
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
             radius: Tokens.Theme.radiusMd
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
         }
     }

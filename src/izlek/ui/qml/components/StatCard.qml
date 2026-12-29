@@ -12,7 +12,8 @@ Rectangle {
     implicitWidth: 190
     implicitHeight: 116
     radius: Tokens.Theme.radiusMd
-    color: Tokens.Theme.surface
+    color: Tokens.Theme.panel
+    border.width: accented ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
     border.color: accented ? Tokens.Theme.accent : Tokens.Theme.border
     Accessible.name: label + ": " + value + (detail.length ? ", " + detail : "")
 

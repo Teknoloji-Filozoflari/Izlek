@@ -17,7 +17,7 @@ Rectangle {
     readonly property var filterKeys: ["all", "unwatched", "upcoming"]
     signal mediaSelected(string kind, int tmdbId)
     signal personSelected(int personId, string name, string role)
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Component.onCompleted: controller.refresh()
     onVisibleChanged: if (visible) controller.reload()
@@ -95,8 +95,8 @@ Rectangle {
         onClicked: page.openDetail(item.id)
         background: Rectangle {
             radius: Tokens.Theme.radiusMd
-            color: card.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
-            border.width: card.activeFocus ? 2 : 1
+            color: card.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.panelElevated
+            border.width: card.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
             border.color: card.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
         }
         contentItem: ColumnLayout {
@@ -299,6 +299,7 @@ Rectangle {
                         height: suggestionColumn.implicitHeight + 2 * Tokens.Theme.spaceMd
                         radius: Tokens.Theme.radiusMd
                         color: Tokens.Theme.surfaceElevated
+                        border.width: Tokens.Theme.lineWidth
                         border.color: Tokens.Theme.border
                         ColumnLayout {
                             id: suggestionColumn
@@ -471,7 +472,8 @@ Rectangle {
                 height: implicitHeight
                 implicitHeight: rowLayout.implicitHeight + 2 * Tokens.Theme.spaceSm
                 radius: Tokens.Theme.radiusMd
-                color: Tokens.Theme.surfaceElevated
+                color: Tokens.Theme.panelElevated
+                border.width: Tokens.Theme.lineWidth
                 border.color: Tokens.Theme.border
                 opacity: modelData.upcoming ? 0.8 : 1
 

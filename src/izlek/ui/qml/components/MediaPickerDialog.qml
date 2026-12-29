@@ -37,6 +37,7 @@ Dialog {
     background: Rectangle {
         color: Tokens.Theme.surface
         radius: Tokens.Theme.radiusLg
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
     }
     contentItem: ColumnLayout {
@@ -100,6 +101,7 @@ Dialog {
                     y: (option.height - height) / 2
                     radius: Tokens.Theme.radiusSm
                     color: option.checked ? Tokens.Theme.accent : Tokens.Theme.surface
+                    border.width: option.checked ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
                     border.color: option.checked ? Tokens.Theme.accent : Tokens.Theme.border
                     Text {
                         anchors.centerIn: parent
@@ -145,6 +147,7 @@ Dialog {
                     radius: Tokens.Theme.radiusSm
                     color: option.checked ? Tokens.Theme.accentSurface
                            : option.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
+                    border.width: option.activeFocus ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
                     border.color: option.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                 }
             }

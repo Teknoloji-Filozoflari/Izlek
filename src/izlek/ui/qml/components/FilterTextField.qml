@@ -21,6 +21,6 @@ TextField {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusSm
         border.color: field.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-        border.width: field.activeFocus ? 2 : 1
+        border.width: field.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
     }
 }

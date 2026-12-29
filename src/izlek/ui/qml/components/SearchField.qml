@@ -22,7 +22,7 @@ TextField {
     Accessible.name: "Arama"
 
     Image {
-        source: Qt.resolvedUrl("../../../resources/icons/search.svg")
+        source: Tokens.Theme.icon(Qt.resolvedUrl("../../../resources/icons/search.svg"))
         anchors.left: parent.left
         anchors.leftMargin: Tokens.Theme.spaceMd
         anchors.verticalCenter: parent.verticalCenter
@@ -48,7 +48,7 @@ TextField {
     background: Rectangle {
         color: Tokens.Theme.surface
         radius: Tokens.Theme.radiusSm
-        border.width: field.activeFocus ? 2 : 1
+        border.width: field.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
         border.color: field.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
     }
 }

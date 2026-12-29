@@ -23,7 +23,7 @@ Button {
     background: Rectangle {
         radius: Tokens.Theme.radiusSm
         color: control.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
-        border.width: control.activeFocus ? 2 : 1
+        border.width: control.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
         border.color: control.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
     }
 }

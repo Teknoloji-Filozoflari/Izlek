@@ -16,6 +16,7 @@ export type Screens = {
   Token: undefined;
   Backup: undefined;
   Settings: undefined;
+  Look: undefined;
   About: undefined;
 };
 

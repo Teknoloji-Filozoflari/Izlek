@@ -66,6 +66,7 @@ ColumnLayout {
                         height: 30
                         radius: Tokens.Theme.radiusSm
                         color: Tokens.Theme.surfaceElevated
+                        border.width: Tokens.Theme.lineWidth
                         border.color: Tokens.Theme.border
                         Label {
                             id: providerName

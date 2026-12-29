@@ -7,15 +7,16 @@ import "../theme" as Tokens
 Rectangle {
     id: page
     property var controller
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Rectangle {
         anchors.centerIn: parent
         width: Math.min(520, parent.width - 2 * Tokens.Theme.spaceLg)
         implicitHeight: content.implicitHeight + 2 * Tokens.Theme.space2xl
         height: implicitHeight
-        color: Tokens.Theme.surface
+        color: Tokens.Theme.panel
         radius: Tokens.Theme.radiusLg
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
 
         ColumnLayout {

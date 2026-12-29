@@ -8,7 +8,7 @@ import { upcoming, type UpcomingEpisode } from "../../core/shows.ts";
 import { useSession } from "../context.tsx";
 import { dayText, t } from "../i18n.ts";
 import { useNav } from "../nav.ts";
-import { Chips, Empty, Poster, Text } from "../parts.tsx";
+import { Chips, Empty, Poster, Screen, Text } from "../parts.tsx";
 import { SPACE, useTheme } from "../theme.ts";
 
 function heading(item: UpcomingEpisode): string {
@@ -57,38 +57,39 @@ export function UpcomingScreen() {
   };
 
   return (
-    <SectionList
-      testID="upcoming"
-      style={{ backgroundColor: colors.background }}
-      sections={sections}
-      keyExtractor={(item) => `${item.id}:${item.season}:${item.episode}`}
-      renderItem={row}
-      stickySectionHeadersEnabled={false}
-      renderSectionHeader={({ section }) => <Text size="title" accessibilityRole="header" style={{ paddingHorizontal: SPACE, paddingTop: 18, paddingBottom: 4 }}>{section.title}</Text>}
-      contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24 }}
-      ListHeaderComponent={
-        <View style={{ gap: 14 }}>
-          <Text size="hero" accessibilityRole="header" style={{ paddingHorizontal: SPACE, minHeight: 48, textAlignVertical: "center", paddingTop: 7 }}>{t("nav.upcoming")}</Text>
-          <Chips value={String(days)} onChange={(value) => session.setSettings({ days: Number(value) })} items={[7, 30, 90].map((count) => ({ value: String(count), label: t("upcoming.range", { days: count }) }))} />
-          <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: SPACE }}>
-            <Text size="small" tone="soft" style={{ flex: 1 }}>{t("upcoming.include_planned")}</Text>
-            <Switch accessibilityLabel={t("upcoming.include_planned")} value={includePlanned} onValueChange={(value) => session.setSettings({ includePlanned: value })} trackColor={{ true: colors.accent, false: colors.border }} thumbColor={colors.text} />
+    <Screen>
+      <SectionList
+        testID="upcoming"
+        sections={sections}
+        keyExtractor={(item) => `${item.id}:${item.season}:${item.episode}`}
+        renderItem={row}
+        stickySectionHeadersEnabled={false}
+        renderSectionHeader={({ section }) => <Text size="title" accessibilityRole="header" style={{ paddingHorizontal: SPACE, paddingTop: 18, paddingBottom: 4 }}>{section.title}</Text>}
+        contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: 24 }}
+        ListHeaderComponent={
+          <View style={{ gap: 14 }}>
+            <Text size="hero" accessibilityRole="header" style={{ paddingHorizontal: SPACE, minHeight: 48, textAlignVertical: "center", paddingTop: 7 }}>{t("nav.upcoming")}</Text>
+            <Chips value={String(days)} onChange={(value) => session.setSettings({ days: Number(value) })} items={[7, 30, 90].map((count) => ({ value: String(count), label: t("upcoming.range", { days: count }) }))} />
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: SPACE }}>
+              <Text size="small" tone="soft" style={{ flex: 1 }}>{t("upcoming.include_planned")}</Text>
+              <Switch accessibilityLabel={t("upcoming.include_planned")} value={includePlanned} onValueChange={(value) => session.setSettings({ includePlanned: value })} trackColor={{ true: colors.accent, false: colors.border }} thumbColor={colors.text} />
+            </View>
           </View>
-        </View>
-      }
-      ListEmptyComponent={<Empty title={t("upcoming.empty_title")} detail={t("upcoming.empty_detail")} />}
-      ListFooterComponent={
-        <View style={{ paddingTop: 20, gap: 6 }}>
-          {announced.length ? <Text size="title" accessibilityRole="header" style={{ paddingHorizontal: SPACE }}>{t("upcoming.announced_title")}</Text> : null}
-          {announced.map((item) => (
-            <Pressable key={item.id} accessibilityRole="button" onPress={() => nav.navigate("Title", { kind: "tv", id: item.id })} style={{ paddingHorizontal: SPACE, paddingVertical: 9, minHeight: 48 }}>
-              <Text size="strong">{nameOf(store, `tv:${item.id}`)}</Text>
-              <Text size="small" tone="muted">{item.season ? t("upcoming.season_coming", { season: item.season }) : t("upcoming.more_coming")}</Text>
-            </Pressable>
-          ))}
-          <Text size="small" tone="muted" style={{ padding: SPACE }}>{t("upcoming.note")}</Text>
-        </View>
-      }
-    />
+        }
+        ListEmptyComponent={<Empty title={t("upcoming.empty_title")} detail={t("upcoming.empty_detail")} />}
+        ListFooterComponent={
+          <View style={{ paddingTop: 20, gap: 6 }}>
+            {announced.length ? <Text size="title" accessibilityRole="header" style={{ paddingHorizontal: SPACE }}>{t("upcoming.announced_title")}</Text> : null}
+            {announced.map((item) => (
+              <Pressable key={item.id} accessibilityRole="button" onPress={() => nav.navigate("Title", { kind: "tv", id: item.id })} style={{ paddingHorizontal: SPACE, paddingVertical: 9, minHeight: 48 }}>
+                <Text size="strong">{nameOf(store, `tv:${item.id}`)}</Text>
+                <Text size="small" tone="muted">{item.season ? t("upcoming.season_coming", { season: item.season }) : t("upcoming.more_coming")}</Text>
+              </Pressable>
+            ))}
+            <Text size="small" tone="muted" style={{ padding: SPACE }}>{t("upcoming.note")}</Text>
+          </View>
+        }
+      />
+    </Screen>
   );
 }

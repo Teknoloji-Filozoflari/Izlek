@@ -12,7 +12,7 @@ Rectangle {
     readonly property bool filterPopupOpen: false
     readonly property var summary: controller.summary
     signal tvSelected(int tmdbId)
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Component.onCompleted: controller.refresh()
     onVisibleChanged: if (visible) controller.refresh()
@@ -192,7 +192,8 @@ Rectangle {
                                 Layout.fillWidth: true
                                 implicitHeight: 104
                                 radius: Tokens.Theme.radiusMd
-                                color: Tokens.Theme.surface
+                                color: Tokens.Theme.panel
+                                border.width: Tokens.Theme.lineWidth
                                 border.color: Tokens.Theme.border
                                 Accessible.name: modelData.title + ", " + modelData.episodeLine
 

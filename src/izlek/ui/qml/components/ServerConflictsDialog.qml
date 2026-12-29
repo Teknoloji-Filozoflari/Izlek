@@ -27,6 +27,7 @@ Dialog {
     background: Rectangle {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusMd
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
     }
 
@@ -42,6 +43,7 @@ Dialog {
         implicitHeight: choiceColumn.implicitHeight + 2 * Tokens.Theme.spaceSm
         color: Tokens.Theme.surface
         radius: Tokens.Theme.radiusSm
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         ColumnLayout {
             id: choiceColumn

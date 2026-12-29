@@ -10,7 +10,7 @@ import { useSession } from "../context.tsx";
 import { Icon } from "../icons.tsx";
 import { t } from "../i18n.ts";
 import { useNav } from "../nav.ts";
-import { Button, Chips, Empty, Field, IconButton, Poster, Progress, Row, Sheet, Text } from "../parts.tsx";
+import { Button, Chips, Empty, Field, IconButton, Poster, Progress, Row, Screen, Sheet, Text } from "../parts.tsx";
 import { RADIUS, SPACE, TOUCH, useTheme } from "../theme.ts";
 import { TokenCard } from "./Token.tsx";
 
@@ -23,7 +23,7 @@ function Next({ item, width }: { item: NextEpisode; width: number }) {
   const name = nameOf(session.store, `tv:${item.id}`);
   const line = t("upcoming.episode_line", { season: item.season, episode: item.episode });
   return (
-    <View style={{ width, flexDirection: "row", backgroundColor: colors.surface, borderRadius: RADIUS + 2, overflow: "hidden" }}>
+    <View style={{ width, flexDirection: "row", backgroundColor: colors.panel, borderWidth: colors.frame, borderColor: colors.border, borderRadius: colors.round(RADIUS + 2), overflow: "hidden" }}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${name}, ${line}`} onPress={() => nav.navigate("Title", { kind: "tv", id: item.id })} style={{ flex: 1, flexDirection: "row", gap: 12, padding: 10 }}>
         <Poster path={metaOf(session.store, `tv:${item.id}`)?.poster} name={name} width={62} size="w185" />
         <View style={{ flex: 1, justifyContent: "center", gap: 3 }}>
@@ -142,7 +142,7 @@ export function LibraryScreen({ kind }: { kind: MediaKind }) {
   );
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <FlatList
         key={columns}
         testID={`library-${kind}`}
@@ -175,6 +175,6 @@ export function LibraryScreen({ kind }: { kind: MediaKind }) {
           </View>
         ) : null}
       </Sheet>
-    </View>
+    </Screen>
   );
 }

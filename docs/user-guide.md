@@ -210,8 +210,20 @@ Kart hiçbir yere kendiliğinden gönderilmez.
 
 ## İçe ve dışa aktarma
 
-**Ayarlar → Görünüm** bölümünden koyu veya açık temayı seçebilirsin; tercih
-`window.ini` içinde saklanır.
+**Ayarlar → Görünüm** bölümünde seçtiklerin hemen uygulanır:
+
+- **Koyu / açık tema** ve 8 **hazır görünüm**.
+- **Vurgu rengi**: 16 renk ya da kendi rengin. Okunması zor bir renk seçersen
+  tonu kendiliğinden açılır ya da koyulaşır.
+- **Zemin tonu**: pencerenin ve panellerin 8 temel tonu.
+- **Arka plan**: 8 çizim ya da kendi fotoğrafın. **Karartma** yazıları
+  belirginleştirir, **Panel saydamlığı** arka planı panellerin içinden gösterir.
+  Fotoğrafı ayrıca bulanıklaştırabilirsin.
+- **Köşeler** ve **kenar çizgisi**: panellerin, düğmelerin ve kutuların çerçevesi.
+
+**Varsayılana dön** ilk görünümü geri getirir. Seçimler `window.ini` içinde
+durur. Fotoğrafının küçültülmüş bir kopyası uygulamanın kendi klasörüne konur;
+eşitlenmez, yedeğe girmez ve **Fotoğrafı sil** ile kalkar.
 
 **Ayarlar → Cache** kartı mevcut görsel önbellek boyutunu gösterir; **Yenile**
 ölçümü günceller, **Cache Temizle** yeniden indirilebilir görselleri siler.
@@ -257,7 +269,8 @@ Telefon uygulaması aynı sunucuya bağlanır: [telefonda İzlek](android.md).
 | Veri | Varsayılan konum (Linux, macOS) |
 | --- | --- |
 | Kütüphane, listeler, ilerleme, puan/not, etiketler, sıralar | `~/.local/share/izlek/izlek.sqlite3` |
-| Pencere / tema ayarları | `~/.config/izlek/window.ini` |
+| Pencere / görünüm ayarları | `~/.config/izlek/window.ini` |
+| Arka plan fotoğrafın | `~/.local/share/izlek/appearance/` |
 | Meta veri kaynağı ayarları | `~/.config/izlek/metadata-sources.json` |
 | İndirilen görseller | `~/.cache/izlek/images` |
 | Loglar | `~/.local/state/izlek/logs` |

@@ -6,6 +6,7 @@ QML bileşenleri `src/izlek/ui/qml/components/` altındadır. Her biri QML'de `i
 | --- | --- |
 | `IzlekButton`, `IconButton` | `text`/`variant` veya `iconSource`/`toolTipText`; standart `clicked` |
 | `SegmentedControl` | `options`, `currentIndex`; `selected(index)` |
+| `AppearancePanel` | Ayarlar'daki Görünüm kartının içi; seçimleri `themeController`'a yazar |
 | `StatusSelector` | `status`: boş, `PLANNED`, `WATCHING`, `WATCHED`; `statusSelected(status)` |
 | `SearchField` | `text`, `placeholderText`; yerleşik temizleme butonu |
 | `FilterComboBox`, `FilterTextField` | Koyu tema filtre girişleri; standart `ComboBox`/`TextField` API'leri; combo QtQuick Templates tabanlıdır, KDE'nin gizli menu/repeater davranışından bağımsızdır; sıfır başlangıç konumu ve sabit satır yüksekliği kullanır. Kütüphane **Sırala** da bunu kullanır (boş Controls popup yerine). |

@@ -25,7 +25,7 @@ T.ComboBox {
         color: Tokens.Theme.surfaceElevated
         radius: Tokens.Theme.radiusSm
         border.color: control.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-        border.width: control.activeFocus ? 2 : 1
+        border.width: control.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
     }
     indicator: Text {
         x: control.width - width - Tokens.Theme.spaceSm
@@ -91,6 +91,7 @@ T.ComboBox {
         }
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             radius: Tokens.Theme.radiusSm
         }

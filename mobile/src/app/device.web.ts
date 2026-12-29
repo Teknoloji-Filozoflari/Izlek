@@ -47,5 +47,27 @@ export function pickText(): Promise<string | null> {
   });
 }
 
+const photos = new Map<string, string>();
+export const photoUri = (name: string): string => photos.get(name) ?? "";
+export const clearPhotos = (keep: string | null): void => {
+  for (const name of [...photos.keys()]) if (name !== keep) photos.delete(name);
+};
+
+export function pickPhoto(): Promise<string | null> {
+  return new Promise((done, fail) => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.onchange = () => {
+      const file = input.files?.[0];
+      if (!file) return done(null);
+      if (!file.type.startsWith("image/")) return fail(new Error("no picture"));
+      const name = `foto-${Date.now()}`;
+      photos.set(name, URL.createObjectURL(file));
+      done(name);
+    };
+    input.click();
+  });
+}
+
 export const clipboardText = (): Promise<string> => navigator.clipboard.readText();
 export const deviceName = (): string => "Tarayıcı";

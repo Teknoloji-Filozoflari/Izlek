@@ -1,7 +1,7 @@
 # İzlek gizlilik politikası
 
 **Android uygulaması** (`io.github.teknoloji_filozoflari.izlek`) ·
-Son güncelleme: 23 Aralık 2026 · [English](#izlek-privacy-policy)
+Son güncelleme: 29 Aralık 2026 · [English](#izlek-privacy-policy)
 
 İzlek'i Teknoloji-Filozoflari geliştirir. Bize hiçbir veri gelmez: uygulamada
 hesap, reklam, analiz veya takip aracı yoktur ve işlettiğimiz bir sunucu yoktur.
@@ -10,6 +10,7 @@ hesap, reklam, analiz veya takip aracı yoktur ve işlettiğimiz bir sunucu yokt
 
 - İzlediklerin, puanların, notların, listelerin, etiketlerin ve ayarların
 - Dizi ve filmlerin adları, afişleri ve bölüm bilgileri
+- Arka plan olarak seçtiysen fotoğrafının bir kopyası; hiçbir yere gönderilmez
 - TMDb tokenın ve varsa sunucu anahtarın; ikisi de Android'in güvenli kasasında
 
 Android'in bulut yedeği kapalıdır.
@@ -57,7 +58,7 @@ Orası herkese açıktır, kişisel bilgi yazma.
 # İzlek privacy policy
 
 **Android app** (`io.github.teknoloji_filozoflari.izlek`) ·
-Last updated: 23 December 2026
+Last updated: 29 December 2026
 
 İzlek is developed by Teknoloji-Filozoflari. We receive no data: the app has no
 accounts, ads, analytics or tracking, and we run no server.
@@ -66,6 +67,7 @@ accounts, ads, analytics or tracking, and we run no server.
 
 - What you watched, your ratings, notes, lists, tags and settings
 - Names, posters and episode details of shows and films
+- A copy of your photo if you chose one as the background; it is never sent
 - Your TMDb token and, if you use one, your server key; both in Android's secure
   key storage
 

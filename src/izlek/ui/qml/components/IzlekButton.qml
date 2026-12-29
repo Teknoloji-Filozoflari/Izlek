@@ -47,7 +47,7 @@ Button {
              : control.down ? Tokens.Theme.hoverSurface
              : control.hovered && control.variant !== "primary" ? Tokens.Theme.hoverSurface
              : control.fillColor
-        border.width: control.activeFocus ? 2 : control.variant === "secondary" ? 1 : 0
+        border.width: control.activeFocus ? Tokens.Theme.focusWidth : control.variant === "secondary" ? Tokens.Theme.lineWidth : 0
         border.color: control.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
     }
 }

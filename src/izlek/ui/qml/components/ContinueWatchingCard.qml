@@ -40,8 +40,9 @@ Rectangle {
     signal watched(int tmdbId, int seasonNumber, int episodeNumber)
     implicitWidth: 280
     implicitHeight: 158
-    color: Tokens.Theme.surfaceElevated
+    color: Tokens.Theme.panelElevated
     radius: Tokens.Theme.radiusMd
+    border.width: Tokens.Theme.lineWidth
     border.color: Tokens.Theme.border
     clip: true
     activeFocusOnTab: true
@@ -98,6 +99,7 @@ Rectangle {
         radius: Tokens.Theme.radiusSm
         color: Qt.rgba(Tokens.Theme.background.r, Tokens.Theme.background.g,
                        Tokens.Theme.background.b, 0.8)
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         Label {
             id: badgeLabel

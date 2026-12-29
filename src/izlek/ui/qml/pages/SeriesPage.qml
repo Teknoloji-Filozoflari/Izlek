@@ -16,7 +16,7 @@ Rectangle {
     readonly property var filterKeys: ["active", "new", "done", "all"]
     readonly property bool filterPopupOpen: universeDialog.visible
     signal mediaSelected(string kind, int tmdbId)
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Component.onCompleted: controller.refresh()
     onVisibleChanged: if (visible) controller.reload()
@@ -36,8 +36,9 @@ Rectangle {
     }
 
     component Panel: Rectangle {
-        color: Tokens.Theme.surfaceElevated
+        color: Tokens.Theme.panelElevated
         radius: Tokens.Theme.radiusMd
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
     }
 
@@ -82,8 +83,8 @@ Rectangle {
         onClicked: page.openDetail(item.key)
         background: Rectangle {
             radius: Tokens.Theme.radiusMd
-            color: card.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.surfaceElevated
-            border.width: card.activeFocus ? 2 : 1
+            color: card.hovered ? Tokens.Theme.hoverSurface : Tokens.Theme.panelElevated
+            border.width: card.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
             border.color: card.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
         }
         contentItem: ColumnLayout {
@@ -283,7 +284,7 @@ Rectangle {
                     background: Rectangle {
                         radius: Tokens.Theme.radiusMd
                         color: buildCard.hovered ? Tokens.Theme.hoverSurface : "transparent"
-                        border.width: buildCard.activeFocus ? 2 : 1
+                        border.width: buildCard.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
                         border.color: buildCard.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                     }
                     contentItem: ColumnLayout {
@@ -425,7 +426,8 @@ Rectangle {
                 height: implicitHeight
                 implicitHeight: rowLayout.implicitHeight + 2 * Tokens.Theme.spaceSm
                 radius: Tokens.Theme.radiusMd
-                color: modelData.isNext ? Tokens.Theme.accentSurface : Tokens.Theme.surfaceElevated
+                color: modelData.isNext ? Tokens.Theme.accentSurface : Tokens.Theme.panelElevated
+                border.width: modelData.isNext ? Math.max(1, Tokens.Theme.lineWidth) : Tokens.Theme.lineWidth
                 border.color: modelData.isNext ? Tokens.Theme.accent : Tokens.Theme.border
                 opacity: modelData.upcoming ? 0.75 : 1
 
@@ -508,6 +510,7 @@ Rectangle {
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
         }
         contentItem: ColumnLayout {

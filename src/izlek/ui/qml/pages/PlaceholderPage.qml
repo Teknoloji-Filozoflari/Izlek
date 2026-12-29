@@ -7,7 +7,7 @@ Rectangle {
     id: page
     property string pageTitle: ""
     property string pageDescription: ""
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     ColumnLayout {
         anchors.fill: parent
@@ -34,6 +34,7 @@ Rectangle {
             Layout.fillHeight: true
             color: Tokens.Theme.surface
             radius: Tokens.Theme.radiusLg
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
 
             ColumnLayout {

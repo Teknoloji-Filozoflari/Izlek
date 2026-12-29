@@ -30,9 +30,9 @@ Rectangle {
     color: hover.hovered ? Tokens.Theme.hoverSurface
          : watched ? Qt.rgba(Tokens.Theme.statsAccent.r, Tokens.Theme.statsAccent.g,
                              Tokens.Theme.statsAccent.b, Tokens.Theme.isLight ? 0.08 : 0.05)
-         : Tokens.Theme.surface
+         : Tokens.Theme.panel
     border.color: Tokens.Theme.border
-    border.width: 1
+    border.width: Tokens.Theme.lineWidth
     clip: true
 
     HoverHandler { id: hover }
@@ -62,6 +62,7 @@ Rectangle {
             Layout.preferredHeight: 24
             radius: 6
             color: Tokens.Theme.surfaceElevated
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
             Label {
                 id: codeLabel
@@ -190,7 +191,7 @@ Rectangle {
             background: Rectangle {
                 radius: width / 2
                 color: heart.hovered ? Tokens.Theme.surfaceElevated : "transparent"
-                border.width: heart.activeFocus ? 2 : 0
+                border.width: heart.activeFocus ? Tokens.Theme.focusWidth : 0
                 border.color: Tokens.Theme.accent
             }
             contentItem: Text {

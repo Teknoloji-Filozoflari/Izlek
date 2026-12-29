@@ -16,7 +16,7 @@ Button {
     ToolTip.delay: 500
 
     contentItem: Image {
-        source: control.iconSource
+        source: Tokens.Theme.icon(control.iconSource)
         sourceSize.width: 20
         sourceSize.height: 20
         fillMode: Image.PreserveAspectFit
@@ -26,7 +26,7 @@ Button {
         radius: Tokens.Theme.radiusSm
         color: control.down ? Tokens.Theme.hoverSurface
              : control.hovered ? Tokens.Theme.surfaceElevated : "transparent"
-        border.width: control.activeFocus ? 2 : 0
+        border.width: control.activeFocus ? Tokens.Theme.focusWidth : 0
         border.color: Tokens.Theme.accent
     }
 }

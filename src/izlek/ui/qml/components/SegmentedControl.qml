@@ -12,6 +12,7 @@ Rectangle {
     implicitHeight: Tokens.Theme.controlHeight
     radius: Tokens.Theme.radiusSm
     color: Tokens.Theme.surface
+    border.width: Tokens.Theme.lineWidth
     border.color: Tokens.Theme.border
 
     RowLayout {
@@ -51,7 +52,7 @@ Rectangle {
                     radius: Tokens.Theme.radiusSm
                     color: control.currentIndex === index ? Tokens.Theme.surfaceElevated
                          : parent.hovered ? Tokens.Theme.hoverSurface : "transparent"
-                    border.width: parent.activeFocus ? 2 : 0
+                    border.width: parent.activeFocus ? Tokens.Theme.focusWidth : 0
                     border.color: Tokens.Theme.accent
                 }
             }

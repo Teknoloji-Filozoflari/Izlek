@@ -28,6 +28,7 @@ ApplicationWindow {
 
     function applyThemeMode() {
         Tokens.Theme.mode = themeController.mode
+        Tokens.Theme.chosen = themeController.tokens
     }
     Component.onCompleted: window.applyThemeMode()
     Connections {
@@ -192,6 +193,22 @@ ApplicationWindow {
         controller: tokenController
     }
 
+    Image {
+        objectName: "windowBackground"
+        anchors.fill: parent
+        visible: Tokens.Theme.backed
+        source: themeController.backgroundSource
+        fillMode: Image.PreserveAspectCrop
+        // Never asynchronous: a Python image provider on another thread can
+        // wait for the interpreter while the interface waits for it.
+        cache: false
+        Rectangle {
+            anchors.fill: parent
+            color: Tokens.Theme.background
+            opacity: Tokens.Theme.veil
+        }
+    }
+
     RowLayout {
         anchors.fill: parent
         spacing: 0
@@ -204,7 +221,7 @@ ApplicationWindow {
                                    ? Tokens.Theme.sidebarCompact
                                    : Tokens.Theme.sidebarExpanded
             Layout.fillHeight: true
-            color: Tokens.Theme.sidebar
+            color: Tokens.Theme.panelSidebar
             clip: true
 
             Rectangle {

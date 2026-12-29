@@ -11,7 +11,7 @@ Rectangle {
     readonly property bool wide: width >= 900
     property string pageTitle: (i18n.revision, i18n.t("page.year_review"))
     signal backRequested()
-    color: Tokens.Theme.background
+    color: Tokens.Theme.page
 
     Component.onCompleted: if (controller) controller.refresh()
 
@@ -21,7 +21,8 @@ Rectangle {
         Layout.fillWidth: true
         implicitHeight: body.implicitHeight + 2 * Tokens.Theme.spaceLg
         radius: Tokens.Theme.radiusLg
-        color: Tokens.Theme.surface
+        color: Tokens.Theme.panel
+        border.width: Tokens.Theme.lineWidth
         border.color: Tokens.Theme.border
         ColumnLayout {
             id: body
@@ -119,10 +120,11 @@ Rectangle {
                 Layout.fillWidth: true
                 implicitHeight: hero.implicitHeight + 2 * Tokens.Theme.spaceXl
                 radius: Tokens.Theme.radiusLg
+                border.width: Tokens.Theme.lineWidth
                 border.color: Tokens.Theme.border
                 gradient: Gradient {
                     orientation: Gradient.Horizontal
-                    GradientStop { position: 0; color: Tokens.Theme.surface }
+                    GradientStop { position: 0; color: Tokens.Theme.panel }
                     GradientStop { position: 1; color: Tokens.Theme.accentSurface }
                 }
                 ColumnLayout {
@@ -419,6 +421,7 @@ Rectangle {
         background: Rectangle {
             radius: Tokens.Theme.radiusLg
             color: Tokens.Theme.surface
+            border.width: Tokens.Theme.lineWidth
             border.color: Tokens.Theme.border
         }
 
