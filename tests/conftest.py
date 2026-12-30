@@ -1,8 +1,10 @@
 """Suite-wide guards that keep tests deterministic and CI-safe."""
 
 import socket
+import time
 
 import pytest
+from PySide6.QtTest import QTest
 
 from izlek.db.engine import create_session_factory, initialize_database
 
@@ -52,3 +54,20 @@ def block_external_network(monkeypatch):
 
     monkeypatch.setattr(socket.socket, "connect", guarded_connect)
     monkeypatch.setattr(socket.socket, "connect_ex", guarded_connect_ex)
+
+
+@pytest.fixture(autouse=True)
+def let_workers_run_while_waiting(monkeypatch):
+    """QTest.qWait keeps the GIL, so a worker crawled and slow runners timed out."""
+    process_events = QTest.qWait
+
+    def wait(milliseconds):
+        deadline = time.monotonic() + milliseconds / 1000
+        while True:
+            process_events(0)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return
+            time.sleep(min(remaining, 0.005))
+
+    monkeypatch.setattr(QTest, "qWait", staticmethod(wait))
