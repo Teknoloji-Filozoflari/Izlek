@@ -89,6 +89,13 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.7.1" date="2026-12-30">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.7.1</url>
+      <description>
+        <p>Brings everything new in 1.7.0 and centres the icons of the folded
+        menu in every package.</p>
+      </description>
+    </release>
     <release version="1.7.0" date="2026-12-30">
       <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.7.0</url>
       <description>

@@ -47,7 +47,7 @@ kullanıcılar bir daha güncelleme alamaz; uygulamayı kaldırıp yeniden kurma
 gerekir. Dosya depoya eklenmez.
 
 Sürüm yükseltirken `mobile/app.json` içindeki `version` ile `versionCode`
-(`1.7.0` → `10700`) ve `mobile/package.json` da güncellenir.
+(`1.7.1` → `10701`) ve `mobile/package.json` da güncellenir.
 
 ## Google Play paketi
 
