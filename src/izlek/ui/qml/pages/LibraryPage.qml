@@ -341,7 +341,7 @@ Rectangle {
                             : ""
                 onActionTriggered: page.continueModelController.refresh()
             }
-            BusyIndicator {
+            AppBusyIndicator {
                 visible: !!page.continueModelController && page.continueModelController.busy
                          && page.continueModelController.items.length === 0
                 running: visible

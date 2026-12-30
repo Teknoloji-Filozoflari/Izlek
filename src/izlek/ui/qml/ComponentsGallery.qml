@@ -69,7 +69,7 @@ ApplicationWindow {
                     onClicked: searchField.forceActiveFocus()
                 }
                 FavoriteButton { objectName: "galleryFavorite" }
-                SearchField { id: searchField; objectName: "gallerySearch"; width: 320 }
+                AppSearchField { id: searchField; objectName: "gallerySearch"; width: 320 }
                 IzlekButton { text: "Dialog Aç"; variant: "secondary"; onClicked: sampleDialog.open() }
                 IzlekButton { text: "Bildirim Göster"; variant: "secondary"; onClicked: toast.show("Kütüphaneniz güncel", "success") }
             }

@@ -75,8 +75,10 @@ Flow {
                 }
                 Item { Layout.fillHeight: true }
             }
-            ToolTip.visible: hovered
-            ToolTip.text: modelData.name + " · Oynadığı yapımları göster"
+            Hint {
+                shown: actorCard.hovered
+                text: actorCard.modelData.name + " · Oynadığı yapımları göster"
+            }
         }
     }
 }

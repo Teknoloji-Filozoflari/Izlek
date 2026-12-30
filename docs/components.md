@@ -7,10 +7,12 @@ QML bileşenleri `src/izlek/ui/qml/components/` altındadır. Her biri QML'de `i
 | `IzlekButton`, `IconButton` | `text`/`variant` veya `iconSource`/`toolTipText`; standart `clicked` |
 | `SegmentedControl` | `options`, `currentIndex`; `selected(index)` |
 | `AppScrollBar`, `AppScrollView` | Uygulamanın tek kaydırma çubuğu ve onu kullanan kaydırma alanı. Sistemin kendi çubuğu çizilmesin diye `ScrollBar`, `ScrollView` ve `ScrollIndicator` doğrudan kullanılmaz |
+| `AppSwitch`, `AppCheckBox`, `AppProgressBar`, `AppBusyIndicator`, `FilterComboBox` | Qt'nin aynı işi yapan denetimlerinin uygulamaya özgü çizimi. Qt'ninkiler Windows'ta beyaz göründüğü için doğrudan kullanılmaz |
+| `Hint` | `shown`, `text`, `delay`; içinde durduğu öğenin ipucu. `ToolTip` yerine kullanılır |
 | `ToggleRow` | `text`, `iconSource`, `on`; `switched(value)`. Açma/kapama satırı |
 | `AppearancePanel` | Ayarlar'daki Görünüm kartının içi; seçimleri `themeController`'a yazar |
 | `StatusSelector` | `status`: boş, `PLANNED`, `WATCHING`, `WATCHED`; `statusSelected(status)` |
-| `SearchField` | `text`, `placeholderText`; yerleşik temizleme butonu |
+| `AppSearchField` | `text`, `placeholderText`; yerleşik temizleme butonu |
 | `FilterComboBox`, `FilterTextField` | Koyu tema filtre girişleri; standart `ComboBox`/`TextField` API'leri; combo QtQuick Templates tabanlıdır, KDE'nin gizli menu/repeater davranışından bağımsızdır; sıfır başlangıç konumu ve sabit satır yüksekliği kullanır. Kütüphane **Sırala** da bunu kullanır (boş Controls popup yerine). |
 | `FilterSpinBox` | `value`, `from`, `to`, `stepSize`, `textFromValue`; oklar veya klavyeyle değişen puan, salt okunur etiket. Odak kaybında metin yeniden sayıya dönüştürülmez; `editable: false` |
 | `GlobalSearch` | `controller`: `SearchController`; `open()`/`close()`, `resultActivated(kind, itemId)`; giriş için 300 ms debounce; Film ve Dizi / Film / Dizi seçimi `mediaType` ve `setMediaType(kind)` üzerinden yalnız ilgili endpoint'i sorgular |
@@ -85,8 +87,8 @@ ve seçim düğmeleri önce olayı alır. Kısa basış Button.clicked, sürükl
 basış yalnız dropped üretir. Platform sürükleme eşiği kullanılır; kaynak kart
 soluklaşır, afiş önizlemesi Overlay üzerinde gösterilir. Liste sayfası aynı
 bileşeni görünür tutamaçla kullanmayı sürdürür.
-Medya seçicisinde `Components.SearchField` açık yerel import'u kullanılır;
-böylece Qt Controls'ün aynı adlı sistem kontrolü koyu tema yerine seçilmez.
+Bileşen adları Qt Controls'ünkilerle çakışmamalıdır; çakışırsa Qt'nin sistem
+kontrolü bizimkinin yerine çizilebilir (`AppSearchField` adı bu yüzden böyle).
 
 `DiscoverPage` aramasındaki İçerik/Yönetmen/Oyuncu seçimi sayfanın `searchMode`
 değerini (`title/director/actor`) değiştirir. `SearchController.people` kişi

@@ -51,7 +51,7 @@ Dialog {
             color: Tokens.Theme.textPrimary
             font.pixelSize: Tokens.Theme.textHeading
         }
-        Components.SearchField {
+        Components.AppSearchField {
             id: search
             objectName: "listMediaSearchInput"
             Layout.fillWidth: true

@@ -3,12 +3,15 @@
 import re
 from pathlib import Path
 
+import PySide6
 import pytest
-from PySide6.QtCore import QPointF, QSettings
+from PySide6.QtCore import QObject, QPointF, QSettings, Qt
 from PySide6.QtQuick import QQuickItem
+from PySide6.QtTest import QTest
 
 import izlek
 from izlek.app import create_application
+from izlek.i18n import set_locale
 from izlek.security.token_store import StoredToken
 from izlek.ui.controllers.sidebar_controller import OPTIONAL_PAGES, SidebarController
 from izlek.ui.controllers.token_controller import TokenController
@@ -107,6 +110,109 @@ def test_folded_menu_is_centred(tmp_path):
             assert middle(icon) == pytest.approx(sidebar.width() / 2, abs=0.6)
         logo = window.findChild(QQuickItem, "sidebarLogo")
         assert middle(logo) == pytest.approx(sidebar.width() / 2, abs=0.6)
+    finally:
+        window.close()
+        application.processEvents()
+
+
+def test_system_drawn_controls_are_not_used():
+    # Without their own drawing these turn white on Windows.
+    native = re.compile(
+        r"(?<![\w.])(CheckBox|Switch|ComboBox|ProgressBar|BusyIndicator|ToolTip)"
+        r"(\s*\{|\.\w+:)"
+    )
+    found = [
+        path.name
+        for path in QML.rglob("*.qml")
+        if native.search(path.read_text("utf-8"))
+    ]
+    assert found == []
+
+
+def test_our_components_do_not_share_a_name_with_qt():
+    # Qt's own SearchField once replaced ours, white, in the search window.
+    controls = Path(PySide6.__file__).parent
+    names = {path.stem for path in controls.rglob("QtQuick/Controls/**/*.qml")}
+    assert not names & {path.stem for path in (QML / "components").glob("*.qml")}
+
+
+def _shown(item, name):
+    if item.objectName() == name and item.isVisible():
+        yield item
+    for child in item.childItems():
+        yield from _shown(child, name)
+
+
+def _middle(item):
+    return item.mapToScene(QPointF(item.width() / 2, item.height() / 2)).toPoint()
+
+
+def test_language_list_works_with_mouse_and_keyboard():
+    application, engine, window = create_application(
+        token_controller=TokenController(store=_Store())
+    )
+    try:
+        window.resize(1280, 800)
+        window.navigate(5)
+        content = window.contentItem()
+        wait_for(application, lambda: any(_shown(content, "languagePicker")))
+        locale = engine.rootContext().contextProperty("i18n")
+
+        def options():
+            return list(_shown(content, "filterOptionLabel"))
+
+        def click(item):
+            QTest.mouseClick(
+                window,
+                Qt.MouseButton.LeftButton,
+                Qt.KeyboardModifier.NoModifier,
+                _middle(item),
+            )
+
+        def open_list():
+            click(next(_shown(content, "languagePicker")))
+            wait_for(application, lambda: len(options()) >= 8)
+
+        open_list()
+        QTest.keyClick(window, Qt.Key.Key_Down)
+        QTest.keyClick(window, Qt.Key.Key_Return)
+        wait_for(application, lambda: locale.locale == "en" and not options())
+        open_list()
+        QTest.keyClick(window, Qt.Key.Key_Escape)
+        wait_for(application, lambda: not options())
+        assert locale.locale == "en" and window.property("currentIndex") == 5
+        open_list()
+        click(next(item for item in options() if item.property("text") == "Türkçe"))
+        wait_for(application, lambda: locale.locale == "tr" and not options())
+    finally:
+        set_locale("tr")
+        window.close()
+        application.processEvents()
+
+
+def test_hint_shows_the_name_of_a_menu_item():
+    application, engine, window = create_application(
+        token_controller=TokenController(store=_Store())
+    )
+    try:
+        application.processEvents()
+        item = window.findChild(QQuickItem, "navUpcoming")
+
+        def hint():
+            return window.findChild(QObject, "hintPopup") or next(
+                (
+                    child.property("item")
+                    for child in item.childItems()
+                    if child.property("shown")
+                ),
+                None,
+            )
+
+        assert hint() is None
+        QTest.mouseMove(window, _middle(item))
+        wait_for(application, lambda: hint() and hint().property("opened"))
+        assert hint().property("text") == item.property("label")
+        assert hint().property("height") > 20
     finally:
         window.close()
         application.processEvents()

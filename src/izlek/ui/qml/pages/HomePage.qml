@@ -62,7 +62,7 @@ Rectangle {
                     }
                 }
             }
-            BusyIndicator { visible: statisticsModelController.busy; running: visible }
+            AppBusyIndicator { visible: statisticsModelController.busy; running: visible }
             Label { visible: !!statisticsModelController.error; text: statisticsModelController.error; color: Tokens.Theme.textSecondary }
             StatisticsPanel {
                 objectName: "dashboardStats"

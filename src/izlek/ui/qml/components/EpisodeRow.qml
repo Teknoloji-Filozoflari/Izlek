@@ -156,8 +156,10 @@ Rectangle {
                     font.pixelSize: Tokens.Theme.textSmall
                     font.weight: Tokens.Theme.weightDemiBold
                 }
-                ToolTip.visible: ratingHover.hovered
-                ToolTip.text: (i18n.revision, i18n.t("episode.rating_tip")).replace("{votes}", row.votes)
+                Hint {
+                    shown: ratingHover.hovered
+                    text: (i18n.revision, i18n.t("episode.rating_tip")).replace("{votes}", row.votes)
+                }
                 HoverHandler { id: ratingHover }
             }
         }
@@ -183,10 +185,12 @@ Rectangle {
             Accessible.name: row.name + " · " + (row.favorite
                              ? (i18n.revision, i18n.t("episode.favorite_remove"))
                              : (i18n.revision, i18n.t("episode.favorite_add")))
-            ToolTip.visible: hovered
-            ToolTip.delay: 400
-            ToolTip.text: row.favorite ? (i18n.revision, i18n.t("episode.favorite_remove"))
-                                       : (i18n.revision, i18n.t("episode.favorite_add"))
+            Hint {
+                shown: parent.hovered
+                delay: 400
+                text: row.favorite ? (i18n.revision, i18n.t("episode.favorite_remove"))
+                                   : (i18n.revision, i18n.t("episode.favorite_add"))
+            }
             onClicked: row.favoriteToggled(!row.favorite)
             background: Rectangle {
                 radius: width / 2

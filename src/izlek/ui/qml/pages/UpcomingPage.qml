@@ -81,18 +81,12 @@ Rectangle {
                     page.controller.setRangeDays(page.controller.rangeChoices[index])
                 }
             }
-            CheckBox {
+            AppCheckBox {
                 id: plannedBox
                 objectName: "upcomingIncludePlanned"
                 text: (i18n.revision, i18n.t("upcoming.include_planned"))
                 checked: page.controller.includePlanned
                 onToggled: page.controller.setIncludePlanned(checked)
-                contentItem: Label {
-                    leftPadding: plannedBox.indicator.width + plannedBox.spacing
-                    text: plannedBox.text
-                    color: Tokens.Theme.textPrimary
-                    verticalAlignment: Text.AlignVCenter
-                }
             }
             Item { Layout.fillWidth: true }
         }

@@ -4,6 +4,7 @@ import "../theme" as Tokens
 
 TextField {
     id: field
+    property color fill: Tokens.Theme.surfaceElevated
     implicitHeight: Tokens.Theme.controlHeight
     color: Tokens.Theme.textPrimary
     placeholderTextColor: Tokens.Theme.textMuted
@@ -18,7 +19,7 @@ TextField {
     verticalAlignment: TextInput.AlignVCenter
     font.pixelSize: Tokens.Theme.textBody
     background: Rectangle {
-        color: Tokens.Theme.surfaceElevated
+        color: field.fill
         radius: Tokens.Theme.radiusSm
         border.color: field.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
         border.width: field.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth

@@ -11,9 +11,11 @@ Button {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     Accessible.name: toolTipText
-    ToolTip.visible: hovered && toolTipText.length > 0
-    ToolTip.text: toolTipText
-    ToolTip.delay: 500
+    Hint {
+        shown: hovered && toolTipText.length > 0
+        delay: 500
+        text: toolTipText
+    }
 
     contentItem: Image {
         source: Tokens.Theme.icon(control.iconSource)

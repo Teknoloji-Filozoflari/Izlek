@@ -15,10 +15,16 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 - **Kaydırma çubukları**: masaüstünde her yerde seçtiğin renklere uyan ince,
   yuvarlak bir çubuk var. Windows'un beyaz, oklu çubuğu artık görünmüyor.
+- **Kutular ve düğmeler**: masaüstünde dil ve arama türü listeleri, açma/kapama
+  düğmeleri, onay kutuları, ilerleme çubuğu, yükleniyor göstergesi ve ipuçları
+  sistemin beyaz stiliyle değil, seçtiğin renklerle çiziliyor.
 
 ### Fixed
 
 - **Kapalı menü**: masaüstünde logo ve ikonlar sola kaymıştı; artık ortada.
+- **Açılır listeler**: masaüstünde ok tuşları ve Enter ile seçim yapılamıyordu.
+- **Arama penceresi**: masaüstünde `Ctrl+K` ile açılan arama kutusu beyaz
+  çiziliyordu.
 
 ## [1.6.0] - 2026-12-29
 

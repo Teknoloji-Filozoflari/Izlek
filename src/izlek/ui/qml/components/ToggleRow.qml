@@ -46,23 +46,6 @@ AbstractButton {
             font.pixelSize: Tokens.Theme.textBody
             elide: Text.ElideRight
         }
-        Rectangle {
-            implicitWidth: 38
-            implicitHeight: 22
-            radius: 11
-            color: row.on ? Tokens.Theme.accent : Tokens.Theme.panel
-            border.width: row.on ? 0 : 1
-            border.color: Tokens.Theme.textMuted
-            Behavior on color { ColorAnimation { duration: Tokens.Theme.animationFast } }
-            Rectangle {
-                x: row.on ? parent.width - width - 3 : 3
-                anchors.verticalCenter: parent.verticalCenter
-                width: 16
-                height: 16
-                radius: 8
-                color: row.on ? Tokens.Theme.accentText : Tokens.Theme.textMuted
-                Behavior on x { NumberAnimation { duration: Tokens.Theme.animationFast; easing.type: Easing.OutCubic } }
-            }
-        }
+        SwitchTrack { on: row.on }
     }
 }

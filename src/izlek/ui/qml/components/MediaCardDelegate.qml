@@ -30,8 +30,10 @@ PosterCard {
         text: "⊘"
         variant: "secondary"
         Accessible.name: card.mediaTitle + " · Bir daha önerme"
-        ToolTip.visible: hovered
-        ToolTip.text: "Bir daha önerme"
+        Hint {
+            shown: parent.hovered
+            text: "Bir daha önerme"
+        }
         onClicked: card.dismissController.setDismissed(card.media, true)
     }
 

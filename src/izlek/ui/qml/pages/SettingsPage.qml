@@ -86,11 +86,11 @@ Rectangle {
                     color: Tokens.Theme.textSecondary
                     wrapMode: Text.WordWrap
                 }
-                ComboBox {
+                FilterComboBox {
                     id: languagePicker
                     objectName: "languagePicker"
                     Layout.fillWidth: true
-                    Layout.preferredWidth: 280
+                    Layout.maximumWidth: 280
                     model: i18n.availableLocales
                     textRole: "nativeName"
                     valueRole: "code"
@@ -202,7 +202,7 @@ Rectangle {
                                     font.weight: Tokens.Theme.weightDemiBold
                                     Layout.fillWidth: true
                                 }
-                                Switch {
+                                AppSwitch {
                                     objectName: "metadataSourceEnabledSwitch"
                                     checked: sourceCard.modelData.enabled
                                     enabled: !sourceCard.modelData.isDefault
@@ -227,13 +227,15 @@ Rectangle {
                                 spacing: Tokens.Theme.spaceSm
                                 Repeater {
                                     model: sourceCard.modelData.capabilities
-                                    delegate: CheckBox {
+                                    delegate: AppCheckBox {
                                         required property var modelData
                                         objectName: "metadataCapabilityCheck"
                                         text: modelData.label
                                         checked: modelData.enabled
-                                        ToolTip.visible: hovered
-                                        ToolTip.text: modelData.description
+                                        Hint {
+                                            shown: parent.hovered
+                                            text: parent.modelData.description
+                                        }
                                         onToggled: page.metadataModelController.setSourceCapability(
                                                        sourceCard.sourceId, modelData.id, checked)
                                     }
@@ -242,7 +244,7 @@ Rectangle {
                             RowLayout {
                                 visible: sourceCard.modelData.requiresNonCommercialAck
                                 Layout.fillWidth: true
-                                CheckBox {
+                                AppCheckBox {
                                     objectName: "omdbNonCommercialCheck"
                                     text: "Kişisel / ticari olmayan kullanım — OMDb şartlarını kabul ediyorum"
                                     checked: sourceCard.modelData.omdbNonCommercialAcknowledged
@@ -252,21 +254,13 @@ Rectangle {
                             RowLayout {
                                 visible: sourceCard.modelData.credentialKind !== "none" && sourceCard.sourceId !== "tmdb"
                                 Layout.fillWidth: true
-                                TextField {
+                                FilterTextField {
                                     id: credentialField
                                     objectName: "metadataCredentialInput"
                                     Layout.fillWidth: true
                                     echoMode: TextInput.Password
                                     placeholderText: sourceCard.modelData.credentialLabel || "API kimliği"
-                                    color: Tokens.Theme.textPrimary
-                                    placeholderTextColor: Tokens.Theme.textMuted
-                                    verticalAlignment: TextInput.AlignVCenter
-                                    background: Rectangle {
-                                        color: Tokens.Theme.surface
-                                        radius: Tokens.Theme.radiusSm
-                                        border.color: credentialField.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-                                        border.width: credentialField.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
-                                    }
+                                    fill: Tokens.Theme.surface
                                 }
                                 IzlekButton {
                                     objectName: "saveMetadataCredentialButton"
@@ -386,7 +380,7 @@ Rectangle {
                                 color: Tokens.Theme.textSecondary
                             }
                         }
-                        ProgressBar {
+                        AppProgressBar {
                             objectName: "imdbMatchingProgress"
                             Layout.fillWidth: true
                             from: 0
@@ -441,7 +435,7 @@ Rectangle {
                                 currentIndex: dataCard.transfer.imdbDestination === "list" ? 1 : 0
                                 onSelected: index => dataCard.transfer.setImdbDestination(index === 1 ? "list" : "planned")
                             }
-                            TextField {
+                            FilterTextField {
                                 id: imdbListName
                                 objectName: "imdbListNameInput"
                                 visible: dataCard.transfer.imdbDestination === "list"
@@ -449,16 +443,8 @@ Rectangle {
                                 text: dataCard.transfer.imdbListName || dataCard.summary.suggested_list_name || ""
                                 placeholderText: page.tr("transfer.imdb_list_name")
                                 Accessible.name: page.tr("transfer.imdb_list_name")
-                                color: Tokens.Theme.textPrimary
-                                placeholderTextColor: Tokens.Theme.textMuted
-                                verticalAlignment: TextInput.AlignVCenter
                                 onTextEdited: dataCard.transfer.setImdbListName(text)
-                                background: Rectangle {
-                                    color: Tokens.Theme.surface
-                                    radius: Tokens.Theme.radiusSm
-                                    border.color: imdbListName.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
-                                    border.width: imdbListName.activeFocus ? Tokens.Theme.focusWidth : Tokens.Theme.lineWidth
-                                }
+                                fill: Tokens.Theme.surface
                             }
                         }
                         ColumnLayout {
@@ -519,7 +505,7 @@ Rectangle {
                 RowLayout {
                     Layout.fillWidth: true
                     Label { Layout.fillWidth: true; text: page.tr("backup.help"); color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap }
-                    Switch {
+                    AppSwitch {
                         objectName: "backupEnabledSwitch"
                         checked: !!backupCard.backup && backupCard.backup.enabled
                         onToggled: backupCard.backup.setEnabled(checked)
@@ -687,7 +673,7 @@ Rectangle {
                         variant: "secondary"
                         onClicked: page.awardsModelController.cancelUpdate()
                     }
-                    BusyIndicator {
+                    AppBusyIndicator {
                         visible: !!page.awardsModelController && page.awardsModelController.updating
                         running: visible
                         implicitWidth: 28

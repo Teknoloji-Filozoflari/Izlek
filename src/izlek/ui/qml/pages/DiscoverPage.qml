@@ -326,7 +326,7 @@ Rectangle {
                             searchInput.forceActiveFocus()
                         }
                     }
-                    Components.SearchField {
+                    Components.AppSearchField {
                         id: searchInput
                         objectName: "dashboardSearch"
                         Layout.fillWidth: true

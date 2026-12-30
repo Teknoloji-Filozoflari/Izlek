@@ -99,7 +99,7 @@ Rectangle {
                 }
             }
 
-            BusyIndicator {
+            AppBusyIndicator {
                 visible: page.controller && page.controller.busy && !page.r.year
                 running: visible
             }

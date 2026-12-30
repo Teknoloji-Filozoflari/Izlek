@@ -39,7 +39,7 @@ Rectangle {
                 variant: "secondary"
                 onClicked: page.backRequested()
             }
-            BusyIndicator {
+            AppBusyIndicator {
                 visible: page.controller.busy
                 running: visible
                 Layout.alignment: Qt.AlignHCenter

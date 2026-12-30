@@ -22,10 +22,12 @@ AbstractButton {
     Accessible.name: episodeName + " · " + (checked
                      ? (i18n.revision, i18n.t("episode.unmark"))
                      : (i18n.revision, i18n.t("episode.mark")))
-    ToolTip.visible: hovered
-    ToolTip.delay: 400
-    ToolTip.text: checked ? (i18n.revision, i18n.t("episode.unmark"))
-                          : (i18n.revision, i18n.t("episode.mark"))
+    Hint {
+        shown: control.hovered
+        delay: 400
+        text: control.checked ? (i18n.revision, i18n.t("episode.unmark"))
+                              : (i18n.revision, i18n.t("episode.mark"))
+    }
 
     background: Item {}
     contentItem: Item {
