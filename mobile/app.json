@@ -2,7 +2,7 @@
   "expo": {
     "name": "Izlek",
     "slug": "izlek",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "backgroundColor": "#0C1018",
@@ -13,7 +13,7 @@
     ],
     "android": {
       "package": "io.github.teknoloji_filozoflari.izlek",
-      "versionCode": 10600,
+      "versionCode": 10700,
       "allowBackup": false,
       "blockedPermissions": [
         "android.permission.READ_EXTERNAL_STORAGE",

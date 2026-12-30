@@ -89,6 +89,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="1.7.0" date="2026-12-30">
+      <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.7.0</url>
+      <description>
+        <p>Hide the menu sections you do not use. Scroll bars, lists, switches,
+        check boxes and hints now follow the colours you chose, and drop-down
+        lists work with the keyboard.</p>
+      </description>
+    </release>
     <release version="1.6.0" date="2026-12-29">
       <url type="details">https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.6.0</url>
       <description>
