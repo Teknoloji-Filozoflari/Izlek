@@ -5,6 +5,10 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-30
+
+1.7.0'ın dosyaları yayımlanmadı; içindeki yenilikler bu sürümle geliyor.
+
 ### Fixed
 
 - **Kapalı menü**: Linux'un AppImage ve deb paketlerinde ikonlar hâlâ biraz
@@ -434,6 +438,7 @@ paketlerinde yer alır.
   180 günlük fiziksel retention henüz uygulanmamıştır.
 - İlk binary yayın yalnızca x86_64 AppImage ve amd64 Debian/Ubuntu hedefler.
 
+[1.7.1]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.7.1
 [1.7.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.7.0
 [1.6.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.6.0
 [1.5.0]: https://github.com/Teknoloji-Filozoflari/Izlek/releases/tag/v1.5.0
