@@ -4,7 +4,7 @@ from threading import Event
 
 import httpx
 import pytest
-from PySide6.QtCore import QPointF, Qt, QtMsgType, qInstallMessageHandler
+from PySide6.QtCore import QElapsedTimer, QPointF, Qt, QtMsgType, qInstallMessageHandler
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQuick import QQuickItem
 from PySide6.QtTest import QTest
@@ -261,14 +261,27 @@ def test_cast_click_opens_actor_discovery_and_scope_preserves_return(
             person = detail.detail["cast"][0]
             assert person["id"] > 0
             cast = window.findChild(QQuickItem, f"{kind}CastGrid")
-            card = find_visual(cast, "castActorCard")
             scroll = window.findChild(QQuickItem, f"{kind}DetailScroll")
             flickable = scroll.property("contentItem")
-            point = card.mapToItem(flickable, QPointF(0, 0))
-            flickable.setProperty(
-                "contentY", flickable.property("contentY") + point.y() - 30
-            )
-            app.processEvents()
+
+            def scrolled_to_card():
+                # The cards are built again when their photos arrive.
+                card = find_visual(cast, "castActorCard")
+                if card is None:
+                    steady.restart()
+                    return False
+                offset = card.mapToItem(flickable, QPointF(0, 0)).y() - 30
+                if abs(offset) >= 1:
+                    flickable.setProperty(
+                        "contentY", flickable.property("contentY") + offset
+                    )
+                    steady.restart()
+                return steady.elapsed() > 150
+
+            steady = QElapsedTimer()
+            steady.start()
+            wait_for(app, scrolled_to_card)
+            card = find_visual(cast, "castActorCard")
             point = card.mapToScene(QPointF(card.width() / 2, card.height() / 2))
             QTest.mouseClick(
                 window,
