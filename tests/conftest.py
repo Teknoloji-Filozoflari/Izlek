@@ -4,9 +4,14 @@ import socket
 import time
 
 import pytest
-from PySide6.QtTest import QTest
 
 from izlek.db.engine import create_session_factory, initialize_database
+
+try:
+    from PySide6.QtTest import QTest
+except ImportError:
+    # Packaging checks also run on machines without the libraries Qt needs.
+    QTest = None
 
 
 @pytest.fixture
@@ -59,6 +64,8 @@ def block_external_network(monkeypatch):
 @pytest.fixture(autouse=True)
 def let_workers_run_while_waiting(monkeypatch):
     """QTest.qWait keeps the GIL, so a worker crawled and slow runners timed out."""
+    if QTest is None:
+        return
     process_events = QTest.qWait
 
     def wait(milliseconds):
