@@ -140,7 +140,7 @@ Rectangle {
 
     // Overview ---------------------------------------------------------------
 
-    ScrollView {
+    AppScrollView {
         id: overviewView
         objectName: "seriesOverview"
         anchors.fill: parent
@@ -323,7 +323,7 @@ Rectangle {
         model: page.hasDetail ? (page.detail.rows || []) : []
         spacing: Tokens.Theme.spaceXs
         bottomMargin: Tokens.Theme.spaceXl
-        ScrollBar.vertical: ScrollBar {}
+        ScrollBar.vertical: AppScrollBar {}
 
         header: ColumnLayout {
             width: detailView.width

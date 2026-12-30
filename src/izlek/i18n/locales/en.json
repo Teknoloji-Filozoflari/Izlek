@@ -124,6 +124,8 @@
     "restore": "Show again",
     "media_movie": "{title} · Movie",
     "media_show": "{title} · TV Show",
+    "menu": "Menu",
+    "menu_help": "A section you turn off is not shown in the menu on the left; nothing in it is deleted. Home and Settings are always shown.",
     "shortcuts": "Shortcuts",
     "shortcut_search": "Ctrl+K  Search",
     "shortcut_home": "Ctrl+1  Home / Discover",

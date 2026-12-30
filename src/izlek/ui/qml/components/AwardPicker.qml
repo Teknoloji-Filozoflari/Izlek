@@ -114,7 +114,7 @@ T.Button {
                 clip: true
                 boundsBehavior: Flickable.StopAtBounds
                 model: control.rows(filter.text)
-                ScrollIndicator.vertical: ScrollIndicator {}
+                ScrollBar.vertical: AppScrollBar {}
                 delegate: Rectangle {
                     id: row
                     required property var modelData

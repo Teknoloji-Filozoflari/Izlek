@@ -58,9 +58,12 @@ Rectangle {
         function onProgressSaved() { page.controller.refresh() }
     }
 
-    ScrollView {
+    AppScrollView {
         anchors.fill: parent
         anchors.margins: Tokens.Theme.spaceLg
+        // The bar runs in the margin, beside the content.
+        anchors.rightMargin: Tokens.Theme.spaceLg - Tokens.Theme.scrollGutter
+        rightPadding: Tokens.Theme.scrollGutter
         contentWidth: availableWidth
         clip: true
     Column {
@@ -369,15 +372,7 @@ Rectangle {
                             tmdbId, seasonNumber, episodeNumber)
                     }
                 }
-                ScrollBar.horizontal: ScrollBar {
-                    policy: continueStrip.contentWidth > continueStrip.width
-                            ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-                    contentItem: Rectangle {
-                        implicitHeight: 5
-                        radius: 2
-                        color: Tokens.Theme.border
-                    }
-                }
+                ScrollBar.horizontal: AppScrollBar {}
             }
             Label {
                 Layout.fillWidth: true

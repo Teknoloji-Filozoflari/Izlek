@@ -124,6 +124,8 @@
     "restore": "Yeniden göster",
     "media_movie": "{title} · Film",
     "media_show": "{title} · Dizi",
+    "menu": "Menü",
+    "menu_help": "Kapattığın bölüm soldaki menüde görünmez; içindeki kayıtların silinmez. Ana Sayfa ve Ayarlar hep görünür.",
     "shortcuts": "Kısayollar",
     "shortcut_search": "Ctrl+K  Arama",
     "shortcut_home": "Ctrl+1  Ana Sayfa / Keşfet",

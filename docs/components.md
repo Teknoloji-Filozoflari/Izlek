@@ -6,6 +6,8 @@ QML bileşenleri `src/izlek/ui/qml/components/` altındadır. Her biri QML'de `i
 | --- | --- |
 | `IzlekButton`, `IconButton` | `text`/`variant` veya `iconSource`/`toolTipText`; standart `clicked` |
 | `SegmentedControl` | `options`, `currentIndex`; `selected(index)` |
+| `AppScrollBar`, `AppScrollView` | Uygulamanın tek kaydırma çubuğu ve onu kullanan kaydırma alanı. Sistemin kendi çubuğu çizilmesin diye `ScrollBar`, `ScrollView` ve `ScrollIndicator` doğrudan kullanılmaz |
+| `ToggleRow` | `text`, `iconSource`, `on`; `switched(value)`. Açma/kapama satırı |
 | `AppearancePanel` | Ayarlar'daki Görünüm kartının içi; seçimleri `themeController`'a yazar |
 | `StatusSelector` | `status`: boş, `PLANNED`, `WATCHING`, `WATCHED`; `statusSelected(status)` |
 | `SearchField` | `text`, `placeholderText`; yerleşik temizleme butonu |

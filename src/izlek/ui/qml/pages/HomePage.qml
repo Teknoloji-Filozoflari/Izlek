@@ -18,9 +18,12 @@ Rectangle {
     }
     Component.onCompleted: refreshDashboard()
     onVisibleChanged: { if (visible) refreshDashboard() }
-    ScrollView {
+    AppScrollView {
         anchors.fill: parent
         anchors.margins: Tokens.Theme.spaceLg
+        // The bar runs in the margin, beside the content.
+        anchors.rightMargin: Tokens.Theme.spaceLg - Tokens.Theme.scrollGutter
+        rightPadding: Tokens.Theme.scrollGutter
         contentWidth: availableWidth
         clip: true
         ColumnLayout {

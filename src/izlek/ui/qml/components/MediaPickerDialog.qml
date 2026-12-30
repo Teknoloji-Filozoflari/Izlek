@@ -82,7 +82,7 @@ Dialog {
                 required property var modelData
                 objectName: "mediaPickerOption"
                 property string resolvedPoster: modelData.poster || ""
-                width: candidates.width
+                width: candidates.width - Tokens.Theme.scrollGutter
                 height: 82
                 checked: !!picker.selections[modelData.kind + ":" + modelData.tmdb_id]
                 hoverEnabled: true
@@ -151,7 +151,7 @@ Dialog {
                     border.color: option.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                 }
             }
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: AppScrollBar {}
         }
         Label {
             visible: picker.controller.candidates.length === 0

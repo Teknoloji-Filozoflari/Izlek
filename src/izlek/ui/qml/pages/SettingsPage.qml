@@ -64,6 +64,13 @@ Rectangle {
         contentWidth: width
         contentHeight: column.implicitHeight
         clip: true
+        ScrollBar.vertical: AppScrollBar {
+            parent: page
+            anchors.top: parent.top
+            anchors.bottom: parent.bottom
+            anchors.right: parent.right
+            anchors.margins: Tokens.Theme.spaceXs
+        }
         ColumnLayout {
             id: column
             width: parent.width
@@ -283,6 +290,38 @@ Rectangle {
 
             Card { objectName: "appearanceSettingsCard"; title: page.tr("appearance.title")
                 AppearancePanel { Layout.fillWidth: true }
+            }
+
+            Card { objectName: "menuSettingsCard"; title: page.tr("settings.menu")
+                Label {
+                    Layout.fillWidth: true
+                    text: page.tr("settings.menu_help")
+                    color: Tokens.Theme.textSecondary
+                    wrapMode: Text.WordWrap
+                }
+                GridLayout {
+                    Layout.fillWidth: true
+                    columns: width >= 900 ? 3 : width >= 560 ? 2 : 1
+                    columnSpacing: Tokens.Theme.spaceSm
+                    rowSpacing: Tokens.Theme.spaceSm
+                    Repeater {
+                        model: sidebarController.optionalPages
+                        delegate: ToggleRow {
+                            required property string modelData
+                            readonly property var icons: ({
+                                awards: "award", movies: "movie", shows: "tv", upcoming: "calendar",
+                                series: "series", lists: "list", people: "people", statistics: "statistics"
+                            })
+                            objectName: "menuPage_" + modelData
+                            Layout.fillWidth: true
+                            Layout.preferredWidth: 1
+                            text: page.tr("nav." + modelData)
+                            iconSource: Qt.resolvedUrl("../../../resources/icons/" + icons[modelData] + ".svg")
+                            on: sidebarController.hidden.indexOf(modelData) < 0
+                            onSwitched: function(value) { sidebarController.setShown(modelData, value) }
+                        }
+                    }
+                }
             }
 
             Card { objectName: "dataSettingsCard"; title: page.tr("settings.data")
@@ -690,7 +729,7 @@ Rectangle {
                     clip: true
                     delegate: RowLayout {
                         required property var modelData
-                        width: ListView.view.width
+                        width: ListView.view.width - Tokens.Theme.scrollGutter
                         height: 56
                         Label {
                             Layout.fillWidth: true
@@ -702,7 +741,7 @@ Rectangle {
                         }
                         IzlekButton { objectName: "restoreHiddenMediaButton"; text: page.tr("settings.restore"); variant: "secondary"; enabled: !personalController.busy; onClicked: personalController.setDismissed(modelData, false) }
                     }
-                    ScrollBar.vertical: ScrollBar {}
+                    ScrollBar.vertical: AppScrollBar {}
                 }
                 Label { visible: !!personalController.feedback; text: personalController.feedback; color: Tokens.Theme.textSecondary; wrapMode: Text.WordWrap; Layout.fillWidth: true }
             }

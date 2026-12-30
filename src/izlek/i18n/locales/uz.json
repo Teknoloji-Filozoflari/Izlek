@@ -124,6 +124,8 @@
     "restore": "Qayta koʻrsatish",
     "media_movie": "{title} · Film",
     "media_show": "{title} · Serial",
+    "menu": "Menyu",
+    "menu_help": "Oʻchirilgan boʻlim chapdagi menyuda koʻrinmaydi; undagi yozuvlar oʻchmaydi. Bosh sahifa va Sozlamalar doim koʻrinadi.",
     "shortcuts": "Tezkor tugmalar",
     "shortcut_search": "Ctrl+K  Qidiruv",
     "shortcut_home": "Ctrl+1  Bosh sahifa / Kashf",

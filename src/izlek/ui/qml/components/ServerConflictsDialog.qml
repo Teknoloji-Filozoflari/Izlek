@@ -87,7 +87,7 @@ Dialog {
             clip: true
             spacing: Tokens.Theme.spaceLg
             model: dialog.rows
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: AppScrollBar {}
             delegate: ColumnLayout {
                 id: row
                 required property var modelData

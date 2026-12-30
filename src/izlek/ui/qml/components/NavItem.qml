@@ -28,16 +28,17 @@ Button {
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         anchors.leftMargin: control.compact ? 0 : Tokens.Theme.spaceMd
-        anchors.rightMargin: Tokens.Theme.spaceSm
+        anchors.rightMargin: control.compact ? 0 : Tokens.Theme.spaceSm
 
         Image {
             id: navIcon
+            objectName: "navIcon"
             source: Tokens.Theme.icon(control.iconSource)
             sourceSize.width: 22
             sourceSize.height: 22
             Layout.preferredWidth: 22
             Layout.preferredHeight: 22
-            Layout.alignment: control.compact ? Qt.AlignHCenter : Qt.AlignVCenter
+            Layout.alignment: control.compact ? Qt.AlignCenter : Qt.AlignVCenter
             opacity: control.selected ? 1 : control.hovered ? 0.9 : 0.62
             fillMode: Image.PreserveAspectFit
         }

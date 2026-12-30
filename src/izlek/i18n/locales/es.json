@@ -124,6 +124,8 @@
     "restore": "Mostrar de nuevo",
     "media_movie": "{title} · Película",
     "media_show": "{title} · Serie",
+    "menu": "Menú",
+    "menu_help": "La sección que desactives no aparece en el menú de la izquierda; no se borra nada de ella. Inicio y Ajustes siempre se muestran.",
     "shortcuts": "Atajos",
     "shortcut_search": "Ctrl+K  Buscar",
     "shortcut_home": "Ctrl+1  Inicio / Descubrir",

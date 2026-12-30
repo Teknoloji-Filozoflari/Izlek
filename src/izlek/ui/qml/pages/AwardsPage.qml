@@ -279,11 +279,11 @@ Rectangle {
                     contentWidth: width
                     contentHeight: column.implicitHeight
                     boundsBehavior: Flickable.StopAtBounds
-                    ScrollBar.vertical: ScrollBar {}
+                    ScrollBar.vertical: AppScrollBar {}
 
                     ColumnLayout {
                         id: column
-                        width: results.width - Tokens.Theme.spaceSm
+                        width: results.width - Tokens.Theme.scrollGutter
                         spacing: Tokens.Theme.spaceMd
 
                         // "Can't decide": up to three unwatched winners.

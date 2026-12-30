@@ -5,6 +5,21 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Added
+
+- **Menüyü sadeleştir**: masaüstünde Ayarlar → Menü'den kullanmadığın bölümleri
+  (Yaklaşanlar, Seriler, Ödüller…) kapatabilirsin; soldaki menüde görünmezler.
+  İçlerindeki kayıtlar silinmez.
+
+### Changed
+
+- **Kaydırma çubukları**: masaüstünde her yerde seçtiğin renklere uyan ince,
+  yuvarlak bir çubuk var. Windows'un beyaz, oklu çubuğu artık görünmüyor.
+
+### Fixed
+
+- **Kapalı menü**: masaüstünde logo ve ikonlar sola kaymıştı; artık ortada.
+
 ## [1.6.0] - 2026-12-29
 
 ### Added

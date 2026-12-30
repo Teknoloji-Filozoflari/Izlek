@@ -22,7 +22,7 @@ Rectangle {
     property var followController: typeof peopleController !== "undefined" ? peopleController : null
     color: Tokens.Theme.page
 
-    ScrollView {
+    AppScrollView {
         objectName: "movieDetailScroll"
         anchors.fill: parent
         contentWidth: availableWidth

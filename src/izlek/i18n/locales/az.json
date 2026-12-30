@@ -124,6 +124,8 @@
     "restore": "Yenidən göstər",
     "media_movie": "{title} · Film",
     "media_show": "{title} · Serial",
+    "menu": "Menyu",
+    "menu_help": "Söndürdüyün bölmə soldakı menyuda görünmür; içindəki qeydlər silinmir. Ana səhifə və Parametrlər həmişə görünür.",
     "shortcuts": "Qısayollar",
     "shortcut_search": "Ctrl+K  Axtarış",
     "shortcut_home": "Ctrl+1  Ana səhifə / Kəşf",
