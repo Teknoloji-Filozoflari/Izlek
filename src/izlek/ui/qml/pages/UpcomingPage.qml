@@ -144,11 +144,11 @@ Rectangle {
             contentWidth: width
             contentHeight: column.implicitHeight
             boundsBehavior: Flickable.StopAtBounds
-            ScrollBar.vertical: ScrollBar {}
+            ScrollBar.vertical: AppScrollBar {}
 
             ColumnLayout {
                 id: column
-                width: scroller.width - Tokens.Theme.spaceSm
+                width: scroller.width - Tokens.Theme.scrollGutter
                 spacing: Tokens.Theme.spaceLg
 
                 EmptyState {

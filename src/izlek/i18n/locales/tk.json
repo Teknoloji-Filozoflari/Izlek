@@ -124,6 +124,8 @@
     "restore": "Ýene görkez",
     "media_movie": "{title} · Film",
     "media_show": "{title} · Serial",
+    "menu": "Menýu",
+    "menu_help": "Öçüren bölümiň çepdäki menýuda görünmez; içindäki ýazgylar pozulmaz. Baş sahypa we Sazlamalar hemişe görünýär.",
     "shortcuts": "Gysgaýollar",
     "shortcut_search": "Ctrl+K  Gözleg",
     "shortcut_home": "Ctrl+1  Baş sahypa / Gözleg",

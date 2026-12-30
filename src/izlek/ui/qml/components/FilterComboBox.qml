@@ -87,7 +87,7 @@ T.ComboBox {
             boundsBehavior: Flickable.StopAtBounds
             spacing: 0
             clip: true
-            ScrollIndicator.vertical: ScrollIndicator {}
+            ScrollBar.vertical: AppScrollBar {}
         }
         background: Rectangle {
             color: Tokens.Theme.surfaceElevated

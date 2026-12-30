@@ -442,7 +442,7 @@ Rectangle {
                             id: personOption
                             required property var modelData
                             objectName: "directorSearchOption"
-                            width: directorResults.width
+                            width: directorResults.width - Tokens.Theme.scrollGutter
                             height: Tokens.Theme.controlHeight + Tokens.Theme.spaceMd
                             text: modelData.name
                             Accessible.name: text + " yapımlarını göster"
@@ -463,7 +463,7 @@ Rectangle {
                                 border.color: personOption.activeFocus ? Tokens.Theme.accent : Tokens.Theme.border
                             }
                         }
-                        ScrollBar.vertical: ScrollBar {}
+                        ScrollBar.vertical: AppScrollBar {}
                     }
                     MediaGrid {
                         id: resultsGrid

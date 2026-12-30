@@ -241,12 +241,14 @@ ApplicationWindow {
                 spacing: Tokens.Theme.spaceXs
 
                 RowLayout {
-                    Layout.fillWidth: true
+                    Layout.fillWidth: !window.compactSidebar
+                    Layout.alignment: Qt.AlignHCenter
                     Layout.preferredHeight: 54
                     Layout.bottomMargin: Tokens.Theme.spaceLg
                     spacing: Tokens.Theme.spaceSm
 
                     Image {
+                        objectName: "sidebarLogo"
                         source: "../../resources/icons/izlek.svg"
                         sourceSize.width: 38
                         sourceSize.height: 38
@@ -277,6 +279,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navAwards"
+                    visible: sidebarController.hidden.indexOf("awards") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -288,6 +291,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navMovies"
+                    visible: sidebarController.hidden.indexOf("movies") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -299,6 +303,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navShows"
+                    visible: sidebarController.hidden.indexOf("shows") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -310,6 +315,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navUpcoming"
+                    visible: sidebarController.hidden.indexOf("upcoming") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -321,6 +327,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navSeries"
+                    visible: sidebarController.hidden.indexOf("series") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -332,6 +339,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navLists"
+                    visible: sidebarController.hidden.indexOf("lists") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -343,6 +351,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navPeople"
+                    visible: sidebarController.hidden.indexOf("people") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter
@@ -354,6 +363,7 @@ ApplicationWindow {
                 }
                 NavItem {
                     objectName: "navStatistics"
+                    visible: sidebarController.hidden.indexOf("statistics") < 0
                     Layout.fillWidth: !window.compactSidebar
                     Layout.preferredWidth: window.compactSidebar ? Tokens.Theme.navItemSize : -1
                     Layout.alignment: Qt.AlignHCenter

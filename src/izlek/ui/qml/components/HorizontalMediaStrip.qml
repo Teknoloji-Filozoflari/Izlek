@@ -33,13 +33,5 @@ ListView {
         onActivated: strip.mediaActivated(media)
     }
 
-    ScrollBar.horizontal: ScrollBar {
-        policy: strip.contentWidth > strip.width ? ScrollBar.AsNeeded
-                                                 : ScrollBar.AlwaysOff
-        contentItem: Rectangle {
-            implicitHeight: 5
-            radius: 2
-            color: Tokens.Theme.border
-        }
-    }
+    ScrollBar.horizontal: AppScrollBar {}
 }

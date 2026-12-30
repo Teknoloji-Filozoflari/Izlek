@@ -89,7 +89,7 @@ Rectangle {
         bulkDialog.open()
     }
 
-    ScrollView {
+    AppScrollView {
         objectName: "tvDetailScroll"
         anchors.fill: parent
         contentWidth: availableWidth
@@ -374,10 +374,7 @@ Rectangle {
                                 }
                             }
                         }
-                        ScrollBar.horizontal: ScrollBar {
-                            policy: seasonTabs.contentWidth > seasonTabs.width
-                                    ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-                        }
+                        ScrollBar.horizontal: AppScrollBar {}
                     }
                     Flow {
                         Layout.fillWidth: true
@@ -509,7 +506,7 @@ Rectangle {
                                     votes: model.votes
                                     watched: model.watched
                                     favorite: model.favorite
-                                    width: episodesList.width - (episodesScroll.visible ? 10 : 0)
+                                    width: episodesList.width - (episodesScroll.visible ? Tokens.Theme.scrollGutter : 0)
                                     actionsEnabled: !page.controller.saving
                                     ListView.onReused: expanded = false
                                     onWatchedToggled: function(value) {
@@ -519,11 +516,7 @@ Rectangle {
                                         page.controller.setEpisodeFavorite(season, number, value)
                                     }
                                 }
-                                ScrollBar.vertical: ScrollBar {
-                                    id: episodesScroll
-                                    visible: episodesList.contentHeight > episodesList.height
-                                    policy: visible ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-                                }
+                                ScrollBar.vertical: AppScrollBar { id: episodesScroll }
                             }
                             Label {
                                 objectName: "episodesEmpty"

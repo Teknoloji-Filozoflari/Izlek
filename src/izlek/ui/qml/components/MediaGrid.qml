@@ -78,12 +78,5 @@ GridView {
         onActivated: grid.mediaActivated(media)
     }
 
-    ScrollBar.vertical: ScrollBar {
-        policy: grid.contentHeight > grid.height ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-        contentItem: Rectangle {
-            implicitWidth: 5
-            radius: 2
-            color: Tokens.Theme.border
-        }
-    }
+    ScrollBar.vertical: AppScrollBar {}
 }

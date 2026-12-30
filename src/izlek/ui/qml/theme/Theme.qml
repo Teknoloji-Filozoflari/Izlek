@@ -70,6 +70,7 @@ QtObject {
     readonly property int cardInfoHeight: 90
     readonly property int cardHeight: posterHeight + cardInfoHeight
     readonly property int gridGap: 14
+    readonly property int scrollGutter: 14
     readonly property int controlHeight: 42
     readonly property int navItemSize: 48
     readonly property int posterProgressHeight: 4

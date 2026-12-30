@@ -36,7 +36,7 @@ ApplicationWindow {
         { id: 18, title: "The Far Side", year: "2022", poster: Qt.resolvedUrl("../../resources/images/orbit.svg"), status: "WATCHED" }
     ]
 
-    ScrollView {
+    AppScrollView {
         id: scroll
         objectName: "galleryScroll"
         anchors.fill: parent

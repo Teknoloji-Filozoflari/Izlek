@@ -80,7 +80,7 @@ ColumnLayout {
                     wrapMode: Text.WordWrap
                 }
             }
-            ScrollView {
+            AppScrollView {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 92
                 clip: true

@@ -91,8 +91,5 @@ GridView {
         }
     }
 
-    ScrollBar.vertical: ScrollBar {
-        policy: grid.contentHeight > grid.height ? ScrollBar.AsNeeded
-                                                 : ScrollBar.AlwaysOff
-    }
+    ScrollBar.vertical: AppScrollBar {}
 }

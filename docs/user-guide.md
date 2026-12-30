@@ -225,6 +225,12 @@ Kart hiçbir yere kendiliğinden gönderilmez.
 durur. Fotoğrafının küçültülmüş bir kopyası uygulamanın kendi klasörüne konur;
 eşitlenmez, yedeğe girmez ve **Fotoğrafı sil** ile kalkar.
 
+### Menüdeki bölümler
+
+**Ayarlar → Menü** bölümünde kapattığın sayfa soldaki menüde görünmez; içindeki
+kayıtlar silinmez ve `Ctrl` kısayolu çalışmaya devam eder. Ana Sayfa ve Ayarlar
+hep görünür. Seçim yalnızca bu cihazda kalır.
+
 **Ayarlar → Cache** kartı mevcut görsel önbellek boyutunu gösterir; **Yenile**
 ölçümü günceller, **Cache Temizle** yeniden indirilebilir görselleri siler.
 Kütüphane görselleri ve kişisel takip verisi korunur.
