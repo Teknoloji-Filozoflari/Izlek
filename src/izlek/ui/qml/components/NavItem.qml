@@ -17,9 +17,11 @@ Button {
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     Accessible.name: label
-    ToolTip.visible: control.compact && control.hovered
-    ToolTip.text: control.label
-    ToolTip.delay: 500
+    Hint {
+        shown: control.compact && control.hovered
+        delay: 500
+        text: control.label
+    }
     onClicked: activated()
 
     contentItem: RowLayout {

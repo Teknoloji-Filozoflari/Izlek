@@ -195,7 +195,7 @@ Rectangle {
                         font.pixelSize: Tokens.Theme.textHeading
                         font.weight: Tokens.Theme.weightDemiBold
                     }
-                    BusyIndicator {
+                    AppBusyIndicator {
                         visible: page.controller.refreshing || page.controller.busy
                         running: visible
                         implicitWidth: 28

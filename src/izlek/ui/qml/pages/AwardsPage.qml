@@ -147,20 +147,13 @@ Rectangle {
                     currentIndex: page.controller.resultIndex
                     onActivated: function(index) { page.controller.setResultIndex(index) }
                 }
-                CheckBox {
+                AppCheckBox {
                     id: hideWatched
                     objectName: "awardsHideWatched"
                     Layout.fillWidth: true
                     text: (i18n.revision, i18n.t("awards.hide_watched"))
                     checked: page.controller.hideWatched
                     onToggled: page.controller.setHideWatched(checked)
-                    contentItem: Label {
-                        leftPadding: hideWatched.indicator.width + hideWatched.spacing
-                        text: hideWatched.text
-                        color: Tokens.Theme.textPrimary
-                        verticalAlignment: Text.AlignVCenter
-                        wrapMode: Text.WordWrap
-                    }
                 }
                 Item { Layout.fillHeight: true }
                 Label {
@@ -247,7 +240,7 @@ Rectangle {
                         currentIndex: page.controller.mediaKind === "tv" ? 1 : 0
                         onSelected: function(index) { page.controller.setMediaKind(index === 1 ? "tv" : "movie") }
                     }
-                    Components.SearchField {
+                    Components.AppSearchField {
                         id: searchInput
                         objectName: "awardsSearch"
                         Layout.fillWidth: true

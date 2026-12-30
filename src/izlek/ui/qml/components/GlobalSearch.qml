@@ -54,7 +54,7 @@ Popup {
                 onClicked: overlay.close()
             }
         }
-        SearchField {
+        AppSearchField {
             id: searchInput
             objectName: "globalSearchInput"
             Layout.fillWidth: true
@@ -76,7 +76,7 @@ Popup {
                 text: (i18n.revision, i18n.t("search.type"))
                 color: Tokens.Theme.textSecondary
             }
-            ComboBox {
+            FilterComboBox {
                 objectName: "globalSearchMediaType"
                 Layout.fillWidth: true
                 model: ["Film ve Dizi", "Film", "Dizi"]
@@ -107,7 +107,7 @@ Popup {
                     text: (i18n.revision, i18n.t("search.min_chars"))
                     color: Tokens.Theme.textSecondary
                 }
-                BusyIndicator {
+                AppBusyIndicator {
                     visible: overlay.controller.busy
                     running: visible
                     Layout.alignment: Qt.AlignHCenter

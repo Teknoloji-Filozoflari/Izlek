@@ -103,6 +103,8 @@ Item {
             }
         }
     }
-    ToolTip.visible: handle.showHandle && pointer.containsMouse && !dragging
-    ToolTip.text: "Sürükleyerek sırala"
+    Hint {
+        shown: handle.showHandle && pointer.containsMouse && !handle.dragging
+        text: "Sürükleyerek sırala"
+    }
 }

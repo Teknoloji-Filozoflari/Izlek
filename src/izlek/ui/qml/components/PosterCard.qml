@@ -158,8 +158,10 @@ Button {
                     text: "Ben: " + card.personalRating + "/10"
                     tone: "neutral"
                 }
-                CheckBox {
+                AppCheckBox {
                     objectName: "libraryCardSelection"
+                    width: 38
+                    height: 38
                     visible: card.selectionEnabled
                     anchors.right: parent.right
                     anchors.top: parent.top
@@ -228,9 +230,12 @@ Button {
             }
         }
     }
-    ToolTip.visible: hovered && !reorderDragging && (titleLabel.truncated || reorderEnabled)
-    ToolTip.delay: 700
-    ToolTip.text: mediaTitle + (reorderEnabled ? "\nYerini değiştirmek için tutup sürükle" : "")
+    Hint {
+        shown: card.hovered && !card.reorderDragging
+               && (titleLabel.truncated || card.reorderEnabled)
+        delay: 700
+        text: card.mediaTitle + (card.reorderEnabled ? "\nYerini değiştirmek için tutup sürükle" : "")
+    }
 
     background: Rectangle {
         color: card.hovered ? Tokens.Theme.hoverSurface : "transparent"

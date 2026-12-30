@@ -166,7 +166,7 @@ Rectangle {
                         font.pixelSize: Tokens.Theme.textHeading
                         font.weight: Tokens.Theme.weightDemiBold
                     }
-                    BusyIndicator {
+                    AppBusyIndicator {
                         visible: page.controller.refreshing || page.controller.busy
                         running: visible
                         implicitWidth: 28
@@ -374,18 +374,12 @@ Rectangle {
                         page.controller.setOrder(page.detail.orders[index].value)
                     }
                 }
-                CheckBox {
+                AppCheckBox {
                     id: hideWatchedBox
                     objectName: "seriesHideWatched"
                     text: (i18n.revision, i18n.t("franchises.hide_watched"))
                     checked: !!page.detail.hideWatched
                     onToggled: page.controller.setHideWatched(checked)
-                    contentItem: Label {
-                        leftPadding: hideWatchedBox.indicator.width + hideWatchedBox.spacing
-                        text: hideWatchedBox.text
-                        color: Tokens.Theme.textPrimary
-                        verticalAlignment: Text.AlignVCenter
-                    }
                 }
                 Item { Layout.fillWidth: true }
             }

@@ -104,9 +104,11 @@ ColumnLayout {
         Accessible.name: text
         Accessible.checkable: true
         Accessible.checked: chosen
-        ToolTip.visible: hovered || activeFocus
-        ToolTip.text: text
-        ToolTip.delay: 400
+        Hint {
+            shown: swatch.hovered || swatch.activeFocus
+            delay: 400
+            text: swatch.text
+        }
         contentItem: null
         background: Rectangle {
             radius: width / 2

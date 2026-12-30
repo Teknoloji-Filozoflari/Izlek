@@ -12,6 +12,11 @@ T.ComboBox {
     font.pixelSize: Tokens.Theme.textBody
     leftPadding: Tokens.Theme.spaceSm
     rightPadding: Tokens.Theme.controlHeight
+    // Escape closes an open list before it means "back" to the window.
+    Keys.onShortcutOverride: event => {
+        if (event.key === Qt.Key_Escape && control.popup.visible)
+            event.accepted = true
+    }
 
     contentItem: Text {
         text: control.displayText.trim()
@@ -39,7 +44,7 @@ T.ComboBox {
         required property int index
         required property var modelData
         hoverEnabled: true
-        width: control.width
+        width: ListView.view ? ListView.view.width : control.width
         implicitHeight: Tokens.Theme.controlHeight
         height: Tokens.Theme.controlHeight
         leftPadding: Tokens.Theme.spaceSm
@@ -59,28 +64,32 @@ T.ComboBox {
         }
         background: Rectangle {
             z: 0
+            radius: Math.max(0, Tokens.Theme.radiusSm - 4)
             color: option.hovered || option.highlighted ? Tokens.Theme.hoverSurface
-                                  : Tokens.Theme.surfaceElevated
+                                  : "transparent"
         }
     }
     popup: T.Popup {
         objectName: control.objectName + "Popup"
-        focus: true
+        // Without focus here the arrow keys and Enter stay with the box itself.
         font: control.font
         closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
-        y: control.height
+        y: control.height + 4
         width: control.width
         height: contentItem.implicitHeight + 2 * padding
-        padding: 1
+        padding: 4
         topInset: 0
         bottomInset: 0
         onOpened: {
             optionsView.forceLayout()
             optionsView.positionViewAtBeginning()
+            if (control.currentIndex > 0)
+                optionsView.positionViewAtIndex(control.currentIndex, ListView.Contain)
         }
         contentItem: ListView {
             id: optionsView
-            implicitHeight: Math.min(count * Tokens.Theme.controlHeight, 240)
+            implicitHeight: Math.min(count * Tokens.Theme.controlHeight,
+                                     8 * Tokens.Theme.controlHeight)
             model: control.delegateModel
             currentIndex: control.highlightedIndex
             highlightMoveDuration: 0
