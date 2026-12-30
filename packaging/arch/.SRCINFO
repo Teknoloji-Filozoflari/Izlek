@@ -1,6 +1,6 @@
 pkgbase = izlek
 	pkgdesc = Local-first film and TV tracking desktop application
-	pkgver = 1.2.0
+	pkgver = 1.7.1
 	pkgrel = 1
 	url = https://github.com/Teknoloji-Filozoflari/Izlek
 	arch = any
@@ -24,7 +24,7 @@ pkgbase = izlek
 	optdepends = qt6-wayland: native Wayland window
 	optdepends = gnome-keyring: store the TMDB token in the Secret Service keyring
 	optdepends = kwallet: store the TMDB token in KWallet
-	source = izlek-1.2.0.tar.gz::https://github.com/Teknoloji-Filozoflari/Izlek/archive/refs/tags/v1.2.0.tar.gz
-	sha256sums = 6fffbe522985d60415f159ab4129056df9f0bc20eb66f8b304a271882cb1e1f3
+	source = izlek-1.7.1.tar.gz::https://github.com/Teknoloji-Filozoflari/Izlek/archive/refs/tags/v1.7.1.tar.gz
+	sha256sums = 79ee714d933c74c99904d2ba782f97bd908805af3bc27098f3b037d9bcbe91b3
 
 pkgname = izlek

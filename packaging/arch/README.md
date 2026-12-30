@@ -7,7 +7,7 @@ kaydı `/usr/share/applications`, simgeler `hicolor` tema yoluna, AppStream
 bilgisi `/usr/share/metainfo` altına kurulur. Böylece İzlek, GNOME Yazılım ve
 KDE Discover gibi uygulama mağazalarında da adıyla ve açıklamasıyla görünür.
 
-PKGBUILD, `Teknoloji-Filozoflari/Izlek` deposundaki `v1.2.0` tag arşivini
+PKGBUILD, `Teknoloji-Filozoflari/Izlek` deposundaki `v1.7.1` tag arşivini
 kullanır. `sha256sums` yayımlanmış GitHub tag arşivinin gerçek SHA-256
 değeridir (`SKIP` değildir).
 
@@ -46,7 +46,7 @@ sahibinin kararıdır. İlk yüklemede:
 git clone ssh://aur@aur.archlinux.org/izlek.git aur-izlek
 cp packaging/arch/PKGBUILD packaging/arch/.SRCINFO aur-izlek/
 cd aur-izlek && git add PKGBUILD .SRCINFO
-git commit -m "izlek 1.2.0" && git push
+git commit -m "izlek 1.7.1" && git push
 ```
 
 Sonraki sürümlerde aynı iki dosyayı kopyalayıp yeniden commit etmek yeterli.
