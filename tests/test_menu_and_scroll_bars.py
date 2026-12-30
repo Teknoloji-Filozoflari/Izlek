@@ -106,6 +106,9 @@ def test_folded_menu_is_centred(tmp_path):
         ]
         for item in [*items, window.findChild(QQuickItem, "sidebarToggle")]:
             icon = find_visual(item, "navIcon")
+            # Nothing but the paddings may place the row, or the two compete.
+            row = item.property("contentItem")
+            assert (row.x(), row.width()) == (item.property("leftPadding"), 48)
             assert middle(item) == pytest.approx(sidebar.width() / 2, abs=0.6)
             assert middle(icon) == pytest.approx(sidebar.width() / 2, abs=0.6)
         logo = window.findChild(QQuickItem, "sidebarLogo")

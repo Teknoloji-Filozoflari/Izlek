@@ -14,6 +14,12 @@ Button {
 
     text: label
     implicitHeight: Tokens.Theme.navItemSize
+    // The button places its content by these alone; anchors would compete with
+    // them and could leave the icon off centre.
+    topPadding: 0
+    bottomPadding: 0
+    leftPadding: compact ? 0 : Tokens.Theme.spaceMd
+    rightPadding: compact ? 0 : Tokens.Theme.spaceSm
     hoverEnabled: true
     focusPolicy: Qt.StrongFocus
     Accessible.name: label
@@ -26,11 +32,6 @@ Button {
 
     contentItem: RowLayout {
         spacing: Tokens.Theme.spaceMd
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.leftMargin: control.compact ? 0 : Tokens.Theme.spaceMd
-        anchors.rightMargin: control.compact ? 0 : Tokens.Theme.spaceSm
 
         Image {
             id: navIcon

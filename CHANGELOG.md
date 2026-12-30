@@ -5,6 +5,11 @@ izler ve proje [Semantic Versioning](https://semver.org/) kullanır.
 
 ## [Unreleased]
 
+### Fixed
+
+- **Kapalı menü**: Linux'un AppImage ve deb paketlerinde ikonlar hâlâ biraz
+  soldaydı; artık onlarda da ortada.
+
 ## [1.7.0] - 2026-12-30
 
 ### Added
